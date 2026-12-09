@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PAGE_TITLE}} — {{BOOK_TITLE}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" id="menu-toggle" class="icon-btn menu-toggle" aria-label="Abrir índice" aria-expanded="false">☰</button>
+      <a class="topbar-brand" href="index.html">
+        <span>{{BOOK_TITLE}}</span>
+        <span class="edition-pill">{{BOOK_EDITION}}</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <button type="button" id="scratchpad-toggle" class="icon-btn" title="Abrir consola interactiva de Python">
+        <span class="py-status-dot" id="py-status-dot"></span>
+        <span>🐍 <span class="btn-label-desktop" id="py-status-text">Consola Python</span></span>
+      </button>
+      <button type="button" id="py-reset-btn" class="icon-btn" title="Reiniciar variables del entorno Python">
+        ↺ <span class="btn-label-desktop">Reiniciar</span>
+      </button>
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Cambiar tema" title="Modo oscuro">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Índice del apunte">
+      <div class="sidebar-search">
+        <input type="search" id="book-search" placeholder="Buscar en el apunte…" autocomplete="off" aria-label="Buscar en el apunte">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <nav class="sidebar-nav">
+        {{SIDEBAR_TOC}}
+      </nav>
+    </aside>
+
+    <main class="main" id="top">
+      <article class="article">
+        {{MAIN_CONTENT}}
+      </article>
+    </main>
+  </div>
+
+  <!-- Floating Python Scratchpad -->
+  <section id="scratchpad" class="scratchpad" hidden aria-label="Consola interactiva de Python">
+    <div class="scratchpad-head">
+      <span>🐍 Consola interactiva Python 3</span>
+      <button type="button" id="scratchpad-close" class="btn-code" aria-label="Cerrar consola">✕</button>
+    </div>
+    <div class="scratchpad-body">
+      <textarea id="scratchpad-code" spellcheck="false" placeholder="# Probá tus propios ejemplos o ejercicios acá&#10;# Comparte las definiciones ejecutadas en esta unidad&#10;print('¡Hola, Python!')"></textarea>
+      <div class="scratchpad-actions">
+        <span style="font-size:0.75rem;color:var(--text-muted)">Ctrl+Enter / ⌘+Enter para ejecutar</span>
+        <div style="display:flex;gap:6px">
+          <button type="button" id="scratchpad-reset" class="btn-code" title="Borrar variables definidas">↺ Reiniciar</button>
+          <button type="button" id="scratchpad-run" class="btn-code btn-run">▶ Ejecutar</button>
+        </div>
+      </div>
+      <div id="scratchpad-out" class="scratchpad-out" hidden></div>
+    </div>
+  </section>
+</body>
+</html>

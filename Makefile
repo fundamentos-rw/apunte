@@ -83,11 +83,24 @@ define manconf
 	mandeps=`if test -r $(basename $@).cnf ; then cat $(basename $@).cnf |tr -d '\n\r' ; fi`
 endef
 
-.PHONY	: default all pdf clean veryclean
+.PHONY	: default all pdf pdf-docker html dist serve clean veryclean
 
 default : apunte.pdf ejercicios.pdf
 
-all	: $(TRG)
+all	: $(TRG) html
+
+PYTHON_HTML := $(shell if command -v uv >/dev/null 2>&1; then echo "uv run --with pymupdf python3"; else echo "python3"; fi)
+
+html	:
+	$(PYTHON_HTML) scripts/build.py html
+
+dist	: apunte.pdf ejercicios.pdf html
+
+pdf-docker :
+	python3 scripts/build.py pdf --docker
+
+serve	: html
+	python3 scripts/build.py serve --port 8000
 
 clean	:
 	-rm -f $(TRG) $(TRG:%.pdf=%.aux) $(TRG:%.pdf=%.bbl) \
@@ -95,6 +108,7 @@ clean	:
 	    $(TRG:%.pdf=%.idx) $(TRG:%.pdf=%.ilg) $(TRG:%.pdf=%.ind) \
 	    $(TRG:%.pdf=%.toc) $(TRG:%.pdf=%.xtr) $(TRG:%.pdf=%.d) \
 	    ejercicios.tex
+	-rm -rf dist/
 
 veryclean : clean
 	  -rm -f *.log *.aux *.bbl *.blg *.ilg *.toc *.lof *.lot *.idx *.ind *.ps *~

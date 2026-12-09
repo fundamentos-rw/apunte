@@ -10,3 +10,6 @@
 ejercicios.tex
 agenda.csv
 agenda.dat
+dist/
+.tikz_cache/
+**/__pycache__/
