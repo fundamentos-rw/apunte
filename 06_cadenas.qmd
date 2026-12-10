@@ -1,0 +1,1111 @@
+# Cadenas de caracteres
+
+{{< include _pyodide_setup.qmd >}}
+
+
+Una cadena es una secuencia de caracteres. Ya las hemos usado para mostrar
+mensajes, pero sus usos son mucho más amplios que sólo ése: los textos que
+manipulamos mediante los editores de texto, los textos de Internet que
+analizan los buscadores, los mensajes enviados mediante correo electrónico,
+son todos ejemplos de cadenas de caracteres. Para poder programar este
+tipo de aplicaciones debemos aprender a manipularlas. Comenzaremos a ver
+ahora cómo hacer cálculos con cadenas.
+
+::: {.sabias-que}
+En Python todos los valores tienen asignado un *tipo*. La función `type`
+de Python nos permite averiguar de qué tipo es un valor. Las cadenas son de
+tipo `str`:
+
+```pyodide
+print(type(12))  # -> <class 'int'>
+print(type(12.0))  # -> <class 'float'>
+print(type(True))  # -> <class 'bool'>
+print(type("Hola"))  # -> <class 'str'>
+```
+:::
+
+## Operaciones con cadenas
+
+Ya vimos en la @sec-nosolo que es posible:
+
+- Sumar cadenas entre sí (y el resultado es la concatenación
+  de todas las cadenas dadas):
+
+  ```pyodide
+  print("Un divertido " + "programa " + "de " + "radio")  # -> 'Un divertido programa de radio'
+  ```
+- Multiplicar una cadena `s` por un número `k` (y
+  el resultado es la concatenación de `s` consigo misma,
+  `k` veces):
+
+  ```pyodide
+  print(3 * "programas ")  # -> 'programas programas programas '
+  print("programas " * 3)  # -> 'programas programas programas '
+  ```
+
+A continuación, otras operaciones y particularidades de las cadenas.
+
+### Obtener la longitud de una cadena
+
+Se puede averiguar la cantidad de caracteres que conforman una cadena
+utilizando una función provista por Python: `len`.
+
+```pyodide
+print(len("programas "))  # -> 10
+```
+
+Existe una cadena especial, que llamaremos *cadena vacía*, que
+es la cadena que no contiene ningún carácter (se la indica sólo con
+un apóstrofe o comilla que abre, y un apóstrofe o comilla que cierra),
+y que por lo tanto tiene longitud cero:
+
+```pyodide
+s = ""
+print(s)  # -> ''
+print(len(s))  # -> 0
+```
+
+### Una operación para recorrer todos los caracteres de una cadena
+
+Python nos permite recorrer todos los caracteres de una cadena de
+manera muy sencilla, usando directamente un ciclo definido:
+
+```pyodide
+for c in "programas ":
+    print(c)
+```
+
+### Preguntar si una cadena contiene una subcadena
+
+El operador `in` nos permite preguntar si una cadena contiene una
+subcadena. `a in b` es una expresión que se evalúa a `True` si la cadena `b`
+contiene la subcadena `a`.
+
+```pyodide
+print('qué' in 'Hola, ¿qué tal?')  # -> True
+print('7' in '2468')  # -> False
+```
+
+Al ser una expresión booleana, podemos utilizarlo como condición de un `if` o
+un `while`:
+
+```pyodide
+if "Hola" in s:
+    print("Al parecer la cadena s es un saludo")
+```
+
+### Acceder a una posición de la cadena
+
+Queremos averiguar cuál es el carácter que está en la posición i-ésima de
+una cadena. Para ello Python nos provee de una notación con corchetes:
+escribiremos `s[i]` para hablar de la posición i-ésima de la cadena
+`s`.
+
+Trataremos de averiguar con qué letra empieza una cadena.
+
+```pyodide
+s = "Veronica"
+print(s[1])  # -> 'e'
+```
+
+`s[1]` nos muestra la segunda letra, no la primera. ¿Algo falló? No,
+lo que sucede es que en Python las posiciones se cuentan desde 0.
+
+```pyodide
+print(s[0])  # -> 'V'
+```
+
+::: {.observacion}
+Las distintas posiciones de una cadena `s` se llaman
+*índices*. Los índices son números enteros que pueden tomar
+valores entre `-len(s)` y `len(s) - 1`.
+
+- Los índices positivos (entre `0` y `len(s) - 1`) son lo que
+  ya vimos: los caracteres de la cadena del primero al útimo.
+- Los índices negativos (entre `-len(s)` y `-1`) proveen una notación que hace
+  más fácil indicar cuál es el último
+  carácter de la cadena: `s[-1]` es el último carácter de
+  `s`, `s[-2]` es el penúltimo carácter de `s`,
+  `s[-len(s)]` es el primer carácter de `s`.
+:::
+
+Algunos ejemplos de acceso a distintas posiciones en una cadena.
+
+```python
+>>> s = "Veronica"
+>>> len(s)
+8
+>>> s[0]
+'V'
+>>> s[7]
+'a'
+>>> s[8]
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+IndexError: string index out of range
+>>> s[-1]
+'a'
+>>> s[-8]
+'V'
+>>> s[-9]
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+IndexError: string index out of range
+```
+
+::: {#exr-u06-01}
+Escribir un ciclo que permita mostrar los caracteres de una
+cadena del final al principio.
+:::
+
+## Segmentos de cadenas
+
+Python ofrece también una notación para identificar segmentos de una
+cadena. La notación es similar a la de los rangos que vimos en los ciclos
+definidos: `s[0:2]` se refiere a la subcadena formada por los
+caracteres cuyos índices están en el rango `[0,2)`:
+
+```pyodide
+print(s[0:2])  # -> 'Ve'
+print(s[-4:-2])  # -> 'ni'
+print(s[0:8])  # -> 'Veronica'
+```
+
+Si `j` es un entero no negativo, se puede usar la notación
+`s[:j]` para representar al segmento `s[0:j]`; también
+se puede usar la notación `s[j:]` para representar al segmento
+`s[j:len(s)]`.
+
+```pyodide
+print(s[:3])  # -> 'Ver'
+print(s[3:])  # -> 'onica'
+```
+
+Pero hay que tener cuidado con salirse del rango (en particular hay que
+tener cuidado con la cadena vacía):
+
+```python
+>>> s[10]
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+IndexError: string index out of range
+>>> s = ""
+>>> s
+''
+>>> len(s)
+0
+>>> s[0]
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+IndexError: string index out of range
+```
+
+Sin embargo `s[0:0]` no da error. ¿Por qué?
+
+```pyodide
+print(s[0:0])  # -> ''
+```
+
+::: {#exr-u06-02}
+Investigar cuál es el resultado de `s[:]`.
+:::
+
+::: {#exr-u06-03}
+Investigar cuál es el resultado de
+`s[:j]` y `s[j:]` si `j` es un número negativo.
+:::
+
+## Las cadenas son inmutables
+
+Resulta que la persona sobre la que estamos hablando en realidad se llama
+Veronika, con «k». Como conocemos la notación de corchetes,
+tratamos de corregir sólo el carácter correspondiente de la variable
+`s`:
+
+```python
+>>> s[6] = "k"
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'str' object does not support item assignment
+```
+
+El error que se despliega nos dice que la cadena no soporta
+la modificación de un carácter. Decimos que *las cadenas
+son inmutables*.
+
+Si queremos corregir la ortografía de una cadena, debemos hacer
+que la variable `s` se refiera a una nueva cadena:
+
+```pyodide
+s = "Veronika"
+print(s)  # -> 'Veronika'
+```
+
+## Procesamiento sencillo de cadenas
+
+::: {#prp-u06-01}
+Nuestro primer problema es muy simple: Queremos contar
+cuántas letras «A» hay en una cadena `s`.
+:::
+
+1. **Especificación:** Dada una cadena `s`, la función
+   retorna un valor `contador` que representa cuántas letras «A»
+   tiene `s`.
+2. **Diseño:**
+
+   ¿Se parece a algo que ya conocemos?
+
+   Ante todo es claro que se trata de un ciclo definido, porque lo que hay que
+   tratar es cada uno de los caracteres de la cadena `s`, o sea que
+   estamos frente a un esquema:
+
+   ```text
+   para cada letra de s
+       averiguar si la letra es 'A'
+       y tratarla en consecuencia
+   ```
+
+   Nos dice la especificación que se necesita una variable
+   `contador` que cuenta la cantidad de letras «A» que contiene
+   `s`. Y por lo tanto sabemos que el tratamiento es: si la letra es
+   «A» se incrementa el contador en $1$, y si la letra no es «A» no se lo
+   incrementa, o sea que nos quedamos con un esquema de la forma:
+
+   ```text
+   para cada letra de s
+       averiguar si la letra es 'A'
+       y si lo es, incrementar en 1 el contador
+   ```
+
+   ¿Estará todo completo? Alicia Hacker nos hace notar que en el diseño no
+   planteamos el retorno del valor del contador. Lo completamos entonces:
+
+   ```text
+   para cada letra de s
+       averiguar si la letra es 'A'
+       y si lo es, incrementar en 1 el contador
+   retornar el valor del contador
+   ```
+
+   ¿Y ahora estará todo completo? E. Lapurado, nuestro alumno impaciente nos
+   induce a poner manos a la obra y a programar esta solución, y el resto del
+   curso está de acuerdo.
+3. **Implementación**
+
+   Ya vimos que Python nos provee de un mecanismo para
+   recorrer una cadena: una instrucción `for` que nos brinda un
+   carácter por vez, del primero al último.
+
+   Proponemos la siguiente solución:
+
+   ```pyodide
+   def contarA(s):
+       for letra in s:
+           if letra == "A":
+               contador = contador + 1
+       return contador
+   ```
+
+   Y la probamos
+
+   ```python
+   >>> contarA("Ana")
+   Traceback (most recent call last):
+     File "<stdin>", line 1, in <module>
+     File "<stdin>", line 4, in contarA
+   UnboundLocalError: local variable 'contador' referenced before assignment
+   ```
+
+   ¿Qué es lo que falló? ¡Falló el diseño! Evidentemente la variable
+   `contador` debe tomar un valor inicial antes de empezar a contar
+   las apariciones del caracter «A». Volvamos al diseño entonces.
+
+   ::: {.observacion}
+   Es muy tentador quedarse arreglando la implementación, sin volver al diseño,
+   pero eso es de muy mala práctica, porque el diseño queda mal documentado,
+   y además podemos estar dejando de tener en cuenta otras situaciones erróneas.
+   :::
+4. **Diseño (revisado)**
+   Habíamos llegado a un esquema de la forma
+
+   ```text
+   para cada letra de s
+       averiguar si la letra es 'A'
+       y si lo es, incrementar en 1 el contador
+   retornar el valor del contador
+   ```
+
+   ¿Cuál es el valor inicial que debe tomar `contador`? Como nos
+   dice la especificación `contador` cuenta la cantidad de letras
+   «A» que tiene la cadena `s`. Pero si nos detenemos en medio de
+   la computación, cuando aún no se recorrió toda la cadena sino sólo los
+   primeros 10 caracteres, por ejemplo, el valor de `contador`
+   refleja la cantidad de «A» que hay en los primeros 10 caracteres de
+   `s`.
+
+   Si llamamos *parte izquierda de * `s` al segmento de
+   `s` que ya se recorrió, diremos que cuando leímos los primeros 10
+   caracteres de `s`, su parte izquierda es el segmento
+   `s[0:10]`.
+
+   El valor inicial que debemos darle a `contador` debe reflejar la
+   cantidad de «A» que contiene la parte izquierda de `s` cuando
+   aún no iniciamos el recorrido, es decir cuando esta parte izquierda es
+   `s[0:0]` (o sea la cadena vacía). Pero la cantidad de caracteres
+   iguales a «A» de la cadena vacía es $0$.
+
+   Por lo tanto el diseño será:
+
+   ```text
+   inicializar el contador en 0
+   para cada letra de s
+       averiguar si la letra es 'A'
+       y si lo es, incrementar en 1 el contador
+   retornar el valor del contador
+   ```
+
+   Lo identificaremos como el esquema *Inicialización - Ciclo de tratamiento -
+   Retorno de valor*. Pasamos ahora a implementar este diseño:
+5. **Implementación (del diseño revisado)**
+
+   ```pyodide
+   def contarA(s):
+       """Devuelve cuántas letras "A" aparecen en la cadena s."""
+       contador = 0
+       for letra in s:
+           if letra == "A":
+               contador = contador + 1
+       return contador
+   ```
+6. Prueba
+
+   ```pyodide
+   print(contarA("banana"))  # -> 0
+   print(contarA("Ana"))  # -> 1
+   print(contarA("lAn"))  # -> 1
+   print(contarA("lAAn"))  # -> 2
+   print(contarA("lAnA"))  # -> 2
+   ```
+
+   ::: {.sabias-que}
+   La instrucción `contador = contador + 1` puede reemplazarse por
+   `contador += 1`.
+
+   En general, la mayoría de los operadores tienen versiones abreviadas para
+   cuando la variable que queremos asignar es la misma que el primer operando:
+
+   | **Asignación** | **Asignación abreviada** |
+   | :---: | :---: |
+   | `x = x + n` | `x += n` |
+   | `x = x - n` | `x -= n` |
+   | `x = x * n` | `x *= n` |
+   | `x = x / n` | `x /= n` |
+   :::
+7. **Mantenimiento:**
+
+   Esta función resulta un poco limitada. Cuando necesitemos contar
+   cuántas letras «E» hay en una cadena tendremos que hacer otra función.
+   Tiene sentido hacer una función más general que nos permita contar cuántas
+   veces aparece un carácter dado en una cadena.
+
+   ::: {#exr-u06-04}
+   Escribir una función `contar(c, s)` que cuente
+   cuántas veces aparece un carácter `c` dado en una cadena
+   `s`.
+   :::
+
+   ::: {#exr-u06-05}
+   ¿Hay más letras «A» o más letras «E» en una cadena?
+   Escribir un programa que lo decida.
+   :::
+
+   ::: {#exr-u06-06}
+   Escribir un programa que cuente cúantas veces aparecen cada una
+   de las vocales en una cadena. No importa si la vocal aparece en mayúscula o
+   en minúscula.
+   :::
+
+## Interpolación de cadenas
+
+Muchas veces es necesario generar una cadena a partir de la concatenación de
+múltiples valores de diferentes tipos. Esta operación se conoce como
+*interpolar* una cadena.
+
+Por ejemplo, si queremos saludar al usuario y mostrarle la
+cantidad de mensajes sin leer, y en el estado tenemos `nombre` $\rightarrow$ `'Veronika'` y
+`no_leidos` $\rightarrow$ `8`, podemos hacer algo como:
+
+```pyodide
+print("Hola, " + nombre + ", tenés " + str(no_leidos) + " mensajes sin leer")  # -> 'Hola Veronika, tenés 8 mensajes sin leer'
+```
+
+Pero también podemos obtener el mismo resultado utilizando una *cadena de
+formato*:
+
+```pyodide
+print(f"Hola {nombre}, tenés {no_leidos} mensajes sin leer")  # -> 'Hola Veronika, tenés 8 mensajes sin leer'
+```
+
+Esta sintaxis (`f"..."` o `f'...'`) permite generar la cadena interpolada reemplazando
+todas las marcas `{}` por el resultado de las expresiones
+indicadas, convirtiendo los valores automáticamente a cadenas de texto.
+
+Al usar una cadena de formato de
+esta manera, podemos ver claramente cuál es el contenido del mensaje, evitando
+errores con respecto a espacios de más o de menos, interrupciones en el texto
+que complican su lectura, etc. En otras palabras, separar el *formato* del texto de los
+*datos* a mostrar nos permite enfocarnos en la presentación cuando eso es lo que
+queremos.
+
+En el caso de los valores numéricos, es posible modificar la forma en la que el
+número es presentado. Por ejemplo, si se trata de un monto monetario, usualmente
+queremos mostrarlo con dos dígitos decimales. Para ello utilizaremos el
+modificador `:.2` para indicar dos dígitos luego del separador decimal.
+
+```pyodide
+precio = 205.5
+print(f'Sin IVA: ${precio:.2}. Con IVA: ${(precio * 1.21):.2}')  # -> 'Sin IVA: $205.50. Con IVA: $248.66'
+```
+
+En otras situaciones, como el caso de un valor en un estudio médico, podemos
+querer mostrar el número en notación científica. En este caso utilizaremos el
+modificador `{:.1e}`, indicando que queremos un dígito significativo luego del separador
+decimal.
+
+```pyodide
+rojos = 4640000
+print('Glóbulos rojos: {rojos:.1e}/uL')  # -> 'Glóbulos rojos: 4.6e+06/uL'
+```
+
+## Otras funciones para manipular cadenas
+
+Algunas operaciones con cadenas son llevadas a cabo tan frecuentemente que el lenguaje
+Python pone a nuestra disposición una *biblioteca de funciones*
+para manipular cadenas, para ahorrarnos el trabajo de implementar dichas
+funciones.
+
+Por ejemplo, si quisiéramos convertir una cadena a mayúsculas, podríamos
+implementar una función `a_mayusculas(cadena)` que resuelva el problema,
+pero no hace falta porque tenemos a nuestra disposición la función `.upper`:
+
+```pyodide
+cadena = "Hola Mundo!"
+print(cadena.upper())  # -> 'HOLA MUNDO!'
+```
+
+::: {.sabias-que}
+La función `.upper` se utiliza con una sintaxis que hasta ahora no habíamos
+visto: `cadena.upper()` en lugar de la notación usual `upper(cadena)`.
+
+Por ahora es suficiente con entender que esto es simplemente una sintaxis
+alternativa; algunas funciones (como `len`) usan la sintaxis tradicional y
+otras (como `.upper`) utilizan esta nueva forma. Más allá de ese detalle
+`.upper` es una función como cualquier otra.
+
+Esta notación alternativa es propia de la *orientación a objetos*. Aprenderemos más
+sobre objetos en la @sec-objetos.
+:::
+
+Para conocer todas las funciones que tenemos a nuestra disposición para
+manipular cadenas, podemos invocar en el modo interactivo: `help(str)`.
+Para ver la documentación de una función en particular, por ejemplo `.upper`,
+podemos invocar `help(str.upper)`.
+
+## Nuestro primer juego {#sec-mastermind}
+
+Con todo esto ya estamos en condiciones de escribir un programa para jugar con
+la computadora: el *Mastermind*. El Mastermind es un juego que consiste en
+deducir un código numérico de (por ejemplo) cuatro cifras.
+
+1. **Análisis** (explicación del juego):
+
+   Cada vez que se empieza un partido, el programa debe «eligir» un número de
+   cuatro cifras (sin cifras repetidas), que será el código que el jugador debe
+   adivinar en la menor cantidad de intentos posibles. Cada intento consiste en
+   una propuesta de un código posible que tipea el jugador, y una respuesta del
+   programa. Las respuestas le darán pistas al jugador para que pueda deducir el
+   código.
+
+   Estas pistas indican cuán cerca estuvo el número propuesto de la solución a
+   través de dos valores: la cantidad de *aciertos* es la cantidad de
+   dígitos que propuso el jugador que también están en el código *en la
+   misma posición*. La cantidad de *coincidencias* es la cantidad de
+   digitos que propuso el jugador que también están en el código pero *en
+   una posición distinta*.
+
+   Por ejemplo, si el código que eligió el programa es el `2607`, y el
+   jugador propone el `1406`, el programa le debe responder un acierto (el
+   `0`, que está en el código original en el mismo lugar, el tercero), y
+   una coincidencia (el `6`, que también está en el código original, pero
+   en la segunda posición, no en el cuarto como fue propuesto). Si el jugador
+   hubiera propuesto el `3591`, habría obtenido como respuesta ningún
+   acierto y ninguna coincidencia, ya que no hay números en común con el
+   código original, y si se obtienen cuatro aciertos es porque el jugador
+   adivinó el código y ganó el juego.
+2. **Especificación:**
+   El programa, entonces, debe generar un número que el jugador no pueda predecir.
+   A continuación, debe pedirle al usuario que introduzca un número de cuatro
+   cifras distintas, y cuando éste lo ingresa, procesar la propuesta y evaluar el
+   número de aciertos y de coincidencias que tiene de acuerdo al código elegido. Si
+   es el código original, se termina el programa con un mensaje de felicitación. En
+   caso contrario, se informa al jugador la cantidad de aciertos y la de
+   coincidencias, y se le pide una nueva propuesta. Este proceso se repite hasta
+   que el jugador adivine el código.
+3. **Diseño:**
+
+   Lo primero que tenemos que hacer es indicarle al programa que tiene que
+   «elegir» un número de cuatro cifras al azar. Esto lo hacemos a través del
+   módulo `random`. Este módulo provee funciones para hacer elecciones
+   aleatorias^[En realidad, la computadora nunca puede hacer
+   elecciones *completamente* aleatorias. Por eso los números «al azar»
+   que puede elegir se llaman *pseudoaleatorios*.].
+
+   La función del módulo que vamos a usar se llama `choice`. Esta función
+   recibe una secuencia de valores, y devuelve un valor de la secuencia elegido al
+   azar. Una n-upla (ver @sec-multiple-return) es un ejemplo de una
+   secuencia, por lo que podemos hacer algo como:
+
+   ```pyodide
+   import random
+   digitos = ('0','1','2','3','4','5','6','7','8','9')
+   print(random.choice(digitos))  # -> '4'
+   print(random.choice(digitos))  # -> '1'
+   ```
+
+   Como están entre comillas, los dígitos son tratados como cadenas de caracteres
+   de longitud uno. Sin las comillas, habrían sido considerados números enteros. En
+   este caso elegimos verlos como cadenas de caracteres porque lo que nos interesa
+   hacer con ellos no son cuentas sino comparaciones, concatenaciones, contar
+   cuántas veces aparece o donde está en una cadena de mayor longitud, es decir,
+   las operaciones que se aplican a cadenas de texto. Entonces que sean
+   variables de tipo cadena de caracteres es lo que mejor se adapta a nuestro
+   problema.
+
+   Ahora tenemos que generar el número al azar, asegurándonos de que no haya cifras
+   repetidas. Esto lo podemos modelar así:
+
+   ```text
+   Tomar una cadena vacía
+   Repetir cuatro veces:
+       1. Elegir un elemento al azar de la lista de dígitos
+       2. Si el elemento no está en la cadena, agregarlo
+       3. En caso contrario, volver al punto 1
+   ```
+
+   Una vez elegido el número, hay que interactuar con el usuario y pedirle su
+   primera propuesta. Si el número no coincide con el código, hay que buscar la
+   cantidad de aciertos y de coincidencias y repetir el pedido de propuestas, hasta
+   que el jugador adivine el código.
+
+   Para verificar la cantidad de aciertos se pueden recorrer las cuatro posiciones
+   de la propuesta: si alguna coincide con los dígitos en el código en esa
+   posición, se incrementa en uno la cantidad de aciertos. En caso contrario, se
+   verifica si el dígito está en alguna otra posición del código, y en ese caso se
+   incrementa la cantidad de coincidencias. En cualquier caso, hay que incrementar
+   en uno también la cantidad de intentos que lleva el jugador.
+
+   Finalmente, cuando el jugador acierta el código elegido, hay que dejar de pedir
+   propuestas, informar al usuario que ha ganado y terminar el programa.
+4. **Implementación:**
+   Entonces, de acuerdo a lo diseñado en el paso de Diseño, se muestra una
+   implementación en el @lst-mastermind.
+
+   ::: {#lst-mastermind}
+   ```{.python .number-lines}
+   import random
+
+   def mastermind():
+       """Funcion principal del juego Mastermind"""
+       print("Bienvenid@ al Mastermind!")
+       print("Tienes que adivinar un numero de cuatro cifras distintas")
+
+       codigo = elegir_codigo()
+       intentos = 1
+       propuesta = input("Que codigo propones?: ")
+
+       while propuesta != codigo:
+           intentos += 1
+           aciertos, coincidencias = analizar_propuesta(propuesta, codigo)
+           print("Tu propuesta ({}) tiene {} aciertos y {} coincidencias.".format(
+               propuesta,
+               aciertos,
+               coincidencias
+           ))
+           propuesta = input("Propone otro codigo: ")
+
+       print(f"Felicitaciones! Adivinaste el codigo en {intentos} intentos.")
+
+   def elegir_codigo():
+       """Devuelve un codigo de 4 digitos elegido al azar"""
+       digitos = ('0','1','2','3','4','5','6','7','8','9')
+       codigo = ''
+       for i in range(4):
+           candidato = random.choice(digitos)
+           # Debemos asegurarnos de no repetir digitos
+           while candidato in codigo:
+               candidato = random.choice(digitos)
+           codigo = codigo + candidato
+       return codigo
+
+   def analizar_propuesta(propuesta, codigo):
+       """Determina la cantidad de aciertos y coincidencias"""
+       aciertos = 0
+       coincidencias = 0
+       for i in range(4):
+           if propuesta[i] == codigo[i]:
+               aciertos = aciertos + 1
+           elif propuesta[i] in codigo:
+               coincidencias = coincidencias + 1
+       return aciertos, coincidencias
+
+   mastermind()
+   ```
+
+   `mastermind.py`: Juego Mastermind
+   :::
+5. **Pruebas:**
+   La forma más directa de probar el programa es jugándolo, y verificando
+   manualmente que las respuestas que da son correctas, por ejemplo:
+
+   ```text
+   $ python3 mastermind.py
+   Bienvenido/a al Mastermind!
+   Tenes que adivinar un numero de 4 cifras distintas
+   Que codigo propones?: 1234
+   Tu propuesta (1234) tiene 0 aciertos y  1 coincidencias.
+   Propone otro codigo: 5678
+   Tu propuesta (5678) tiene 0 aciertos y  1 coincidencias.
+   Propone otro codigo: 1590
+   Tu propuesta (1590) tiene 1 aciertos y  1 coincidencias.
+   Propone otro codigo: 2960
+   Tu propuesta (2960) tiene 2 aciertos y  1 coincidencias.
+   Propone otro codigo: 0963
+   Tu propuesta (0963) tiene 1 aciertos y  2 coincidencias.
+   Propone otro codigo: 9460
+   Tu propuesta (9460) tiene 1 aciertos y  3 coincidencias.
+   Propone otro codigo: 6940
+   Felicitaciones! Adivinaste el codigo en 7 intentos.
+   ```
+
+   Podemos ver que para este caso el programa parece haberse comportado bien.
+   ¿Pero cómo podemos saber que el código final era realmente el que eligió
+   originalmente el programa? ¿O qué habría pasado si no encontrábamos la
+   solución?
+
+   Para probar estas cosas recurrimos a la depuración del programa. Una forma
+   de hacerlo es simplemente agregar algunas líneas en el código que nos
+   informen lo que está sucediendo que no podemos ver. Por ejemplo, los
+   números que va eligiendo al azar y el código que queda al final. Así
+   podremos verificar si las respuestas son correctas a medida que las hacemos
+   y podremos elegir mejor las propuestas en las pruebas.
+
+   ```pyodide
+   def elegir_codigo():
+       """Devuelve un codigo de 4 digitos elegido al azar"""
+       digitos = ('0','1','2','3','4','5','6','7','8','9')
+       codigo = ''
+       for i in range(4):
+           candidato = random.choice(digitos)
+           print('[DEBUG] candidato:', candidato)
+           # Debemos asegurarnos de no repetir digitos
+           while candidato in codigo:
+               candidato = random.choice(digitos)
+               print('[DEBUG] otro candidato:', candidato)
+           codigo = codigo + candidato
+           print('[DEBUG] el codigo va siendo:', codigo)
+       return codigo
+   ```
+
+   De esta manera podemos monitorear cómo se va formando el código que hay que
+   adivinar, y los candidatos que van apareciendo pero se rechazan por estar
+   repetidos:
+
+   ```text
+   $ python3 master_debug.py
+   Bienvenido/a al Mastermind!
+   Tienes que adivinar un numero de cuatro cifras distintas
+   [DEBUG] candidato: 8
+   [DEBUG] el codigo va siendo: 8
+   [DEBUG] candidato: 0
+   [DEBUG] el codigo va siendo: 80
+   [DEBUG] candidato: 2
+   [DEBUG] el codigo va siendo: 802
+   [DEBUG] candidato: 8
+   [DEBUG] otro candidato: 2
+   [DEBUG] otro candidato: 7
+   [DEBUG] el codigo va siendo: 8027
+   Que codigo propones?:
+   ```
+6. **Mantenimiento:**
+
+   Supongamos que queremos jugar el mismo juego, pero en lugar de hacerlo con un
+   número de cuatro cifras, adivinar uno de cinco. ¿Qué tendríamos que hacer para
+   cambiarlo?
+
+   Para empezar, habría que reemplazar el 4 en la línea 28 del programa por un
+   5, indicando que hay que elegir 5 dígitos al azar. Pero además, el ciclo en la
+   línea 40 también necesita cambiar la cantidad de veces que se va a ejecutar, 5
+   en lugar de 4. Y hay un lugar más, adentro del mensaje al usuario que indica las
+   instrucciones del juego en la línea 6.
+
+   El problema de ir cambiando estos números de a uno es que si quisiéramos volver
+   al programa de los 4 dígitos o quisiéramos cambiarlo por uno que juegue con 3,
+   tenemos que volver a hacer los reemplazos en todos lados cada vez que lo
+   queremos cambiar, y corremos el riesgo de olvidarnos de alguno e introducir
+   errores en el código.
+
+   Una forma de evitar esto es fijar la cantidad de cifras en una variable:
+
+   ```python
+   import random
+
+   CANT_DIGITOS = 5
+
+   def mastermind():
+       """Funcion principal del juego Mastermind"""
+       print("Bienvenido/a al Mastermind!")
+       print(f"Tienes que adivinar un numero de {\bfseries{CANT\_DIGITOS}} cifras distintas")
+   ```
+
+   Por convención, el nombre de la variable se escribe en mayúsculas, para indicar
+   que el valor asignado es constante a lo largo de la ejecución del programa.
+
+   En la función `elegir_codigo`:
+
+   ```python
+   def elegir_codigo():
+       """Devuelve un codigo de \bfseries{CANT\_DIGITOS} digitos elegido al azar"""
+       digitos = ('0','1','2','3','4','5','6','7','8','9')
+       codigo = ''
+       for i in range(CANT_DIGITOS):
+   ```
+
+   Y el chequeo de aciertos y coincidencias:
+
+   ```python
+   def analizar_propuesta(propuesta, codigo):
+       """Determina la cantidad de aciertos y coincidencias"""
+       aciertos = 0
+       coincidencias = 0
+       for i in range(CANT_DIGITOS):
+   ```
+
+   Con 5 dígitos, el juego se pone más difícil. Nos damos cuenta que si el jugador
+   no logra adivinar el código, el programa no termina: se queda preguntando
+   códigos y respondiendo aciertos y coincidencias para siempre. Entonces queremos
+   darle al usuario la posibilidad de rendirse y saber cuál era la respuesta y
+   terminar el programa.
+
+   Para esto agregamos en el ciclo `while` principal una condición
+   extra: para seguir preguntando, la propuesta tiene que ser distinta al
+   código pero además tiene que ser distinta del texto `"Me doy"`.
+
+   ```python
+   def mastermind():
+       ...
+       propuesta = input("Que codigo propones?: ")
+       ME_DOY = "Me doy"
+
+       while propuesta != codigo and propuesta != ME_DOY:
+   ```
+
+   Entonces, ahora no sólamente sale del `while` si acierta el
+   código, sino además si se rinde y quiere saber cuál era el código. Entonces
+   afuera del while tenemos que separar las dos posibilidades, y dar distintos
+   mensajes:
+
+   ```python
+       if propuesta == ME_DOY:
+           print(f"Mala suerte! El código era: {codigo}")
+       else:
+           print(f"Felicitaciones! Adivinaste el codigo en {intentos} intentos.")
+   ```
+
+   En el @lst-mastermind-enh se muestra el código completo luego de
+   aplicar las mejoras.
+
+   ::: {#lst-mastermind-enh}
+   ```{.python .number-lines}
+   import random
+
+   CANT_DIGITOS = 5
+
+   def mastermind():
+       """Funcion principal del juego Mastermind"""
+       print("Bienvenido/a al Mastermind!")
+       print(f"Tienes que adivinar un numero de {CANT_DIGITOS} cifras distintas")
+
+       codigo = elegir_codigo()
+       intentos = 1
+       propuesta = input("Que codigo propones?: ")
+       ME_DOY = "Me doy"
+
+       while propuesta != codigo and propuesta != ME_DOY:
+           intentos += 1
+           aciertos, coincidencias = analizar_propuesta(propuesta, codigo)
+           print("Tu propuesta ({}) tiene {} aciertos y {} coincidencias.".format(
+               propuesta,
+               aciertos,
+               coincidencias
+           ))
+           propuesta = input("Propone otro codigo: ")
+
+       if propuesta == ME_DOY:
+           print(f"Mala suerte! El código era: {codigo}")
+       else:
+           print(f"Felicitaciones! Adivinaste el codigo en {intentos} intentos.")
+
+   def elegir_codigo():
+       """Devuelve un codigo de CANT_DIGITOS digitos elegido al azar"""
+       digitos = ('0','1','2','3','4','5','6','7','8','9')
+       codigo = ''
+       for i in range(CANT_DIGITOS):
+           candidato = random.choice(digitos)
+           # Debemos asegurarnos de no repetir digitos
+           while candidato in codigo:
+               candidato = random.choice(digitos)
+           codigo = codigo + candidato
+       return codigo
+
+   def analizar_propuesta(propuesta, codigo):
+       """Determina la cantidad de aciertos y coincidencias"""
+       aciertos = 0
+       coincidencias = 0
+       for i in range(CANT_DIGITOS):
+           if propuesta[i] == codigo[i]:
+               aciertos = aciertos + 1
+           elif propuesta[i] in codigo:
+               coincidencias = coincidencias + 1
+       return aciertos, coincidencias
+
+   mastermind()
+   ```
+
+   `mastermind.py`: Juego Mastermind de 5
+    dígitos y con posibilidad de rendirse
+   :::
+
+::: {#exr-u06-07}
+En el el paso de Mantenimiento (Mantenimiento) usamos una variable que
+guardara el valor de la cantidad de dígitos para no tener que cambiarlo todas
+las veces. ¿Cómo podemos hacer para evitar esta variable usando la función
+`len(cadena)`?
+:::
+
+::: {#exr-u06-08}
+Modificar el programa para permitir repeticiones de dígitos.
+¡Cuidado con el cómputo de aciertos y coincidencias!
+:::
+
+## Resumen
+
+- Las cadenas de caracteres nos sirven para operar con todo tipo de
+  textos. Contamos con funciones para ver su longitud, sus elementos uno a
+  uno, o por segmentos, comparar estos elementos con otros, etc.
+
+::: {.referencia-python}
+::: {.sintaxis title="`len(cadena)`"}
+Devuelve el largo de una cadena, 0 si se trata de una cadena vacía.
+:::
+
+::: {.sintaxis title="`for caracter in cadena`"}
+Permite realizar una acción para cada una de las letras de una cadena.
+:::
+
+::: {.sintaxis title="`subcadena in cadena`"}
+Evalúa a `True` si la `cadena` contiene a la `subcadena`.
+:::
+
+::: {.sintaxis title="`cadena[i]`"}
+Corresponde al valor de la cadena en la posición `i`, comenzando
+desde 0.
+
+Si se utilizan números negativos, se puede acceder a los
+elementos desde el último (`-1`) hasta el primero
+(`-len(cadena)`).
+:::
+
+::: {.sintaxis title="`cadena[i:j]`"}
+Permite obtener un segmento de la cadena, desde la posición `i`
+inclusive, hasta la posición `j` exclusive.
+
+En el caso de que se omita `i`, se asume `0`. En el
+caso de que se omita `j`, se asume `len(cadena)`. Si
+se omiten ambos, se obtiene la cadena completa.
+:::
+
+::: {.sintaxis title="`f'...'` / `f'...'`"}
+Genera una cadena interpolada, reemplazando las marcas de formato por el valor
+correspondiente, luego de convertirlo de acuerdo a lo especificado en la
+marca de formato.
+
+Las marcas de formato se indican con `{}`, incluyendo opcionalmente
+diversos modificadores de conversión.
+
+A continuación una referencia de algunos modificadores de conversión utilizados
+frecuentemente:
+
+| **Modificador** | **Significado** | **Ejemplo** |
+| :--- | :--- | :--- |
+| `:d` | { Valor entero en base decimal} | `f'{10.5:d}'` $\rightarrow$ `'10'` |
+| `:o` | { Valor entero en base octal} | `f'{8:o}'` $\rightarrow$ `'10'` |
+| `:x` | { Valor entero en base hexadecimal} | `f'{16:x}'` $\rightarrow$ `'10'` |
+| `:f` | { Valor de punto flotante, en base decimal} | `f'{0.1**5:f}'` $\rightarrow$ `'0.000010'` |
+| `:.2f` | { Punto flotante, con dos dígitos de precisión} | `f'{0.1**5:.2f}'` $\rightarrow$ `'0.00'` |
+| `:e` | { Punto flotante, en notación exponencial} | `f'{0.1**5:e}'` $\rightarrow$ `'1.000000e-05'` |
+| `:g` | { Punto flotante, lo que sea más corto} | `f'{0.1**5:g}'` $\rightarrow$ `'0.00001'` |
+| `:.2s` | { Cadena recortada en 2 caracteres} | `f'{"Python":.2s}'` $\rightarrow$ `'Py'` |
+| `:<6s` | { Cadena alineada a la izquierda, ocupando 6 caracteres} | `f'{"Py":<6s}'` $\rightarrow$ `'Py '` |
+| `:^6s` | { Cadena centrada} | `f'{"Py":^6s}'` $\rightarrow$ `' Py '` |
+| `:>6s` | { Cadena alineada a la derecha} | `f'{"Py":>6s}'` $\rightarrow$ `' Py'` |
+:::
+
+::: {.sintaxis title="`cadena.format(valores)`"}
+Al igual que `f"..."`, genera una cadena interpolada, pero a partir de una
+cadena de formato separada de los valores a interpolar.
+:::
+
+::: {.sintaxis title="`cadena.isdigit()`"}
+Devuelve `True` si todos los caracteres de la cadena son dígitos, `False` en
+caso contrario.
+:::
+
+::: {.sintaxis title="`cadena.isalpha()`"}
+Devuelve `True` si todos los caracteres de la cadena son alfabéticos, `False` en
+caso contrario.
+:::
+
+::: {.sintaxis title="`cadena.isalnum()`"}
+Devuelve `True` si todos los caracteres de la cadena son alfanuméricos, `False` en
+caso contrario.
+:::
+
+::: {.sintaxis title="`cadena.capitalize()`"}
+Devuelve `True` si todos los caracteres de la cadena son alfanuméricos, `False` en
+caso contrario.
+:::
+
+::: {.sintaxis title="`cadena.upper()`"}
+Devuelve una copia de la cadena convertida a mayúsculas.
+:::
+
+::: {.sintaxis title="`cadena.lower()`"}
+Devuelve una copia de la cadena convertida a minúsculas.
+:::
+:::
+
+## Ejercicios
+
+::: {#exr-u06-09 .guia}
+Escribir funciones que dada una cadena de caracteres:
+
+::: {.partes}
+1. Imprima los dos primeros caracteres.
+2. Imprima los tres últimos caracteres.
+3. Imprima dicha cadena cada dos caracteres. Ej.: `'recta'` debería
+   imprimir `'rca'`
+4. Dicha cadena en sentido inverso. Ej.: `'hola mundo!'` debe
+   imprimir `'!odnum aloh'`
+5. Imprima la cadena en un sentido y en sentido inverso. Ej:
+   `'reflejo'` imprime `'reflejoojelfer'`.
+:::
+:::
+
+::: {#exr-u06-10 .guia}
+Escribir funciones que dada una cadena y un caracter:
+
+::: {.partes}
+1. Inserte el caracter entre cada letra de la cadena. Ej: `'separar'`
+   y `','` debería devolver `'s,e,p,a,r,a,r'`
+2. Reemplace todos los espacios por el caracter. Ej: `'mi archivo de
+   texto.txt'` y `'_'` debería devolver
+   `'mi_archivo_de_texto.txt'`
+3. Reemplace todos los dígitos en la cadena por el caracter. Ej: `'su
+   clave es: 1540'` y `'X'` debería devolver `'su clave es: XXXX'`
+4. Inserte el caracter cada 3 dígitos en la cadena. Ej.
+   `'2552552550'` y `'.'` debería devolver `'255.255.255.0'`
+:::
+:::
+
+::: {#exr-u06-11 .guia}
+Modificar las funciones anteriores, para que reciban un parámetro que indique
+la cantidad máxima de reemplazos o inserciones a realizar.
+:::
+
+::: {#exr-u06-12 .guia}
+Escribir una función que reciba una cadena que contiene un largo número entero y
+devuelva una cadena con el número y las separaciones de miles. Por ejemplo, si
+recibe `'1234567890'`, debe devolver `'1.234.567.890'`.
+:::
+
+::: {#exr-u06-13 .guia}
+Escribir una función que dada una cadena de caracteres, devuelva:
+
+::: {.partes}
+1. La primera letra de cada palabra. Por ejemplo, si recibe
+   `'Universal Serial Bus'` debe devolver `'USB'`.
+2. Dicha cadena con la primera letra de cada palabra en mayúsculas. Por
+   ejemplo, si recibe `'república argentina'` debe devolver
+   `'República Argentina'`.
+3. Las palabras que comiencen con la letra `A'. Por ejemplo, si recibe
+   `'Antes de ayer'` debe devolver `'Antes ayer'`
+:::
+:::
+
+::: {#exr-u06-14 .guia}
+Escribir funciones que dada una cadena de caracteres:
+
+::: {.partes}
+1. Devuelva solamente las letras consonantes. Por ejemplo, si recibe
+   `'algoritmos'` o `'logaritmos'` debe devolver `'lgrtms'`.
+2. Devuelva solamente las letras vocales. Por ejemplo, si recibe `'sin
+   consonantes'` debe devolver `'i ooae'`.
+3. Reemplace cada vocal por su siguiente vocal. Por ejemplo, si recibe
+   `'vestuario'` debe devolver `'vistaerou'`.
+4. Indique si se trata de un palíndromo. Por ejemplo, `'anita
+   lava la tina'` es un palíndromo (se lee igual de izquierda a derecha que de
+   derecha a izquierda).
+:::
+:::
+
+::: {#exr-u06-15 .guia}
+Escribir funciones que dadas dos cadenas de caracteres:
+
+::: {.partes}
+1. Indique si la segunda cadena es una subcadena de la primera. Por ejemplo,
+   `'cadena'` es una subcadena de `'subcadena'`.
+2. Devuelva la que sea anterior en orden alfábetico. Por ejemplo, si recibe
+   `'kde'` y `'gnome'` debe devolver `'gnome'`.
+:::
+:::
+
+::: {#exr-u06-16 .guia}
+Escribir una función que reciba una cadena de unos y ceros (es decir, un
+número en representación binaria) y devuelva el valor decimal
+correspondiente.
+:::
+
+::: {#exr-u06-17 .guia}
+Implementar la función `pedir_entero(mensaje, min, max)`, que debe imprimir el
+`mensaje` y luego esperar a que el usuario ingrese un valor. Si el valor
+ingresado no es un número entero, o no es un número entre `min` y `max`
+(inclusive), se le debe avisar al usuario y pedir el ingreso de otro valor.
+Una vez que el usuario ingresa un valor válido, la función lo debe devolver.
+
+Ejemplo:
+
+```text
+>>> z = pedir_entero("¿Cuál es tu número favorito?", -50, 50)
+¿Cuál es tu número favorito? [-50..50]:
+Por favor ingresa un número entre -50 y 50.
+¿Cuál es tu número favorito? [-50..50]: hola
+Por favor ingresa un número entre -50 y 50.
+¿Cuál es tu número favorito? [-50..50]: -60
+Por favor ingresa un número entre -50 y 50.
+¿Cuál es tu número favorito? [-50..50]: 51
+Por favor ingresa un número entre -50 y 50.
+¿Cuál es tu número favorito? [-50..50]: -16
+>>> z
+-16
+```
+:::

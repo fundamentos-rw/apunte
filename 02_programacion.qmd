@@ -1,0 +1,666 @@
+# Programas sencillos
+
+{{< include _pyodide_setup.qmd >}}
+
+
+En esta unidad empezaremos a resolver problemas sencillos, y a
+programarlos en Python.
+
+## Construcción de programas
+
+Cuando nos disponemos a escribir un programa debemos seguir una cierta cantidad
+de pasos para asegurarnos de que tendremos éxito en la tarea. La acción
+irreflexiva (me siento frente a la computadora y escribo rápidamente y sin
+pensar lo que me parece que es la solución) no constituye una actitud
+profesional (e ingenieril) de resolución de problemas. Toda construcción tiene
+que seguir una metodología, un protocolo de desarrollo.
+
+Existen muchas metodologías para construir programas, pero en este
+curso aplicaremos una sencilla, que es adecuada para
+la construcción de programas pequeños, y que se puede resumir en
+los siguientes pasos:
+
+1. **Analizar el problema.** Entender profundamente *cuál* es
+   el problema que se trata de resolver, incluyendo el contexto en el
+   cual se usará.
+
+   ::: {.observacion}
+   Una vez analizado el problema, asentar el análisis por escrito.
+   :::
+2. **Especificar la solución.** Éste es el punto en el cual
+   se describe *qué* debe hacer el programa, sin importar
+   el cómo. En el caso de los problemas sencillos que abordaremos,
+   deberemos decidir cuáles son los datos de entrada que se nos
+   proveen, cuáles son las salidas que debemos producir, y cuál es la
+   relación entre todos ellos.
+
+   ::: {.observacion}
+   Al especificar el problema a resolver, documentar la especificación por
+   escrito.
+   :::
+3. **Diseñar la solución.** Éste es el punto en el cuál
+   atacamos el *cómo* vamos a resolver el problema, cuáles son
+   los algoritmos y las estructuras de datos que usaremos. Analizamos
+   posibles variantes, y las decisiones las tomamos usando como dato
+   de la realidad el contexto en el que se aplicará la solución, y
+   los costos asociados a cada diseño.
+
+   ::: {.observacion}
+   Luego de diseñar la solución, asentar por escrito el diseño, asegurándonos de
+   que esté completo.
+   :::
+4. **Implementar el diseño.** Traducir a un lenguaje de
+   programación (en nuestro caso, y por el momento, Python) el diseño
+   que elegimos en el punto anterior.
+
+   ::: {.observacion}
+   La implementación también se debe documentar, con comentarios
+   dentro y fuera del código, al respecto de qué hace el programa, cómo lo hace y
+   por qué lo hace de esa forma.
+   :::
+5. **Probar el programa.** Diseñar un conjunto de pruebas
+   para probar cada una de sus partes por separado, y también la
+   correcta integración entre ellas. Utilizar la *depuración* como
+   instrumento para descubir dónde se producen ciertos errores.
+
+   ::: {.observacion}
+   Al ejecutar las pruebas, documentar los resultados obtenidos.
+   :::
+6. **Mantener el programa.** Realizar los cambios en
+   respuesta a nuevas demandas.
+
+   ::: {.observacion}
+   Cuando se realicen cambios, es necesario documentar el análisis,
+   la especificación, el diseño, la implementación y las pruebas que surjan para
+   llevar estos cambios a cabo.
+   :::
+
+## Realizando un programa sencillo
+
+Al leer un artículo en una revista norteamericana que contiene información de
+longitudes expresadas en millas, pies y pulgadas, queremos poder convertir esas
+distancias de modo que sean fáciles de entender. Para ello, decidimos escribir
+un programa que convierta las longitudes del sistema inglés al sistema métrico
+decimal.
+
+Antes de comenzar a programar, utilizamos la guía de la sección anterior, para
+analizar, especificar, diseñar, implementar y probar el problema.
+
+1. **Análisis del problema.** En este caso el problema es
+   sencillo: nos dan un valor expresado en millas, pies y pulgadas y
+   queremos transformarlo en un valor en el sistema métrico decimal.
+   Sin embargo hay varias respuestas posibles, porque no hemos fijado
+   en qué unidad queremos el resultado. Supongamos que decidimos que
+   queremos expresar todo en metros.
+2. **Especificación.** Debemos establecer la relación entre
+   los datos de entrada y los datos de salida. Ante todo debemos
+   averiguar los valores para la conversión de las unidades básicas.
+   Buscando en Internet encontramos la siguiente tabla:
+
+   - 1 milla = 1.609344 km
+   - 1 pie = 30.48 cm
+   - 1 pulgada = 2.54 cm
+
+   ::: {.atencion}
+   A lo largo de todo el curso usaremos punto decimal,
+   en lugar de coma decimal, para representar valores no enteros,
+   dado que esa es la notación que utiliza Python.
+   :::
+
+   La tabla obtenida no traduce las longitudes a metros. La manipulamos para
+   llevar todo a metros:
+
+   - 1 milla = 1609.344 m
+   - 1 pie = 0.3048 m
+   - 1 pulgada = 0.0254 m
+
+   Si una longitud se expresa como $L$ millas, $F$ pies y $P$ pulgadas, su
+   conversión a metros se calculará como:
+
+   $$
+   M = 1609.344 * L + 0.3048 * F + 0.0254 * P
+   $$
+
+   Hemos especificado el problema. Pasamos entonces a la próxima etapa.
+3. **Diseño.** La estructura de este programa es sencilla:
+   leer los datos de entrada, calcular la solución, mostrar el
+   resultado, o *Entrada-Cálculo-Salida*.
+
+   Antes de escribir el programa, escribiremos en *pseudocódigo*
+   (un castellano preciso que se usa para describir lo que hace un
+   programa) una descripción del mismo:
+
+   ```text
+   Leer cuántas millas tiene la longitud dada
+    (y referenciarlo con la variable millas)
+
+   Leer cuántos pies tiene la longitud dada
+    (y referenciarlo con la variable pies)
+
+   Leer cuántas pulgadas tiene la longitud dada
+    (y referenciarlo con la variable pulgadas)
+
+   Calcular metros = 1609.344 * millas +
+       0.3048 * pies + 0.0254 * pulgadas
+
+   Mostrar por pantalla la variable metros
+   ```
+4. **Implementación.** Ahora estamos en condiciones de
+   traducir este pseudocódigo a un programa en lenguaje Python:
+
+   ::: {#lst-u02-01}
+   ```{.python .number-lines}
+   def main():
+       print("Convierte medidas inglesas a sistema metrico")
+
+       millas = int(input("Cuántas millas?: "))
+       pies = int(input("Y cuántos pies?: "))
+       pulgadas = int(input("Y cuántas pulgadas?: "))
+
+       metros = 1609.344 * millas + 0.3048 * pies + 0.0254 * pulgadas
+       print("La longitud es de ", metros, " metros")
+
+   main()
+   ```
+
+   `ametrico.py`: Convierte medidas inglesas a sistema metrico
+   :::
+
+   ::: {.nota}
+   En nuestra implementación decidimos dar el nombre `main` a la función principal
+   del programa. Esto no es más que una convención: «main» significa
+   «principal» en inglés.
+   :::
+5. **Prueba.** Probaremos el programa con valores para los que conocemos
+   la solución:
+
+   - 1 milla, 0 pies, 0 pulgadas (el resultado debe ser 1609.344 metros).
+   - 0 millas, 1 pie, 0 pulgada (el resultado debe ser 0.3048 metros).
+   - 0 millas, 0 pies, 1 pulgada (el resultado debe ser 0.0254 metros).
+
+   La prueba la documentaremos con la sesión de Python
+   correspondiente a las tres invocaciones a `ametrico.py`.
+
+En la sección anterior hicimos hincapié en la necesidad de
+documentar todo el proceso de desarrollo. En este ejemplo la
+documentación completa del proceso lo constituye todo lo escrito
+en esta sección.
+
+## Piezas de un programa Python
+
+Cuando empezamos a hablar en un idioma extranjero es posible que nos entiendan
+pese a que cometamos errores. No sucede lo mismo con los lenguajes de
+programación: la computadora no nos entenderá si nos desviamos un poco de
+alguna de las reglas.
+
+Por eso es que para poder empezar a programar en Python es necesario conocer los elementos
+que constituyen un programa en dicho lenguaje y las reglas para construirlos.
+
+### Nombres
+
+Ya hemos visto que se usan nombres para denominar a los programas
+(`ametrico`) y para denominar a las funciones dentro de un
+módulo (`main`). Cuando queremos dar nombres a valores usamos
+variables (`millas`, `pies`, `pulgadas`,
+`metros`). Todos esos nombres se llaman *identificadores*
+y Python tiene reglas sobre qué es un identificador válido y qué
+no lo es.
+
+Un identificador comienza con una letra o con guión bajo (_) y
+luego sigue con una secuencia de letras, números y guiones bajos.
+Los espacios no están permitidos dentro de los identificadores.
+
+Los siguientes son todos identificadores válidos de Python:
+
+- `hola`
+- `hola12t`
+- `_hola`
+- `Hola`
+
+Python distingue mayúsculas de minúsculas, así que `Hola` es
+un identificador y `hola` es otro identificador.
+
+::: {.observacion}
+Por convención, no usaremos identificadores que empiezan con mayúscula.
+:::
+
+Los siguientes son todos identificadores inválidos de Python:
+
+- `hola a12t`
+- `8hola`
+- `hola\%`
+- `Hola*9`
+
+Python reserva 31 palabras para describir la estructura del
+programa, y no permite que se usen como identificadores. Cuando en
+un programa nos encontramos con que un nombre no es admitido pese
+a que su formato es válido, seguramente se trata de una de las
+palabras de esta lista, a la que llamaremos de *palabras
+reservadas*. Esta es la lista completa de las palabras reservadas de
+Python:
+
+```text
+False      class      finally    is         return
+None       continue   for        lambda     try
+True       def        from       nonlocal   while
+and        del        global     not        with
+as         elif       if         or         yield
+assert     else       import     pass
+break      except     in         raise
+```
+
+### Expresiones
+
+Una *expresión* es una porción de código Python que produce o
+calcula un *valor* (resultado).
+
+- La expresión más sencilla es un valor *literal*. Por ejemplo,
+   la expresión `12345` produce el valor numérico 12345.
+- Una expresión puede ser una *variable*, y el valor que produce es el
+   que tiene asociada la variable en el estado. Por ejemplo, si `x` $\rightarrow$ 5 en
+   el estado, entonces el resultado de la expresión `x` es el valor 5.
+- Usamos *operaciones* para combinar expresiones y construir
+  expresiones más complejas:
+
+  - Si `x` es como antes, `x + 1` es una expresión cuyo
+    resultado es 6.
+  - Si en el estado `millas` $\rightarrow$ 1, `pies` $\rightarrow$ 0 y
+    `pulgadas` $\rightarrow$ 0, entonces
+    `1609.344 * millas + 0.3048 * pies + 0.0254 * pulgadas` es una
+    expresión cuyo resultado es 1609.344.
+  - La exponenciación se representa con el símbolo `**`. Por
+    ejemplo, `x**3` significa $x^3$.
+  - Se pueden usar paréntesis para indicar un orden de
+    evaluación: `((b * b) - (4 * a * c)) / (2 * a)`.
+  - Igual que en la notación matemática, si no hay paréntesis en la
+    expresión, primero se agrupan las exponenciaciones, luego los
+    productos y cocientes, y luego las sumas y restas.
+  - Hay que prestar atención con lo que sucede con los
+    cocientes:
+
+    - La expresión `6 / 4` produce el valor `1.5`.
+    - La expresión `6 // 4` produce el valor `1`, que es el resultado de la
+       *división entera* entre 6 y 4.
+    - La expresión |6
+       *resto de la división entera* entre 6 y 4.
+
+    Como vimos en la @sec-punto-flotante, los números pueden ser tanto
+    enteros (`0`, `111`, `-24`, almacenados internamente en forma exacta),
+    como reales (`0.0`, `12.5`, `-12.5`, representados internamente en
+    forma aproximada como números *de punto flotante*). Dado que los
+    números enteros y reales se representan de manera diferente, se
+    comportan de manera diferente frente a las operaciones. En Python, los
+    números enteros se denominan `int` (de *integer*), y los números
+    reales `float` (de *floating point*).
+- Una expresión puede ser una *llamada a una función*: si `f` es una
+   función que recibe un parámetro, y `x` es una variable, la expresión `f(x)`
+   produce el valor que devuelve la función `f` al invocarla pasándole el valor
+   de `x` por parámetro.
+
+   Algunos ejemplos:
+
+  - `input()` produce el valor ingresado por teclado tal como se lo digita.
+  - `abs(x)` produce el valor absoluto del número pasado por parámetro.
+
+::: {#exr-u02-01}
+Aplicando las reglas matemáticas de asociatividad, decidir
+cuáles de las siguientes expresiones son iguales entre sí:
+
+::: {.partes}
+1. `((b * b) - (4 * a * c)) / (2 * a)`
+2. `((b * b) - (4 * a * c)) // (2 * a)`
+3. `(b * b - 4 * a * c) / (2 * a)`
+4. `b * b - 4 * a * c / 2 * a`
+5. `(b * b) - (4 * a * c / 2 * a)`
+6. `1 / 2 * b`
+7. `b / 2`
+:::
+:::
+
+::: {#exr-u02-02}
+Escribir un programa que le asigne a `a`, `b` y
+`c` los valores 10, 100 y 1000 respectivamente y evalúe las
+expresiones del ejercicio anterior.
+:::
+
+::: {#exr-u02-03}
+Escribir un programa que le asigne a `a`, `b` y
+`c` los valores 10.0, 100.0 y 1000.0 respectivamente y evalúe las
+expresiones del ejercicio anterior.
+:::
+
+### No sólo de números viven los programas {#sec-nosolo}
+
+No sólo tendremos expresiones numéricas en un programa Python.
+Recordemos el programa que se usó para saludar a muchos amigos:
+
+```pyodide
+def hola(alguien):
+    return "Hola " + alguien + "! Estoy programando en Python."
+```
+
+Para invocar a ese programa y hacer que saludara a Ana había que
+escribir `hola("Ana")`.
+La variable `alguien` en dicha invocación queda ligada a un
+valor que es una *cadena de caracteres* (letras, dígitos, símbolos,
+etc.), en este caso, `"Ana"`.
+
+Como en la sección anterior, veremos las reglas de qué constituyen
+expresiones con caracteres:
+
+- Una expresión puede ser simplemente una cadena de texto. El resultado de
+   la expresión literal `'Ana'` es precisamente el valor `'Ana'`.
+- Una variable puede estar asociada a una cadena de texto: si
+   `amiga` $\rightarrow$ `'Ana'` en el estado, entonces el
+   resultado de la expresión `amiga` es el valor `'Ana'`.
+- Se puede usar comillas simples o dobles para representar cadenas simples:
+   `'Ana'` y `"Ana"` son equivalentes.
+- Se puede usar tres comillas (simples o dobles) para representar cadenas
+   que incluyen más de una línea de texto:
+
+  ```pyodide
+  martin_fierro = """Aquí me pongo a cantar
+  al compás de la vigüela,
+  que al hombre que lo desvela
+  una pena estraordinaria,
+  como el ave solitaria
+  con el cantar se consuela."""
+  ```
+- Usamos operaciones para combinar expresiones y construir
+  expresiones más complejas, pero atención con qué operaciones están
+  permitidas sobre cadenas:
+
+  - El signo `+` no representa la suma sino la
+     *concatenación* de cadenas: Si `amiga` es como antes,
+     `amiga + 'Laura'` es una expresión cuyo valor es
+     `AnaLaura`.
+
+    ::: {.atencion}
+    No se puede sumar cadenas con números.
+
+    ```python
+    >>> amiga="Ana"
+    >>> amiga+'Laura'
+    'AnaLaura'
+    >>> amiga+3
+    Traceback (most recent call last):
+      File "<stdin>", line 1, in <module>
+    TypeError: cannot concatenate 'str' and 'int' objects
+    >>>
+    ```
+    :::
+  - El signo `*` permite repetir una cadena una cantidad de veces:
+     `amiga * 3` es una expresión cuyo valor es
+     `'AnaAnaAna'`.
+
+    ::: {.atencion}
+    No se pueden multiplicar cadenas entre sí
+
+    ```python
+    >>> amiga * 3
+    'AnaAnaAna'
+    >>> amiga * amiga
+    Traceback (most recent call last):
+      File "<stdin>", line 1, in <module>
+    TypeError: can't multiply sequence by non-int of type 'str'
+    ```
+    :::
+
+### Instrucciones {#sec-instruccion-expresion}
+
+Las *instrucciones* son las órdenes que entiende Python. En general cada
+línea de un programa Python corresponde a una instrucción. Algunos ejemplos de
+instrucciones que ya hemos utilizado:
+
+- La instrucción de asignación `<nombre> = <valor>`.
+- La instrucción `return <expresión>`, que provoca que una función devuelva
+   el valor resultante de evaluar la expresión.
+- La instrucción más simple que hemos utilizado es la que contiene una
+   única `<expresión>`, y el efecto de dicha instrucción es que Python evalúa
+   la expresión y descarta su resultado. El siguiente es un programa válido
+   en el que todas las instrucciones son del tipo `<expresión>`:
+
+  ```pyodide
+  0
+  23.9
+  abs(-10)
+  "Este programa no hace nada útil :("
+  ```
+
+### Ciclos definidos
+
+Algunas instrucciones son compuestas, como por ejemplo la instrucción `for`,
+que indica a Python que queremos inicializar un *ciclo definido*:
+
+```pyodide
+for x in range(n1, n2):
+    print(x * x)
+```
+
+Un ciclo definido es de la forma
+
+```python
+for <nombre> in <expresión>:
+    <cuerpo>
+```
+
+El ciclo `for` es una instrucción compuesta ya que incluye una línea de
+inicialización y un `<cuerpo>`, que a su vez está formado por una o más
+instrucciones.
+
+Decimos que el ciclo es definido porque una vez evaluada la `<expresión>`
+(cuyo resultado debe ser una *secuencia de valores*),
+se sabe exactamente cuántas veces se ejecutará
+el `<cuerpo>` y qué valores tomará la variable `<nombre>`.
+
+En nuestro ejemplo la secuencia de valores resultante de la expresión
+`range(n1, n2)` es el intervalo de enteros `[n1, n1+1, ..., n2-1]` y la variable
+es `x`.
+
+La secuencia de valores se puede indicar como:
+
+- `range(n)`. Establece como secuencia de valores a
+   `[0, 1, ..., n-1]`.
+- `range(n1, n2)`. Establece como secuencia de valores a
+  `[n1, n1+1, ..., n2-1]`.
+- Se puede definir a mano una secuencia entre corchetes. Por ejemplo,
+
+  ```pyodide
+  for x in [1, 3, 9, 27]:
+      print(x * x)
+  ```
+
+  imprimirá los cuadrados de los números 1, 3, 9 y 27.
+
+## Una guía para el diseño
+
+En su artículo «How to program it», Simon Thompson plantea
+algunas preguntas a sus alumnos que son muy útiles para la etapa
+de diseño:
+
+- ¿Has visto este problema antes, aunque sea de manera
+  ligeramente diferente?
+- ¿Conoces un problema relacionado? ¿Conoces un programa que
+  pueda ser útil?
+- Observa la especificación. Intenta encontrar un
+  problema que te resulte familiar y que tenga la misma
+  especificación o una parecida.
+- Supongamos que hay un problema relacionado, y que ya fue
+  resuelto. ¿Puedes usarlo? ¿Puedes usar sus resultados? ¿Puedes usar sus
+  métodos? ¿Puedes agregarle alguna parte auxiliar a ese programa del que ya
+  dispones?
+- Si no puedes resolver el problema propuesto, intenta
+  resolver uno relacionado. ¿Puedes imaginarte uno relacionado que
+  sea más fácil de resolver? ¿Uno más general? ¿Uno más específico?
+  ¿Un problema análogo?
+- ¿Puedes resolver una parte del problema? ¿Puedes sacar algo
+  útil de los datos de entrada? ¿Puedes pensar qué información es
+  útil para calcular las salidas? ¿De qué manera se puede manipular
+  las entradas y las salidas de modo tal que estén «más cerca»
+  unas de las otras?
+- ¿Utilizaste todos los datos de entrada? ¿Utilizaste las condiciones
+  especiales sobre los datos de entrada que aparecen en el
+  enunciado? ¿Has tenido en cuenta todos los requisitos que se
+  enuncian en la especificación?
+
+## Calidad de software
+
+Los programas que hemos construido hasta ahora son pequeños y simples. Existen
+proyectos de software profesionales de tamaños muy diversos, yendo desde
+programas sencillos desarrollados por una única persona hasta
+proyectos gigantescos, con millones de líneas de código y desarrollados
+durante años por miles de personas.
+
+::: {.sabias-que}
+Uno de los proyectos de código abierto más colosales es el núcleo
+del sistema operativo Linux. Fue publicado por primera vez en 1991, y aun
+hoy sigue en desarrollo activo. El código fuente es
+público^[<https://github.com/torvalds/linux>], y cualquiera
+puede contribuir aportando mejoras. Hasta la versión 4.13 publicada en 2017
+participaron más de $15\,000$ personas, creando en total más de 24 millones de
+líneas de código.
+:::
+
+Cuanto más grande es un proyecto de software, más difícil es su construcción y
+mantenimiento, y más tenemos que prestar atención a la *calidad* con la
+que está construido. Presentamos aquí una lista no completa de propiedades que
+contribuyen a la calidad, y algunas preguntas que podemos hacer para medir
+cuánto contribuye cada factor:
+
+- **Confiabilidad:** ¿El sistema resuelve el problema inicial en
+   forma correcta? ¿Lo resuelve siempre o a veces falla? ¿Cuántas
+   veces falla en un período de tiempo?
+- **Testabilidad:** ¿Qué tan fácil es probar que el sistema
+   funciona correctamente? ¿Hay algún proceso de pruebas automáticas o
+   manuales?
+- **Performance:** ¿Cuánto tarda el sistema en producir un
+   resultado? ¿Cuántos recursos consume (memoria, espacio en disco,
+   etc.)?
+- **Usabilidad:** ¿Puede un nuevo usuario aprender a utilizar el
+   sistema fácilmente? ¿Las operaciones más comunes son fáciles de
+   realizar?
+- **Mantenibilidad:** ¿Qué tan legible y entendible es el código?
+   ¿Qué tan fácil es modificar el comportamiento del programa o
+   agregar nuevas funcionalidades?
+- **Escalabilidad:** ¿Cómo se comporta el sistema cuando
+   se incrementa la demanda (cantidad de usuarios, cantidad de datos,
+   etc.)?
+- **Portabilidad:** ¿El sistema puede funcionar en diferentes
+   plataformas (arquitecturas de procesador, sistemas operativos,
+   navegadores web, etc.)?
+- **Seguridad:** ¿Los datos sensibles están protegidos de ataques
+   informáticos? ¿Qué tan difícil es para un atacante tomar el control,
+   desestabilizar o dañar el sistema?
+
+Por supuesto, cada proyecto es particular y algunos de las propiedades
+mencionadas tendrán más o menos prioridad según el caso. En particular en este
+curso nos concentraremos más en que nuestros programas sean confiables y
+mantenibles, y también prestaremos atención a la performance (sobre todo al
+comparar diferentes algoritmos).
+
+## Ejercicios
+
+En los ejercicios a continuación, utilizar los conceptos de análisis,
+especificación y diseño antes de realizar la implementación.
+
+::: {#exr-u02-04}
+Ciclos definidos
+
+::: {.partes}
+1. Escribir un ciclo definido para imprimir por pantalla
+   todos los números entre 10 y 20.
+2. Escribir un ciclo definido que salude por pantalla a
+   sus cinco mejores amigos/as.
+3. Escribir un programa que use un ciclo definido con
+   rango numérico, que pregunte los nombres de sus cinco mejores
+   amigos/as, y los salude.
+4. Escribir un programa que use un ciclo definido con
+   rango numérico, que pregunte los nombres de sus seis mejores
+   amigos/as, y los salude.
+5. Escribir un programa que use un ciclo definido con
+   rango numérico, que averigue a cuántos amigos quieren saludar, les
+   pregunte los nombres de esos amigos/as, y los salude.
+:::
+:::
+
+::: {#exr-u02-05 .guia}
+Escribir una función que reciba una cantidad de pesos,
+una tasa de interés y un número de años y devuelva el monto
+final a obtener. La fórmula a utilizar es:
+
+$$
+C_n = C \times \left(1+\frac{x}{100}\right)^n
+$$
+
+Donde $C$ es el capital inicial, $x$ es la tasa de interés y $n$ es el
+número de años a calcular.
+:::
+
+::: {#exr-u02-06 .guia}
+Utilizando la función del ejercicio anterior, escribir un programa que le
+pregunte al usuario la cantidad de pesos inicial, la tasa de interés y el
+número de años y muestre el monto final a obtener.
+:::
+
+::: {#exr-u02-07 .guia}
+Escribir una función que convierta un valor dado en grados Fahrenheit a
+grados Celsius. Recordar que la fórmula para la conversión es:
+$F = \frac{9}{5}C+32$
+:::
+
+::: {#exr-u02-08 .guia}
+Escribir un programa que utilice la función anterior para generar una tabla de conversión de
+temperaturas, desde 0 °F hasta 120 °F, de 10 en 10.
+:::
+
+::: {#exr-u02-09 .guia}
+::: {.partes}
+1. Escribir una función que dado un número entero devuelva 1 si el mismo
+   es impar y 0 si fuera par.
+2. Escribir una función que dado un número entero devuelva 0 si el mismo
+   es impar y 1 si fuera par.
+3. Escribir una función que dado un número entero devuelva el dígito de las unidades.
+   Por ejemplo, para 153 debe devolver 3.
+4. Escribir una función que dado un número devuelva el primer número múltiplo
+   de 10 inferior a él. Por ejemplo, para 153 debe devolver 150.
+:::
+:::
+
+::: {#exr-u02-10 .guia}
+Escribir un programa que imprima todos los números pares entre dos números
+que se le pidan al usuario.
+:::
+
+::: {#exr-u02-11 .guia}
+Escribir un programa que le pregunte al usuario un número $n$
+e imprima los primeros $n$ números triangulares, junto con su
+índice. Los números triangulares se obtienen mediante la suma de los números
+naturales desde $1$ hasta $n$. Es decir, si se piden los primeros 5
+números triangulares, el programa debe imprimir:
+
+```text
+1 - 1
+2 - 3
+3 - 6
+4 - 10
+5 - 15
+```
+
+**Nota**: hacerlo usando y sin usar la ecuación $\sum_{i=1}^n i = n\,(n+1)/2$.
+¿Cuál realiza más operaciones?
+:::
+
+::: {#exr-u02-12 .guia}
+Escribir un programa que tome una cantidad $m$ de valores ingresados
+por el usuario, a cada uno le calcule el factorial (utilizando la función escrita en el @exr-factorial) e imprima el resultado junto con el número de orden correspondiente.
+:::
+
+::: {#exr-u02-13 .guia}
+Escribir un programa que imprima por pantalla todas las fichas de dominó, de
+una por línea y sin repetir.
+:::
+
+::: {#exr-u02-14 .guia}
+Modificar el programa anterior para que pueda generar fichas de un juego
+que puede tener números de 0 a $n$.
+:::

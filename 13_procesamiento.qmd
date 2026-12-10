@@ -1,0 +1,238 @@
+# Procesamiento de archivos
+
+{{< include _pyodide_setup.qmd >}}
+
+En la @sec-archivos se explicó como abrir, leer y escribir datos en
+los archivos. En general se quiere poder procesar la información que contienen
+estos archivos, para hacer algo útil con ella.
+
+Dentro de las operaciones a realizar más sencillas se encuentran los
+denominados *filtros*, programas que procesan la entrada línea por
+línea, pudiendo seleccionar qué líneas formarán parte de la salida y
+pudiendo aplicar una operación determinada a cada una de estas líneas antes
+de pasarla a la salida.
+
+En esta unidad se muestran algunas formas más complejas de procesar la
+información leída, que resultan útiles para procesar grandes cantidades de
+datos, evitando cargar la totalidad de los mismos en memoria.
+
+## Corte de control
+
+La idea básica de este algoritmo es poder analizar información, generalmente
+provista mediante *registros*, agrupándolos según diversos criterios.
+Como precondición se incluye que la información debe estar ordenada según
+los mismos criterios por los que se la quiera agrupar. De modo que si
+varios registros tienen el mismo valor en uno de sus *campos*, se
+encuentren juntos, formando un grupo.
+
+Se lo utiliza principalmente para realizar reportes que requieren
+subtotales, cantidades o promedios parciales u otros valores similares.
+
+El algoritmo consiste en ir recorriendo la información, de modo que cada vez
+que se produzca un cambio en alguno de los campos correspondiente a uno de los
+criterios, se ejecutan los pasos correspondientes a la finalización de un
+criterio y el comienzo del siguiente.
+
+### Ejemplo {.unnumbered}
+
+Supongamos que en un archivo **csv** tenemos los datos de las ventas de
+una empresa a sus clientes y se necesita obtener las ventas por cliente,
+mes por mes, con un total por año, otro por cliente y uno de las ventas
+totales. El formato está especificado de la siguiente forma:
+
+```text
+cliente,año,mes,día,venta
+```
+
+Para poder hacer el reporte como se solicita, el archivo debe estar ordenado en
+primer lugar por `cliente`, luego por `año`, y luego por `mes`.
+
+Teniendo el archivo ordenado de esta manera, es posible recorrerlo e ir
+realizando los subtotales correspondientes, a medida que se los va
+obteniendo. Se muestra la implementación en el @lst-ventas.
+
+::: {#lst-ventas}
+```{.python .number-lines}
+import csv
+
+def ventas_clientes_mes(archivo_ventas):
+    """Calcula totales por mes, año y cliente a partir de la
+    información almacenada en el archivo CSV, que debe tener
+    el formato: cliente,año,mes,día,venta"""
+
+    with open(archivo_ventas) as f:
+        ventas_csv = csv.reader(f)
+
+        item = next(ventas_csv, None)
+        total = 0
+
+        while item:
+            # Inicialización para el bucle de cliente
+            cliente = item[0]
+            total_cliente = 0
+            print(f"Cliente: {cliente}")
+
+            while item and item[0] == cliente:
+                # Inicialización para el bucle de año
+                año = item[1]
+                total_año = 0
+                print(f"\tAño: {año}")
+
+                while item and item[0] == cliente and item[1] == año:
+                    mes, monto = item[2], float(item[4])
+                    print(f"\t\tVentas del mes {mes}: {monto:.2f}")
+                    total_año += monto
+
+                    # Siguiente registro
+                    item = next(ventas_csv, None)
+
+                # Final del bucle de año
+                print(f"\tTotal para el año {año}: {total_año:.2f}")
+                total_cliente += total_año
+
+            # Final del bucle de cliente
+            print(f"Total para el cliente {cliente}: {total_cliente:.2f}\n")
+            total += total_cliente
+
+        # Final del bucle principal
+        print(f"Total general: {:total.2f}")
+```
+
+`ventas.py`: **Ejemplo de corte de control.** Recorre un archivo
+	de ventas e imprime totales y subtotales
+:::
+
+Se puede ver que para resolver el problema es necesario contar con tres
+bucles anidados, que van incrementando la cantidad de condiciones a
+verificar.
+
+::: {.observacion}
+Las soluciones de corte de control son siempre de esta forma: una serie de
+bucles anidados, que incluyen las condiciones del bucle padre y agregan su
+propia condición, y el movimiento hacia el siguiente registro se realiza en
+el bucle con mayor nivel de anidación.
+:::
+
+::: {.nota}
+En `ventas.py` utilizamos una función que no habíamos mencionado hasta ahora:
+
+```text
+item = next(ventas_csv, None)
+```
+
+La función `next` lee el siguiente registro del archivo CSV y lo devuelve.
+Cuando no quedan más registros para leer, devuelve el valor que le pasamos en
+el segundo parámetro (`None`).
+:::
+
+## Apareo
+
+Así como el corte de control nos sirve para generar un reporte, el apareo nos
+sirve para asociar/relacionar datos que se encuentran en distintos archivos.
+
+La idea básica es: a partir de dos archivos (uno principal y otro
+relacionado) que tienen alguna información que los enlace, generar un
+tercero (o una salida por pantalla), como una mezcla de los dos.
+
+Para hacer esto es conveniente que ambos archivos estén ordenados por el valor
+que los relaciona.
+
+### Ejemplo {.unnumbered}
+
+Por ejemplo, si se tiene un archivo con un listado de alumnos (padrón,
+apellido, nombre, carrera), y otro archivo que contiene las notas de esos
+alumnos (padrón, materia, nota), y se quieren listar todas las notas que
+corresponden a cada uno de los alumnos, se lo puede hacer como se muestra en el
+@lst-notas.
+
+::: {#lst-notas}
+```{.python .number-lines}
+import csv
+
+def imprimir_notas_alumnos(alumnos, notas):
+    """Procesa los archivos de alumnos y notas, y por cada
+    alumno imprime todas las notas que le corresponden."""
+    with open(notas) as f_notas, open(alumnos) as f_alumnos:
+        notas_csv = csv.reader(f_notas)
+        alumnos_csv = csv.reader(f_alumnos)
+
+        # Saltea los encabezados
+        next(notas_csv)
+        next(alumnos_csv)
+
+        # Empieza a leer
+        alumno = next(alumnos_csv, None)
+        nota = next(notas_csv, None)
+        while alumno:
+            padron, apellido, nombre, carrera = alumno
+            print(f"{apellido}, {nombre} ({padron})")
+            if not nota or nota[0] != padron:
+                print("\tNo se registran notas")
+            while nota and nota[0] == padron:
+                print(f"\t{nota[1]}: {nota[2]}")
+                nota = next(notas_csv, None)
+            alumno = next(alumnos_csv, None)
+```
+
+`notas.py`: **Ejemplo de apareo.** Recorre un archivo de alumnos
+	y otro de notas e imprime las notas que corresponden a cada alumno
+:::
+
+En este ejemplo usamos apareo de datos para combinar y mostrar
+información. De forma similar se puede utilizar para agregar información nueva,
+borrar información o modificar datos de la tabla principal. Gran parte de las
+bases de datos relacionales basan su funcionamiento en estas funcionalidades.
+
+::: {.content-visible when-format="html"}
+### Probalo en el navegador {.unnumbered}
+
+Podés ejecutar el ejemplo de apareo leyendo los archivos `src/12_procesamiento/alumnos.csv` y `src/12_procesamiento/notas.csv` precargados en el sistema de archivos virtual de Pyodide (abiertos con `encoding="latin-1"`, ya que los CSV originales están codificados en ISO-8859-1):
+
+```pyodide
+import csv
+
+with (
+    open("src/12_procesamiento/notas.csv", encoding="latin-1") as f_notas,
+    open("src/12_procesamiento/alumnos.csv", encoding="latin-1") as f_alumnos,
+):
+    notas_csv = csv.reader(f_notas)
+    alumnos_csv = csv.reader(f_alumnos)
+    next(notas_csv)
+    next(alumnos_csv)
+
+    alumno = next(alumnos_csv, None)
+    nota = next(notas_csv, None)
+    while alumno:
+        padron, apellido, nombre, carrera = alumno
+        print(f"{apellido}, {nombre} ({padron})")
+        if not nota or nota[0] != padron:
+            print("\tNo se registran notas")
+        while nota and nota[0] == padron:
+            print(f"\t{nota[1]}: {nota[2]}")
+            nota = next(notas_csv, None)
+        alumno = next(alumnos_csv, None)
+```
+
+También podés inspeccionar el contenido de `src/12_procesamiento/ventas.csv`:
+
+```pyodide
+import csv
+
+with open("src/12_procesamiento/ventas.csv") as f:
+    for fila in csv.reader(f):
+        print(fila)
+```
+:::
+
+## Resumen
+
+- Existen diversas formas de procesar archivos con grandes cantidades de
+  	información. Se puede simplemente filtrar la entrada para obtener una
+  	salida, o se pueden realizar operaciones más complejas como el **corte
+  	de control** o el **apareo**
+- El corte de control es una técnica de procesamiento de datos
+  ordenados por diversos criterios, que permite agruparlos para obtener
+  subtotales.
+- El apareo es una técnica de procesamiento que involucra dos o más
+  	archivos con datos ordenados, y permite generar una salida combinada a
+  	partir de los mismos.

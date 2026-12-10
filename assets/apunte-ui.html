@@ -1,0 +1,20 @@
+<script>
+// Traducción al español de los controles del editor interactivo quarto-live
+document.addEventListener("DOMContentLoaded", () => {
+  const translateButtons = () => {
+    document.querySelectorAll(".exercise-editor-btn-run-code").forEach((btn) => {
+      if (btn.textContent.trim() === "Run Code") {
+        btn.innerHTML = '<i class="bi bi-play-fill"></i> Ejecutar';
+      }
+    });
+    document.querySelectorAll(".exercise-editor-btn-start-over").forEach((btn) => {
+      if (btn.textContent.trim() === "Start Over") {
+        btn.innerHTML = '<i class="bi bi-arrow-counterclockwise"></i> Reiniciar';
+      }
+    });
+  };
+  translateButtons();
+  const observer = new MutationObserver(translateButtons);
+  observer.observe(document.body, { childList: true, subtree: true });
+});
+</script>

@@ -1,0 +1,127 @@
+# Lenguaje C
+
+::: {#exr-c-01 .guia}
+Escribir una función que permita calcular el área de un rectángulo dada su base y altura.
+:::
+
+::: {#exr-c-02 .guia}
+Escribir una función que reciba un número entero `n` y calcule el factorial de `n`.
+
+::: {.partes}
+1. En forma iterativa.
+2. En forma recursiva.
+:::
+:::
+
+::: {#exr-c-03 .guia}
+Escribir una función que reciba un arreglo de números y la cantidad de elementos, y devuelva el promedio.
+:::
+
+::: {#exr-c-04 .guia}
+Usando las funciones `printf` y `sizeof`, escribir un programa que imprima el tamaño en bytes de cada uno de los siguientes tipos: `bool`, `char`, `short`, `int`, `long`, `float`, `double`, `bool*`, `char*`, `short*`, `int*`, `long*`, `float*`, `double*`.
+:::
+
+::: {#exr-c-05 .guia}
+Implementar la función `unsigned int strlen(const char *s)` que devuelve la longitud de la cadena `s` (sin contar el último caracter `'\0'`).
+
+::: {.partes}
+1. En forma iterativa.
+2. En forma recursiva.
+:::
+:::
+
+::: {#exr-c-06 .guia}
+Implementar la función `void invertir(char *s)` que invierte la cadena `s` (*in-place*).
+:::
+
+::: {#exr-c-07 .guia}
+Implementar la función `void strcpy(const char *origen, char *destino)` que copia la cadena `origen` en la dirección de memoria apuntada por `destino`. Asumir que `destino` apunta a un arreglo de caracteres con espacio suficiente (`strlen(origen) + 1`).
+:::
+
+::: {#exr-c-08 .guia}
+Implementar una función que recibe un arreglo de números y su longitud y lo ordena mediante el algoritmo de ordenamiento por selección.
+:::
+
+::: {#exr-c-09 .guia}
+Implementar una función que reciba un `mensaje` y dos números enteros `min` y `max`. La función debe pedir al usuario que ingrese un número entero entre `min` y `max` (inclusive) y devolverlo. Si el usuario ingresa un valor inválido se le debe informar y pedir que ingrese un nuevo valor, repitiendo hasta que ingrese un número válido.
+:::
+
+::: {#exr-c-10 .guia}
+Implementar una función que reciba una cadena de texto y luego imprima la cadena enmarcada entre asteriscos (`*`). Asumir que la cadena no contiene ningún caracter `\n`. Por ejemplo, si se recibe la cadena `"Lenguaje C"`, debe imprimir:
+
+```text
+**************
+* Lenguaje C *
+**************
+```
+:::
+
+::: {#exr-c-11 .guia}
+Implementar una función que reciba una cadena de texto `s` y un número entero `n`, y devuelva una cadena de texto que contiene la cadena `s` repetida `n` veces. La cadena producida debe ser alojada en el *heap*, y debe terminar con un `\0`.
+:::
+
+::: {#exr-c-12 .guia}
+Analizar el funcionamiento de la siguiente función en lenguaje C. ¿Hay algún problema en su implementación?
+
+```c
+void f() {
+    int *p = malloc(sizeof(int) * 100);
+    for (int i = 0; i < 10; i++) {
+        p[i] = i+1000;
+    }
+    for (int j = 0; j < 100; j++) {
+        printf("%d\n", p[i]);
+    }
+}
+```
+:::
+
+::: {#exr-c-13 .guia}
+Considerar el siguiente ejemplo. ¿La invocación a `free` realmente libera la memoria apuntada por el puntero `a`?
+
+```c
+int *a = malloc(42);
+int *b = a;
+free(b);
+```
+:::
+
+::: {#exr-c-14 .guia}
+Considerar el siguiente ejemplo. ¿Hay algún problema con la implementación?
+
+```c
+char *nombre;
+fputs("Ingresa tu nombre: ", stdout);
+fgets(nombre, 100, stdin);
+printf("Hola %s!\n", nombre);
+```
+:::
+
+::: {#exr-c-15 .guia}
+Escribir una función que se comporte como la función `input` de Python. Debe recibir un mensaje a imprimir, y luego debe leer una línea de texto de la consola y devolverla. La cadena producida debe ser alojada en el *heap*, y debe terminar con un `\0`. Asumir que la línea de texto ingresada no puede superar los 100 caracteres. Utilizar las funciones de la biblioteca estándar `fputs` y `fgets`.
+:::
+
+::: {#exr-c-16 .guia}
+Escribir un programa que genere un archivo binario grabando en él los números enteros del 0 al 1000000.
+:::
+
+::: {#exr-c-17 .guia}
+Escribir un programa que cargue un arreglo de números enteros con los números almacenados en el archivo generado en el punto anterior.
+
+::: {.partes}
+1. Asumiendo que se conoce la cantidad de números a leer.
+2. [★]{.dificil} Asumiendo que no se conoce la cantidad de números a leer.
+:::
+:::
+
+::: {#exr-c-18 .guia}
+Dada la definición de la estructura `persona_t` como se muestra a continuación, escribir funciones para leer y escribir un arreglo de personas en un archivo:
+
+```c
+struct persona {
+    unsigned uint32_t dni;
+    char nombre[100];
+};
+typedef struct persona persona_t;
+```
+:::

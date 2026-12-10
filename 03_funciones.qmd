@@ -1,0 +1,826 @@
+# Funciones {#sec-funciones}
+
+{{< include _pyodide_setup.qmd >}}
+
+
+En la primera unidad vimos que el programador puede definir nuevas
+instrucciones, que llamamos *funciones*. En particular lo aplicamos a la
+construcción de una función llamada `hola` que saluda a todos a
+quienes queramos saludar:
+
+```pyodide
+def hola(alguien):
+	return "Hola " + alguien + "! Estoy programando en Python."
+```
+
+La función `hola` recibe un único *parámetro* (`alguien`). Para llamar a
+una función debemos asociar cada uno de los parámetros con algún valor
+determinado (que se denomina *argumento*). Por ejemplo, podemos invocar a
+la función `hola` dos veces, para saludar a Ana y a Juan, haciendo que
+`alguien` se asocie al valor `"Ana"` en la primera llamada
+y al valor `"Juan"` en la segunda. La función en cada caso devolverá
+un *resultado* que que se calcula a partir del argumento.
+
+```pyodide
+print(hola("Ana"))  # -> 'Hola Ana! Estoy programando en Python.'
+print(hola("Juan"))  # -> 'Hola Juan! Estoy programando en Python.'
+```
+
+En general, las funciones pueden recibir ninguno, uno o más parámetros
+(separados por comas), y pueden o no devolver un resultado.
+
+::: {#fig-u03-01}
+![](graficos/diagramas/funcion.svg){fig-align="center" width="72%" fig-alt="Esquema de una función como caja negra con parámetros de entrada y un resultado de salida."}
+
+Una función recibe parámetros y devuelve un resultado.}
+
+Una función recibe parámetros y devuelve un resultado.
+:::
+
+## Documentación de funciones
+
+Cada función escrita por un programador realiza una tarea específica. Cuando
+la cantidad de funciones disponibles para ser utilizadas es grande, puede ser
+difícil recordar exactamente qué hace cada función. Es por eso que es
+extremadamente importante documentar en cada función cuál es la tarea que
+realiza, cuáles son los parámetros que recibe y qué es lo que devuelve, para
+que a la hora de utilizarla sea lo pueda hacer correctamente.
+
+Por convención, la documentación de una función se coloca en la primera línea
+del cuerpo de la misma, como una cadena de caracteres (que, como vimos en la
+@sec-instruccion-expresion, es una instrucción que no tiene ningún
+efecto). Dado que la documentación suele ocupar más de una línea de texto,
+se acostumbra encerrarla entre tres pares de comillas.
+
+Así, para la función vista en el ejemplo anterior:
+
+```pyodide
+def hola(alguien):
+    """Devuelve un saludo dirigido a la persona indicada por parámetro."""
+    return "Hola " + alguien + "! Estoy programando en Python."
+```
+
+::: {.sabias-que}
+Cuando una función definida está correctamente documentada, es posible acceder
+a su documentación mediante la función `help` provista por Python.
+Suponiendo que la función `hola` está definida en el archivo `saludo.py`:
+
+```pyodide
+import saludo
+help(saludo.hola)
+```
+
+De esta forma no es necesario mirar el código de una función para saber lo que
+hace, simplemente llamando a `help` es posible obtener esta
+información.
+
+En la @sec-modulos se explica qué hace la instrucción `import`.
+:::
+
+## Imprimir versus devolver
+
+Supongamos que tenemos una medida de tiempo expresada en horas, minutos y
+segundos, y queremos calcular la cantidad total de segundos. Cuando nos
+disponemos a escribir una función en Python para resolver este problema nos
+enfrentamos con dos posibilidades:
+
+1. *Devolver* el resultado con la instrucción `return`.
+2. *Imprimir* el resultado llamando a la función `print`.
+
+A continuación mostramos ambas implementaciones:
+
+```pyodide
+def devolver_segundos(horas, minutos, segundos):
+    """Transforma en segundos una medida de tiempo expresada en
+       horas, minutos y segundos"""
+    return 3600 * horas + 60 * minutos + segundos
+
+def imprimir_segundos(horas, minutos, segundos):
+    """Imprime una medida de tiempo expresada en horas, minutos y
+       segundos, luego de transformarla en segundos"""
+    print(3600 * horas + 60 * minutos + segundos)
+```
+
+Veamos si funcionan:
+
+```pyodide
+print(devolver_segundos(1, 10, 10))  # -> 4210
+print(imprimir_segundos(1, 10, 10))  # -> 4210
+```
+
+Aparentemente el comportamiento de ambas funciones es idéntico, pero hay una
+gran diferencia. La función `devolver_segundos` nos permite hacer algo como
+esto:
+
+```pyodide
+s1 = devolver_segundos(1, 10, 10)
+s2 = devolver_segundos(2, 32, 20)
+print(s1 + s2)  # -> 13350
+```
+
+En cambio, la función `imprimir_segundos` nos impide utilizar el resultado de
+la llamada para hacer otras operaciones; lo único que podemos hacer es
+mostrarlo en pantalla. Por eso decimos que `devolver_segundos` es más
+*reutilizable*. Por ejemplo, podemos reutilizar `devolver_segundos` en la
+implementación de `imprimir_segundos`, pero no a la inversa:
+
+```pyodide
+def imprimir_segundos(horas, minutos, segundos):
+    """Imprime una medida de tiempo expresada en horas, minutos y
+       segundos, luego de transformarla en segundos"""
+    print(devolver_segundos(horas, minutos, segundos))
+```
+
+Contar con funciones es de gran utilidad, ya que nos permite ir armando una
+biblioteca de soluciones a problemas simples, que se pueden reutilizar en la
+resolución de problemas más complejos, tal como lo sugiere Thompson en «How to
+program it».
+
+En este sentido, más útil que tener una biblioteca donde los resultados
+se imprimen por pantalla, es contar con una biblioteca donde los
+resultados se devuelven, para poder manipular los resultados de esas funciones
+a voluntad: imprimirlos, usarlos para realizar cálculos más complejos, etc.
+
+::: {.observacion}
+En general, una función es más reutilizable si devuelve un resultado
+(utilizando `return`) en lugar de imprimirlo (utilizando `print`).
+Análogamente, una función es más reutilizable si recibe parámetros en lugar
+de leer datos mediante la función `input`.
+:::
+
+::: {#exr-u03-01}
+Escribir una función `repite_hola` que reciba como
+parámetro un número entero `n` y escriba por pantalla el mensaje
+`"Hola"` `n` veces. Invocarla con distintos valores de
+`n`.
+:::
+
+::: {#exr-u03-02}
+Escribir otra función `repite_hola` que reciba como
+parámetro un número entero `n` y devuelva la cadena formada por
+`n` concatenaciones de `"Hola"`. Invocarla con distintos
+valores de `n`.
+:::
+
+::: {#exr-u03-03}
+Escribir una función `repite_saludo` que reciba como
+parámetro un número entero `n` y una cadena `saludo` y
+escriba por pantalla el valor de `saludo` `n` veces.
+Invocarla con distintos valores de `n` y de `saludo`.
+:::
+
+::: {#exr-u03-04}
+Escribir otra función `repite_saludo` que reciba como
+parámetro un número entero `n` y una cadena `saludo`
+devuelva el valor de `n` concatenaciones de `saludo`.
+Invocarla con distintos valores de `n` y de `saludo`.
+:::
+
+## Cómo usar una función en un programa
+
+Las funciones son útiles porque nos permiten repetir la misma operación (puede
+que con argumentos distintos) todas las veces que las necesitemos en un
+programa, sin tener que reescribir la lista de pasos para realizar la operación
+cada vez.
+
+Supongamos que necesitamos un programa que permita transformar tres duraciones
+de tiempo en segundos:
+
+1. **Análisis:** El programa debe pedir al usuario tres duraciones
+    expresadas en horas, minutos y segundos, y las tiene que mostrar en
+    pantalla expresadas en segundos.
+2. **Especificación:**
+
+   - **Entradas:** Tres duraciones leídas de teclado y expresadas en horas,
+     minutos y segundos.
+   - **Salidas:** Mostrar por pantalla cada una de las duraciones
+      ingresadas, convertidas a segundos. Para cada juego de datos de entrada
+      ($h$, $m$, $s$) se obtiene entonces $3600 h + 60 m + s$, y se muestra
+      ese resultado por pantalla.
+3. **Diseño:**
+
+   - Se tienen que leer tres conjuntos de datos y para cada conjunto hacer lo
+     mismo; se trata entonces de un programa con estructura de ciclo definido de
+     tres pasos:
+
+     ```text
+     repetir 3 veces:
+         <hacer cosas>
+     ```
+   - El cuerpo del ciclo (`<hacer cosas>`) tiene la estructura
+     *Entrada-Cálculo-Salida*. En pseudocódigo:
+
+     ```text
+     Leer cuántas horas tiene el tiempo dado
+      (y referenciarlo con la variable h)
+
+     Leer cuántos minutos tiene tiene el tiempo dado
+      (y referenciarlo con la variable m)
+
+     Leer cuántos segundos tiene el tiempo dado
+      (y referenciarlo con la variable s)
+
+     Mostrar por pantalla 3600 * h + 60 * m + s
+     ```
+
+     Pero la conversión a segundos es exactamente lo que hace nuestra función
+     `devolver_segundos`. Si la renombramos a `a_segundos`, podemos hacer que
+     el cuerpo del ciclo se diseñe como:
+
+     ```text
+     Leer cuántas horas tiene la duración dada
+      (y referenciarlo con la variable h)
+
+     Leer cuántos minutos tiene tiene la duración dada
+      (y referenciarlo con la variable m)
+
+     Leer cuántas segundos tiene la duración dada
+      (y referenciarlo con la variable s)
+
+     Invocar la función a_segundos(h, m, s) y
+     mostrar el resultado en pantalla.
+     ```
+   - El pseudocódigo final queda:
+
+     ```text
+     repetir 3 veces:
+         Leer cuántas horas tiene la duración dada
+          (y referenciarlo con la variable h)
+
+         Leer cuántos minutos tiene la duración dada
+          (y referenciarlo con la variable m)
+
+         Leer cuántos segundos tiene la duración dada
+          (y referenciarlo con la variable s)
+
+         Invocar la función a_segundos(h, m, s) y
+         mostrar el resultado en pantalla.
+     ```
+4. **Implementación:** A partir del diseño, se escribe el programa
+   Python que se muestra en el @lst-trestiempos, que se guardará
+   en el archivo `tres_tiempos.py`.
+
+   ::: {#lst-trestiempos}
+   ```{.python .number-lines}
+   def a_segundos(horas, minutos, segundos):
+       """Transforma en segundos una medida de tiempo expresada en
+          horas, minutos y segundos"""
+       return 3600 * horas + 60 * minutos + segundos
+
+   def main():
+       """Lee tres tiempos expresados en horas, minutos y segundos,
+          y muestra en pantalla su conversión a segundos"""
+       for x in range(3):
+           h = int(input("Cuantas horas?: "))
+           m = int(input("Cuantos minutos?: "))
+           s = int(input("Cuantos segundos?: "))
+           print("Son", a_segundos(h, m, s), "segundos")
+
+   main()
+   ```
+
+   `tres_tiempos.py`: Lee tres tiempos y los imprime en segundos
+   :::
+5. **Prueba:** Probamos el programa con las ternas $(1,0,0)$, $(0,1,0)$ y
+   $(0,0,1)$:
+
+   ```text
+   $ python3 tres_tiempos.py
+   Cuantas horas?: 1
+   Cuantos minutos?: 0
+   Cuantos segundos?: 0
+   Son 3600 segundos
+   Cuantas horas?: 0
+   Cuantos minutos?: 1
+   Cuantos segundos?: 0
+   Son 60 segundos
+   Cuantas horas?: 0
+   Cuantos minutos?: 0
+   Cuantos segundos?: 1
+   Son 1 segundos
+   ```
+
+## Alcance de las variables
+
+Ya hemos visto que podemos definir variables, ya sea dentro o fuera del cuerpo
+de una función. Veamos un ejemplo, utilizando la función `suma_cuadrados` de la
+@sec-conceptos:
+
+```pyodide
+def suma_cuadrados(n):
+    suma = 0
+    for x in range(1, n + 1):
+        suma = suma + cuadrado(x)
+    return suma
+y = suma_cuadrados(5)
+```
+
+¿Qué pasa si intentamos utilizar la variable `suma` fuera de la función?
+
+```python
+>>> suma
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'suma' is not defined
+>>>
+```
+
+::: {.observacion}
+Las variables y los parámetros que se declaran dentro de una función no existen
+fuera de ella, y por eso se las denomina *variables locales*. Fuera de la
+función se puede acceder únicamente al valor que devuelve mediante `return`.
+:::
+
+Veamos en detalle qué sucede cuando invocamos a la función mediante la
+instrucción:
+
+```pyodide
+y = suma_cuadrados(5)
+```
+
+1. Se invoca a `suma_cuadrados` con el argumento 5, y se ejecuta
+    el cuerpo de la función con la variable local `n` $\rightarrow$ 5.
+2. La función declara una variable local `suma` $\rightarrow$ 0.
+3. Cuando la ejecución llega a la línea `return suma`, la variable `suma`
+    $\rightarrow$ 55. Por lo tanto, la función devuelve el valor 55.
+4. La función termina su ejecución, y con ella dejan de existir todas sus
+    variables locales: `n` y `suma`.
+5. Se declara la variable `y` $\rightarrow$ 55, que es el valor que devolvió la
+    función.
+
+Si la función no devolviera ningún valor, la variable `y` no quedaría asociada
+a ningún valor^[Técnicamente, quedaría asociada con un valor especial
+llamado `None`.].
+
+## Un ejemplo completo
+
+Un usuario nos plantea su problema: necesita que se facture el uso de un teléfono.
+Nos informará la tarifa por segundo, cuántas comunicaciones se realizaron,
+la duración de cada comunicación expresada en horas, minutos y segundos.
+Como resultado deberemos informar la duración en segundos de cada comunicación y
+su costo.
+
+::: {.solucion}
+Aplicaremos los pasos aprendidos:
+
+1. **Análisis:**
+
+   - ¿Cuántas tarifas distintas se usan? Una sola (la llamaremos $p$).
+   - ¿Cuántas comunicaciones se realizaron? La cantidad de comunicaciones (a
+     la que llamaremos $n$) se informa cuando se inicia el programa.
+   - ¿En qué formato vienen las duraciones de las comunicaciones? Vienen como
+      ternas $(h, m, s)$.
+   - ¿Qué se hace con esas ternas? Se convierten a segundos y se calcula el costo de cada
+     comunicación multiplicando el tiempo por la tarifa.
+2. **Especificación:**
+
+   - **Entradas:**
+
+     - Una tarifa $p$ expresada en pesos/segundo.
+     - Una cantidad $n$ de llamadas telefónicas.
+     - $n$ duraciones de llamadas leídas de teclado y expresadas en horas, minutos y segundos.
+   - **Salidas:** Mostrar por pantalla las $n$ duraciones ingresadas, convertidas a segundos,
+     y su costo.
+     Para cada juego de datos de entrada $(h, m, s)$ se imprime:
+     $$ 3600 h + 60 m + s $$
+     $$ p \cdot (3600 h + 60 m + s) $$
+3. **Diseño:**
+
+   Lo primero que hacemos es buscar un programa que haga algo análogo y ver si se
+   lo puede modificar para resolver nuestro problema. Hay similitudes entre el requerimiento
+   y el programa `tres_tiempos` que desarrollamos anteriormente. 
+   Veamos las diferencias entre sus especificaciones.
+
+   ::: {layout-ncol=2}
+   ::: {}
+   **`tres_tiempos.py`**
+
+   «`text
+   repetir 3 veces:
+    <hacer cosas>
+   «`
+
+   El cuerpo del ciclo:
+
+   «`text
+   Leer el valor de h
+   Leer el valor de m
+   Leer el valor de s
+   Mostrar a_segundos(h, m, s)
+   «`
+   :::
+
+   ::: {}
+   **`tarifador.py`**
+
+   «`text
+   leer el valor de p
+   leer el valor de n
+   repetir n veces:
+    <hacer cosas>
+   «`
+
+   El cuerpo del ciclo:
+
+   «`text
+   Leer el valor de h
+   Leer el valor de m
+   Leer el valor de s
+   duracion = a_segundos(h, m, s)
+   costo = duracion * p
+   Mostrar duracion y costo
+   «`
+   :::
+   :::
+4. **Implementación:** El programa resultante se muestra en el @lst-tarifador.
+
+   ::: {#lst-tarifador}
+   ```{.python .number-lines}
+   def main():
+       """El usuario ingresa la tarifa por segundo, cuántas
+          comunicaciones se realizaron, y la duracion de cada
+          comunicación expresada en horas, minutos y segundos. Como
+          resultado se informa la duración en segundos de cada
+          comunicación y su costo."""
+
+       p = float(input("¿Cuánto cuesta 1 segundo de comunicacion?: "))
+       n = int(input("¿Cuántas comunicaciones hubo?: "))
+       for x in range(n):
+           h = int(input("¿Cuántas horas?: "))
+           m = int(input("¿Cuántos minutos?: "))
+           s = int(input("¿Cuántos segundos?: "))
+           duracion = a_segundos(h, m, s)
+           costo = duracion * p
+           print("Duracion:", duracion, "segundos. Costo: $", costo)
+
+   def a_segundos(horas, minutos, segundos):
+       """Transforma en segundos una medida de tiempo expresada en
+          horas, minutos y segundos"""
+   	return 3600 * horas + 60 * minutos + segundos
+
+   main()
+   ```
+
+   `tarifador.py`: Programa para calcular el costo
+    de uso de un teléfono.
+   :::
+5. **Prueba:** Lo probamos con una tarifa de $ 0.40 el segundo y tres
+   ternas de `(1,0,0)`, `(0,1,0)` y `(0,0,1)`:
+
+   ```text
+   $ python3 tarifador.py
+   Cuanto cuesta 1 segundo de comunicacion?: 0.40
+   Cuantas comunicaciones hubo?: 3
+   Cuantas horas?: 1
+   Cuantos minutos?: 0
+   Cuantos segundos?: 0
+   Duracion: 3600 segundos. Costo: $ 1440.0
+   Cuantas horas?: 0
+   Cuantos minutos?: 1
+   Cuantos segundos?: 0
+   Duracion: 60 segundos. Costo: $ 24.0
+   Cuantas horas?: 0
+   Cuantos minutos?: 0
+   Cuantos segundos?: 1
+   Duracion: 1 segundos. Costo: $ 0.4
+   ```
+6. **Mantenimiento:**
+
+   ::: {#exr-u03-05}
+   Corregir el programa para que:
+
+   - Informe el costo en pesos y centavos, en lugar de un número decimal.
+   - Informe cuál fue el total facturado en la corrida.
+   :::
+:::
+
+## Devolver múltiples resultados {#sec-multiple-return}
+
+Escribir una función que, dada una duración en segundos sin fracciones
+(representada por un número entero), calcule la misma duración en horas,
+minutos y segundos.
+
+::: {.solucion}
+La especificación es sencilla:
+
+- La cantidad de horas es la duración informada en segundos dividida
+  por 3600 (división entera).
+- La cantidad de minutos es el resto de la división del paso 1,
+  dividido por 60 (división entera).
+- La cantidad de segundos es el resto de la división del paso 2.
+- Es importante notar que si la duración no se informa como un número
+  entero, todas las operaciones que se indican más arriba carecen de sentido.
+
+¿Cómo hacemos para devolver más de un valor? En realidad lo que se espera
+de esta función es que devuelva una terna de valores: si ya calculamos
+`h`, `m` y `s`, lo que debemos devolver
+es la terna `(h, m, s)`:
+
+```pyodide
+def a_hms(segundos):
+   """Dada una duración entera en segundos
+      se la convierte a horas, minutos y segundos"""
+   h = segundos // 3600
+   m = (segundos % 3600) // 60
+   s = (segundos % 3600) % 60
+   return h, m, s
+```
+:::
+
+Esto es lo que sucede al invocar esta función:
+
+```pyodide
+h, m, s = a_hms(3661)
+print("Son", h, "horas", m, "minutos", s, "segundos")
+```
+
+::: {.sabias-que}
+Cuando la función debe devolver múltiples resultados, se empaquetan todos juntos
+en una *n-upla* (secuencia de valores separados por comas) del tamaño adecuado.
+
+Esta característica está presente en Python, Ruby, Haskell y algunos otros pocos
+lenguajes. En los lenguajes en los que esta característica no está
+presente, como C, Pascal o Java, es necesario recurrir a otras
+técnicas más complejas para poder obtener un comportamiento similar.
+:::
+
+Respecto de la variable que hará referencia al resultado de la invocación,
+se podrá usar tanto una n-upla de variables, como en el ejemplo anterior
+(en cuyo caso podremos nombrar en forma separada cada uno de los resultados),
+o bien se podrá usar una sola variable (en cuyo caso se considerará que
+el resultado tiene un solo nombre y la forma de una n-upla):
+
+```pyodide
+hms = a_hms(3661)
+print(hms)
+```
+
+::: {.atencion}
+Si se usa una n-upla de variables para referirse a un resultado,
+la cantidad de variables tiene que coincidir con la cantidad de valores que
+se devuelven.
+
+```python
+>>> x, y = a_hms(3661)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ValueError: too many values to unpack
+>>> x, y, w, z = a_hms(3661)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ValueError: need more than 3 values to unpack
+```
+:::
+
+## Módulos {#sec-modulos}
+
+A medida que los programas se hacen más grandes y complejos suele ser
+conveniente dividirlos en *módulos*. Cada uno de los programas que
+escribimos hasta ahora están formados por un único módulo, ya que cada archivo
+`.py` es un módulo.
+
+::: {#lst-modulo-saludos}
+```{.python .number-lines}
+def hola(nombre)
+    return "Hola, " + nombre
+
+def adios(nombre)
+    return "Adiós, " + nombre
+```
+
+`saludos.py`: Módulo con funciones para
+ saludar
+:::
+
+::: {#lst-modulo-main}
+```{.python .number-lines}
+import saludos
+
+def main()
+    nombre = input("¿Cuál es tu nombre?")
+    print(saludos.hola(nombre))
+    print(saludos.adios(nombre))
+
+main()
+```
+
+`main.py`: Módulo principal del programa
+:::
+
+En @lst-modulo-saludos y @lst-modulo-main se muestra un ejemplo
+de un programa formado por dos módulos, `saludos` y `main`:
+
+- El módulo `saludos` define dos funciones: `hola` y `adios`. Notar que lo
+   único que hacemos es definir funciones pero nunca las llamamos, justamente
+   porque las vamos a invocar desde el módulo `main`.
+- Lo primero que hacemos en el módulo `main` es utilizar la instrucción de
+   Python `import saludos`, para indicar al intérprete que queremos utilizar
+   las funciones definidas en el módulo `saludos`. Luego las invocamos, con la
+   diferencia de que tenemos que anteceder el nombre de cada función con el
+   nombre del módulo y un punto: en este caso `saludos.hola` y `saludos.chau`.
+   Y finalmente llamamos a la función `main()`.
+
+Para ejecutar el programa lo hacemos con el comando `python main.py`. Cuando el
+intérprete encuentre la instrucción `import saludo` automáticamente buscará el
+archivo `saludos.py` y lo ejecutará.
+
+### Módulos estándar
+
+Se dice que «Python viene con las baterías incluidas». Esto es porque el
+intérprete incluye un conjunto numeroso de módulos ya implementados con
+utilidades de uso general: matemática, acceso al
+sistema operativo y la red, depuración, criptografía, compresión, interfaces
+gráficas… ¡Incluso hay una tortuga!
+
+::: {.sabias-que}
+El lenguaje de programación *Logo*, creado en 1967 y utilizado
+principalmente con fines educativos, introdujo la idea de crear dibujos
+utilizando la metáfora de una *tortuga* que se mueve por la pantalla
+obedeciendo a comandos simples.
+
+El módulo `turtle` de Python nos permite crear dibujos usando un sistema muy
+similar al de Logo:
+
+```python
+import turtle
+
+turtle.shape("turtle")
+turtle.color('red', 'yellow')
+turtle.begin_fill()
+for i in range(5):
+    turtle.forward(200)
+    turtle.right(144)
+turtle.end_fill()
+turtle.done()
+```
+
+ 
+
+![](graficos/turtle.png){fig-align="center"}
+:::
+
+La lista completa de módulos incluidos y sus respectivas instrucciones de uso
+se puede ver en
+<https://docs.python.org/3/library/index.html>.
+
+## Resumen
+
+- Una función puede recibir ninguno, uno o más parámetros.
+  Adicionalmente puede leer datos de la entrada del teclado.
+- Una función puede no devolver nada, o devolver uno o más valores.
+  Adicionalmente puede imprimir mensajes para
+  comunicarlos al usuario.
+- No es posible acceder a las variables definidas dentro de una función
+  desde el programa principal. Si se quiere utilizar algún valor calculado en
+  la función, será necesario devolverlo.
+- Cuando una función realice un cálculo o una operación,
+  es preferible que reciba los datos necesarios mediante los parámetros de
+  la función, y que devuelva el resultado. Las funciones que
+  leen datos del teclado o imprimen mensajes son menos reutilizables.
+- Es altamente recomendable documentar cada función que se
+  escribe, para poder saber qué parámetros recibe, qué devuelve y qué
+  hace sin necesidad de leer el código.
+
+::: {.referencia-python}
+::: {.sintaxis title="`def funcion(param1, param2, param3):`"}
+Permite definir funciones, que pueden tener ninguno, uno o más
+parámetros. El cuerpo de la función debe estar un nivel de sangría
+más adentro que la declaración de la función.
+
+```python
+def funcion(param1, param2, param3):
+    # hacer algo con los parametros
+```
+:::
+
+::: {.sintaxis title="Documentación de funciones"}
+Si en la primera línea de la función se ingresa una cadena de
+caracteres, la misma por convención pasa a ser la documentación
+de la función, que puede ser accedida mendiante el comando
+`help(funcion)`.
+
+```pyodide
+def funcion():
+    """Esta es la documentación de la función"""
+    # hacer algo
+```
+:::
+
+::: {.sintaxis title="`return valor`"}
+Dentro de una función se utiliza la instrucción `return`
+para indicar el valor que la función debe devolver.
+Una vez que se ejecuta esta instrucción, se termina la ejecución de la
+función, sin importar si es la última línea o no.
+Si la función no contiene esta instrucción, no devuelve nada.
+:::
+
+::: {.sintaxis title="`return valor1, valor2, valor3`"}
+Si se desea devolver más de un valor, se los *empaqueta* en
+una n-upla de valores. Esta n-upla puede o no ser desempaquetada al
+invocar la función:
+
+```pyodide
+def f(valor):
+    # operar
+    return a1, a2, a3
+
+# desempaquetado:
+v1, v2, v3 = f(x)
+# empaquetado
+v = f(y)
+```
+:::
+
+::: {.sintaxis title="`import modulo`"}
+Permite utilizar funciones y valores definidos en el módulo especificado.
+Las referencias deben ser precedidas por el nombre del módulo y un punto.
+
+```pyodide
+import math
+print(math.cos(2 * math.pi))  # -> 1.0
+```
+:::
+
+::: {.sintaxis title="`import modulo as variable`"}
+Hace lo mismo que `import modulo`, pero nos permite llamar al módulo con
+una variable nombrada por nosotros.
+
+```pyodide
+import math as matematica
+print(matematica.cos(2 * matematica.pi))  # -> 1.0
+```
+:::
+
+::: {.sintaxis title="`from modulo import ref1, ref2, ...`"}
+Similar a `import modulo`, pero importando únicamente las funciones y valores
+especificados, y además eliminando la necesidad de anteponer el nombre del
+módulo al utilizarlos:
+
+```pyodide
+from math import cos, pi
+print(cos(2 * pi))  # -> 1.0
+```
+:::
+:::
+
+## Ejercicios
+
+::: {#exr-u03-06 .guia}
+Escribir dos funciones que permitan calcular:
+
+::: {.partes}
+1. La duración en segundos de un intervalo dado en horas, minutos y segundos.
+2. La duración en horas, minutos y segundos de un intervalo dado en segundos.
+:::
+:::
+
+::: {#exr-u03-07 .guia}
+Usando las funciones del ejercicio anterior, escribir un programa que pida al
+usuario dos intervalos expresados en horas, minutos y segundos, sume sus
+duraciones, y muestre por pantalla la duración total en horas, minutos y segundos.
+:::
+
+::: {#exr-u03-08 .guia}
+Escribir una función que, dados cuatro números, devuelva el mayor
+producto de dos de ellos. Por ejemplo, si recibe los números 1, 5, -2,
+-4 debe devolver 8, que es el producto más grande que se puede obtener
+entre ellos ($8 = -2 \times -4$).
+:::
+
+::: {#exr-u03-09 .guia}
+**Área de polígonos**
+
+::: {.partes}
+1. Escribir una función que reciba las coordenadas de un vector en
+    $\mathbb{R}^3$ (`x,y,z`) y devuelva la norma del vector, dada por
+    $\lVert\overrightarrow{(x,y,z)}\rVert=\sqrt{x^2+y^2+z^2}$.  
+    Ejemplo: `norma(3, 2, -4)` $\rightarrow$ `5.3851`
+2. Escribir una función que reciba las coordenadas de dos vectores en
+    $\mathbb{R}^3$ (`x1,y1,z1,x2,y2,z2`) y devuelva las coordenadas del vector
+    diferencia (debe devolver 3 valores numéricos).  
+    Ejemplo: `diferencia(8, 7, -3, 5, 3, 2)` $\rightarrow$ `(3, 4, -5)`
+3. Escribir una función que reciba las coordenadas de dos vectores en
+    $\mathbb{R}^3$ y devuelva las coordenadas del producto vectorial,
+    definido como:
+
+    $$
+    \overrightarrow{(x_1, y_1, z_1)} \times \overrightarrow{(x_2, y_2, z_2)} = \overrightarrow{(y_1 z_2 - z_1 y_2, \; z_1 x_2 - x_1 z_2, \; x_1 y_2 - y_1 x_2)}
+    $$
+
+    Ejemplo: `producto_vec(1, 4, -2, 3, -1, 0)` $\rightarrow$ `(-2, -6, -13)`
+4. Utilizando las funciones anteriores, escribir una función que reciba
+    las coordenadas de 3 puntos en $\mathbb{R}^3$ y devuelva el área del triángulo
+    que conforman.  
+    *Ayuda*: Si $A$, $B$ y $C$ son 3 puntos en el espacio, la norma del producto
+    vectorial $\overrightarrow{AB} \times \overrightarrow{AC}$ es igual al doble del área del
+    triángulo $\stackrel{\vartriangle}{ABC}$.  
+    Ejemplo: `area_triangulo(5, 8, -1, -2, 3, 4, -3, 3, 0)` $\rightarrow$ `19.4551`
+5. Escribir una función que reciba las coordenadas de 4 puntos en el
+    plano $\mathbb{R}^2$ (`x1,y1,x2,y2,x3,y3,x4,y4`) que conforman un cuadrilátero
+    convexo, y devuelva el área del mismo.  
+    *Ayuda*: Aprovechar las funciones escritas anteriormente, asumiendo
+    que los puntos dados están en $\mathbb{R}^3$ con coordenada $z = 0$.  
+    Ejemplo: `area_cuadrilatero(4, 3, 5, 10, -2, 8, -3, -5)` $\rightarrow$
+    `65`
+:::
+:::

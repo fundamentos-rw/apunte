@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 162" width="624" height="162">
+  <rect width="100%" height="100%" fill="#ffffff" rx="4"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+
+  <rect x="18" y="56" width="162" height="78" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="18" y="56" width="162" height="26" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <line x1="18" y1="82" x2="180" y2="82" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="99.0" y="74" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">Nodo</text>
+  <text x="28" y="100" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#1e293b">dato: "Manzanas"</text>
+  <text x="28" y="121" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#1e293b">prox:</text>
+  <rect x="222" y="56" width="144" height="78" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="222" y="56" width="144" height="26" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <line x1="222" y1="82" x2="366" y2="82" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="294.0" y="74" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">Nodo</text>
+  <text x="232" y="100" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#1e293b">dato: "Peras"</text>
+  <text x="232" y="121" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#1e293b">prox:</text>
+  <rect x="408" y="56" width="156" height="78" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="408" y="56" width="156" height="26" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <line x1="408" y1="82" x2="564" y2="82" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="486.0" y="74" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">Nodo</text>
+  <text x="418" y="100" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#1e293b">dato: "Bananas"</text>
+  <text x="418" y="121" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#1e293b">prox:</text>
+  <text x="99" y="22" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#0f172a">n1</text>
+  <line x1="99" y1="27" x2="99" y2="54" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="294" y="22" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#0f172a">n2</text>
+  <line x1="294" y1="27" x2="294" y2="54" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="486" y="22" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="600" fill="#0f172a">n3</text>
+  <line x1="486" y1="27" x2="486" y2="54" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="72" y1="117" x2="220" y2="117" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="276" y1="117" x2="406" y2="117" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <polyline points="462,117 594,117 594,131" fill="none" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="582" y1="134" x2="606" y2="134" stroke="#1e293b" stroke-width="2.5"/>
+  <text x="594" y="149" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#475569">None</text>
+</svg>

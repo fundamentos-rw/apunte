@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 165" width="520" height="165">
+  <rect width="100%" height="100%" fill="#ffffff" rx="4"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+
+  <circle cx="30" cy="48" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <line x1="39" y1="48" x2="82" y2="48" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <polygon points="155,16 225,48 155,80 85,48" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="155" y="52.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0f172a">&lt;expresión&gt;</text>
+  <line x1="225" y1="48" x2="304" y2="48" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="262" y="40" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#15803d">True</text>
+  <rect x="306" y="30" width="112" height="36" rx="3" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="362.0" y="52.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0f172a">&lt;cuerpo1&gt;</text>
+  <line x1="418" y1="48" x2="473" y2="48" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <polyline points="155,80 155,124 304,124" fill="none" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="164" y="108" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#b91c1c">False</text>
+  <rect x="306" y="106" width="112" height="36" rx="3" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="362.0" y="128.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0f172a">&lt;cuerpo2&gt;</text>
+  <polyline points="418,124 484,124 484,59" fill="none" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <circle cx="484" cy="48" r="9" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+</svg>

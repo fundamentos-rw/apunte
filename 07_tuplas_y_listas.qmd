@@ -1,0 +1,1460 @@
+# Tuplas y listas
+
+{{< include _pyodide_setup.qmd >}}
+
+
+Python cuenta con una gran variedad de tipos de datos que permiten
+representar la información según cómo esté estructurada. En esta unidad se
+estudian las tuplas y las listas, que son tipos de datos utilizados cuando
+se quiere agrupar elementos.
+
+## Tuplas
+
+Al diseñar algoritmos, es muy común que queramos describir un agrupamiento de
+datos de distintos tipos.
+
+Esto es algo que ya hicimos anteriormente: en la conversión de un tiempo a
+horas, minutos y segundos (@sec-multiple-return) y también en el
+juego Mastermind (@sec-mastermind), usamos n-uplas, que en Python se
+llaman *tuplas*, y sirven para representar agrupaciones de datos ordenados.
+
+Veamos más ejemplos:
+
+- Una fecha la podemos querer representar como la terna día (un número
+  entero), mes (una cadena de caracteres), y año (un número entero), y
+  tendremos por ejemplo la tupla `(25, "Mayo", 1810)`.
+- Como datos de los alumnos queremos guardar número de padrón, nombre y
+  apellido, como por ejemplo `(89766, "Alicia", "Hacker")`.
+- **Es posible anidar tuplas:** como datos de los alumnos
+  queremos guardar número de padrón, nombre, apellido y fecha de nacimiento,
+  como por ejemplo:  
+  `(89766, "Alicia", "Hacker", (9, "Julio", 1988))`.
+
+::: {.observacion}
+En Python el tipo de dato asociado a las tuplas se llama `tuple`:
+
+```pyodide
+fecha = (25, "Mayo", 1810)
+print(type(fecha))  # -> <class 'tuple'>
+```
+:::
+
+### Elementos y segmentos de tuplas
+
+Las tuplas son *secuencias*, igual que las cadenas, y se puede utilizar la
+misma notación de índices que en las cadenas para obtener cada una de sus
+componentes:
+
+```pyodide
+fecha = (25, "Mayo", 1810)
+print(fecha[0])  # -> 25
+print(fecha[1])  # -> 'Mayo'
+print(fecha[2])  # -> 1810
+```
+
+::: {.atencion}
+Todas las secuencias en Python comienzan a numerarse desde 0. Es por eso
+que se produce un error si se quiere acceder al n-ésimo elemento de un
+tupla:
+
+```python
+>>> fecha[3]
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+IndexError: tuple index out of range
+```
+:::
+
+También se puede utilizar la notación de rangos, que se vio aplicada a
+cadenas para obtener una nueva tupla, con un subconjunto de componentes. Si
+en el ejemplo de la fecha queremos quedarnos con un par que sólo contenga
+día y mes podremos tomar el rango `[:2]` de la misma:
+
+```pyodide
+print(fecha[:2])  # -> (25, 'Mayo')
+```
+
+::: {#exr-u07-01}
+¿Cuál es el resultado de obtener el cuarto elemento de la tupla
+`(89766, "Alicia", "Hacker", (9, "Julio", 1988))`?
+:::
+
+### Las tuplas son inmutables
+
+Al igual que con las cadenas, las componentes de las tuplas no pueden ser
+modificadas:
+
+```python
+>>> fecha[2] = 2018
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'tuple' object does not support item assignment
+```
+
+### Longitud de tuplas
+
+A las tuplas también se les puede aplicar la función `len()`
+para calcular su longitud. El valor de esta función aplicada a
+una tupla nos indica cuántas componentes tiene esa tupla.
+
+```pyodide
+print(len(fecha))  # -> 3
+```
+
+::: {#exr-u07-02}
+¿Cuál es la longitud de la tupla
+`(89766, "Alicia", "Hacker", (9, "Julio", 1988))`?
+:::
+
+- Una *tupla vacía* es una tupla con $0$ componentes, y se la
+  indica como `()`.
+
+  ```python
+  >>> z = ()
+  >>> len(z)
+  0
+  >>> z[0]
+  Traceback (most recent call last):
+    File "<stdin>", line 1, in <module>
+  IndexError: tuple index out of range
+  ```
+- Una *tupla unitaria* es una tupla con una componente. Para
+  distinguir la tupla unitaria de la componente que contiene, la sintaxis de Python exige
+  que a la componente no sólo se la encierre entre paréntesis sino que se le
+  ponga una coma a continuación del valor de la componente (así,
+  `(1810)` es un número, pero `(1810,)` es la tupla
+  unitaria cuya única componente vale 1810).
+
+  ```python
+  >>> u = (1810)
+  >>> len(u)
+  Traceback (most recent call last):
+    File "<stdin>", line 1, in <module>
+  TypeError: object of type 'int' has no len()
+  >>> u = (1810,)
+  >>> len(u)
+  1
+  >>> u[0]
+  1810
+  ```
+
+### Empaquetado y desempaquetado de tuplas
+
+Si a una variable se le asigna una secuencia de valores separados por comas,
+el valor de esa variable será la tupla formada por todos los valores asignados.
+A esta operación se la denomina *empaquetado de tuplas*.
+
+```pyodide
+a = 125
+b = "#"
+c = "Ana"
+d = a, b, c
+print(len(d))  # -> 3
+print(d)  # -> (125, '#', 'Ana')
+```
+
+Si se tiene una tupla de longitud `k`, se puede asignar
+la tupla a `k` variables distintas y en cada variable quedará
+una de las componentes de la tupla. A esta operación se la denomina
+*desempaquetado de tuplas*.
+
+```pyodide
+x, y, z = d
+print(x)  # -> 125
+print(y)  # -> '#'
+print(z)  # -> 'Ana'
+```
+
+::: {.atencion}
+Si las variables no son distintas, se pierden valores. Y si las variables
+no son exactamente `k` se produce un error.
+
+```python
+>>> p, p, p = d
+>>> p
+'Ana'
+>>> m, n = d
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ValueError: too many values to unpack
+>>> m, n, o, p = d
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ValueError: need more than 3 values to unpack
+```
+:::
+
+::: {.sabias-que}
+En la implementación de algunos programas suele ser necesario intercambiar el
+valor de dos variables. Si queremos intercambiar el valor de `a` y `b`, una
+posibilidad es utilizar una variable auxiliar:
+
+```pyodide
+aux = a
+a = b
+b = aux
+```
+
+Pero un «truco» que permiten algunos lenguajes, entre ellos Python, es la
+posibilidad de empaquetar y desempaquetar una tupla en una única operación:
+
+```pyodide
+a, b = b, a
+```
+:::
+
+### Ejercicios con tuplas
+
+::: {#exr-u07-03}
+Cartas como tuplas.
+
+::: {.partes}
+1. Proponer una representación con tuplas para las cartas de la baraja
+   francesa.
+2. Escribir una función `poker` que reciba cinco cartas de la
+   baraja francesa e informe (devuelva el valor lógico correspondiente) si esas
+   cartas forman o no un *poker* (es decir que hay 4 cartas con el mismo
+   número).
+:::
+:::
+
+::: {#exr-u07-04}
+El tiempo como tuplas.
+
+::: {.partes}
+1. Proponer una representación con tuplas para representar el tiempo.
+2. Escribir una función `sumar_tiempos` que reciba dos tiempos dados y
+   devuelva su suma.
+:::
+:::
+
+::: {#exr-u07-05}
+Escribir una función `dia_siguiente` que dada una fecha
+expresada como la terna `(Día, Mes, Año)` (donde `Día`, `Mes` y `Año` son números
+enteros) calcule el día siguiente al dado, en el mismo formato.
+:::
+
+::: {#exr-u07-06}
+Escribir una función `dia_siguiente_m` que dada una fecha
+expresada como la terna `(Día, Mes, Año)` (donde `Día` y `Año` son números
+enteros, y `Mes` es el texto `"Ene"`, `"Feb"`, $\ldots$,
+`"Dic"`, según corresponda) calcule el día siguiente al dado, en
+el mismo formato.
+:::
+
+## Listas
+
+Presentaremos ahora una nueva estructura de datos: la *lista*.
+Usaremos listas para poder modelar datos compuestos, pero cuya cantidad y
+valor varían a lo largo del tiempo. Son secuencias *mutables* y vienen
+dotadas de una variedad de operaciones muy útiles.
+
+La notación para lista es una secuencia de valores encerrados entre
+corchetes y separados por comas. Por ejemplo, si representamos a los
+alumnos mediante su número de padrón, se puede tener una lista de
+inscriptos en la materia como la siguiente:
+`[78455, 89211, 66540, 45750]`.
+Al abrirse la inscripción, antes de que hubiera inscriptos, la lista de
+inscriptos se representará por una lista vacía: `[]`.
+
+::: {.observacion}
+En Python el tipo de dato asociado a las listas se llama `list`:
+
+```pyodide
+print(type([78455, 89211, 66540, 45750]))  # -> <class 'list'>
+```
+:::
+
+### Longitud de la lista. Elementos y segmentos de listas
+
+- Como a las secuencias ya vistas, a las listas también se les puede
+  aplicar la función `len()` para conocer su longitud.
+- Para acceder a los distintos elementos de la lista se utilizará la
+  misma notación de índices de cadenas y tuplas, con valores que van de $0$ a la
+  longitud de la lista $- 1$.
+
+  ```python
+  >>> padrones = [78455, 89211, 66540, 45750]
+  >>> padrones[0]
+  78455
+  >>> len(padrones)
+  4
+  >>> padrones[4]
+  Traceback (most recent call last):
+    File "<stdin>", line 1, in <module>
+  IndexError: list index out of range
+  >>> padrones[3]
+  45750
+  ```
+- Para obtener una sublista a partir de la lista original, se utiliza
+  la notación de rangos, como en las otras secuencias.
+
+  Para obtener la lista que contiene sólo a quién se inscribió en segundo
+  lugar podemos escribir:
+
+  ```pyodide
+  print(padrones[1:2])  # -> [89211]
+  ```
+
+  Para obtener la lista que contiene al segundo y tercer inscriptos
+  podemos escribir:
+
+  ```pyodide
+  print(padrones[1:3])  # -> [89211, 66540]
+  ```
+
+  Para obtener la lista que contiene al primero y segundo inscriptos
+  podemos escribir:
+
+  ```pyodide
+  print(padrones[:2])  # -> [78455, 89211]
+  ```
+
+### Cómo mutar listas
+
+Dijimos antes que las listas son secuencias mutables. Para lograr la
+mutabilidad Python provee operaciones que nos permiten cambiarle valores,
+agregarle valores y quitarle valores.
+
+- Para cambiar una componente de una lista, se selecciona la componente
+  mediante su índice y se le asigna el nuevo valor:
+
+  ```pyodide
+  padrones[1] = 79211
+  print(padrones)  # -> [78455, 79211, 66540, 45750]
+  ```
+- Para agregar un nuevo valor al final de la lista se utiliza la
+  operación `append()`. Escribimos `padrones.append(47890)` para
+  agregar el padrón 47890 al final de `padrones`.
+
+  ```pyodide
+  padrones.append(47890)
+  print(padrones)  # -> [78455, 79211, 66540, 45750, 47890]
+  ```
+- Para insertar un nuevo valor en la posición cuyo índice es
+  `k` (y desplazar un lugar el resto de la lista) se utiliza la
+  operación `insert()`.
+
+  Escribimos `padrones.insert(2, 54988)` para insertar el padrón 54988 en
+  la tercera posición de `padrones`.
+
+  ```pyodide
+  padrones.insert(2, 54988)
+  print(padrones)  # -> [78455, 79211, 54988, 66540, 45750, 47890]
+  ```
+- Las listas no controlan si se insertan elementos repetidos. Si necesitamos
+  exigir unicidad, debemos hacerlo mediante el código de nuestros programas.
+
+  ```pyodide
+  padrones.insert(1,78455)
+  print(padrones)  # -> [78455, 78455, 79211, 54988, 66540, 45750, 47890]
+  ```
+- Para eliminar un valor de una lista se utiliza la operación
+  `remove()`.
+
+  Escribimos `padrones.remove(45750)` para borrar el padrón 45750 de la
+  lista de inscriptos:
+
+  ```pyodide
+  padrones.remove(45750)
+  print(padrones)  # -> [78455, 78455, 79211, 54988, 66540, 47890]
+  ```
+
+  Si el valor a borrar está repetido, se borra sólo su primera aparición:
+
+  ```pyodide
+  padrones.remove(78455)
+  print(padrones)  # -> [78455, 79211, 54988, 66540, 47890]
+  ```
+
+  ::: {.atencion}
+  Si el valor a borrar no existe, se produce un error:
+
+  ```python
+  >>> padrones.remove(78)
+  Traceback (most recent call last):
+    File "<stdin>", line 1, in <module>
+  ValueError: list.remove(x): x not in list
+  ```
+  :::
+
+### Cómo buscar dentro de las listas {#sec-enumerate}
+
+Queremos poder formular dos preguntas más respecto de la lista de
+inscriptos:
+
+- ¿Está la persona cuyo padrón es $v$ inscripta en esta materia?
+- ¿En qué orden se inscribió la persona cuyo padrón es $v$?.
+
+Veamos qué operaciones sobre listas se pueden usar para lograr esos dos
+objetivos:
+
+- Para preguntar si un valor determinado es un elemento de una lista
+  usaremos la operación `in`:
+
+  ```pyodide
+  print(padrones)  # -> [78455, 79211, 54988, 66540, 47890]
+  print(78 in padrones)  # -> False
+  print(66540 in padrones)  # -> True
+  ```
+
+  ::: {.observacion}
+  El operador `in` se puede utilizar para todas las secuencias, incluyendo
+  tuplas y cadenas.
+  :::
+- Para averiguar la posición de un valor dentro de una lista usaremos
+  la operación `index()`.
+
+  ```pyodide
+  print(padrones.index(78455))  # -> 0
+  print(padrones.index(47890))  # -> 4
+  ```
+
+  ::: {.atencion}
+  Si el valor no se encuentra en la lista, se producirá un error:
+
+  ```python
+  >>> padrones.index(78)
+  Traceback (most recent call last):
+    File "<stdin>", line 1, in <module>
+  ValueError: list.index(x): x not in list
+  ```
+  :::
+
+  Si el valor está repetido, el índice que devuelve es el de la primera aparición:
+
+  ```pyodide
+  print([10, 20, 10].index(10))  # -> 0
+  ```
+
+  ::: {.observacion}
+  La función `index` también se puede utilizar con cadenas y tuplas.
+  :::
+- Para iterar sobre todos los elementos de una lista usaremos una
+  construcción `for`:
+
+  ```pyodide
+  for p in padrones:
+      print(p)
+  ```
+
+  ::: {.observacion}
+  El ciclo `for <variable> in <secuencia>:` se puede utilizar sobre cualquier
+  secuencia, incluyendo tuplas y cadenas.
+  :::
+- Muchas veces, dentro del cuerpo del ciclo `for` es necesario contar con la
+  posición de cada elemento de la lista. Para esto es posible utilizar la función
+  `enumerate`: 
+
+  ```pyodide
+  for i, p in enumerate(padrones):
+      print(i, p)
+  ```
+
+::: {.sabias-que}
+En Python, las listas, las tuplas y las cadenas son parte del conjunto
+de las *secuencias*. Todas las secuencias cuentan con las siguientes
+operaciones:
+
+| **Operación** | **Resultado** |
+| :--- | :--- |
+| `x in s` | Indica si el valor `x` se encuentra en  `s` |
+| `s + t` | Concantena las secuencias `s` y `t` |
+| `s * n` | Concatena `n` copias de `s` |
+| `s[i]` | Elemento `i` de `s`, empezando por 0 |
+| `s[i:j]` | Porción de la secuencia `s` desde 	`i` hasta `j` (no inclusive) |
+| `s[i:j:k]` | Porción de la secuencia `s` desde 	`i` hasta `j` (no inclusive), con paso `k` |
+| `len(s)` | Cantidad de elementos de la secuencia `s` |
+| `min(s)` | Mínimo elemento de la secuencia `s` |
+| `max(s)` | Máximo elemento de la secuencia `s` |
+| `sum(s)` | Suma de los elementos de la secuencia `s` |
+| `enumerate(s)` | Enumerar los elementos de `s` junto con sus posiciones |
+
+Además, es posible crear una lista o una tupla a partir de cualquier otra
+secuencia, utilizando las funciones `list` y `tuple`, respectivamente:
+
+```pyodide
+print(list("Hola"))  # -> ['H', 'o', 'l', 'a']
+print(tuple("Hola"))  # -> ('H', 'o', 'l', 'a')
+print(list((1, 2, 3, 4)))  # -> [1, 2, 3, 4]
+```
+:::
+
+::: {#prp-u07-01}
+Queremos escribir un programa que nos permita armar la lista de
+los inscriptos de una materia.
+:::
+
+1. **Análisis:** El usuario ingresa datos de padrones que se van
+   guardando en una lista.
+2. **Especificación:** El programa solicitará al usuario que ingrese
+   uno a uno los padrones de los inscriptos. Con esos números construirá una
+   lista, que al final se mostrará.
+3. **Diseño:**
+
+   - ¿Qué estructura tiene este programa? ¿Se parece a algo conocido?
+
+     Es claramente un ciclo en el cual se le pide al usuario que ingrese uno a
+     uno los padrones de los inscriptos, y estos números se agregan a una lista.
+     Y en algún momento, cuando se terminaron los inscriptos, el usuario deja de
+     cargar.
+   - ¿El ciclo es definido o indefinido?
+
+     Para que fuera un ciclo definido deberíamos contar de antemano cuántos
+     inscriptos tenemos, y luego cargar exactamente esa cantidad, pero eso no
+     parece muy útil.
+
+     Estamos frente a una situación parecida al problema de la lectura de los
+     números, en el sentido de que no sabemos cuántos elementos queremos cargar
+     de antemano. Para ese problema, en la @sec-centinela, vimos una solución muy
+     sencilla y cómoda: se le piden datos al usuario y, cuando se cargaron todos
+     los datos se ingresa un valor arbitrario (que se usa sólo para indicar que
+     no hay más información). A ese diseño lo hemos llamado ciclo con centinela
+     y tiene el siguiente esquema:
+
+     ```text
+     Repetir indefinidamente:
+         Pedir datos
+         Si el dato pedido coincide con el centinela:
+             Salir del ciclo
+     	Realizar cálculos
+     ```
+
+     Como sabemos que los números de padrón son siempre enteros positivos,
+     podemos considerar que el centinela puede ser cualquier número menor o
+     igual a cero. También sabemos que en nuestro caso tenemos que ir armando
+     una lista que inicialmente no tiene ningún inscripto.
+
+     Modificamos el esquema anterior para ajustarnos a nuestra situación:
+
+     ```text
+     La lista de inscriptos es vacía
+     Repetir indefinidamente:
+         Pedir padrón
+         Si el padrón no es positivo:
+             Salir del ciclo
+     	Agregar el padrón a la lista
+     Devolver la lista de inscriptos
+     ```
+4. **Implementación:**
+   De acuerdo a lo diseñado, el programa quedaría como
+   se muestra en el @lst-ins0.
+
+   ::: {.observacion}
+   Para entender mejor la implementación propuesta, es una buena idea repasar los
+   conceptos de ciclos, en especial las instrucciones `break` y `continue`,
+   explicadas en la @sec-ciclos-resumen.
+   :::
+
+   ::: {#lst-ins0}
+   ```{.python .number-lines}
+   def inscribir_alumnos():
+       """Permite inscribir alumnos al curso"""
+
+       print("Inscripcion en el curso de Algoritmos y Programación I")
+       inscriptos = []
+       while True:
+           padron = int(input("Ingresa un padrón (<=0 para terminar): "))
+           if padron <= 0:
+               break
+           inscriptos.append(padron)
+       return inscriptos
+
+   inscriptos = inscribir_alumnos()
+   print("La lista de inscriptos es:", inscriptos)
+   ```
+
+   `inscripcion.py`: Permite ingresar padrones de alumnos
+   inscriptos
+   :::
+5. **Prueba:**
+   Para probarlo lo ejecutamos con algunos lotes de prueba (inscripción de
+   tres alumnos, inscripción de cero alumnos, inscripción de alumnos
+   repetidos):
+
+   ```text
+   $ python3 inscripcion.py
+   Inscripcion en el curso de Algoritmos y Programación I
+   Ingresa un padrón (<=0 para terminar): 30
+   Ingresa un padrón (<=0 para terminar): 40
+   Ingresa un padrón (<=0 para terminar): 50
+   Ingresa un padrón (<=0 para terminar): 0
+   La lista de inscriptos es: [30, 40, 50]
+
+   $ python3 inscripcion.py
+   Inscripcion en el curso de Algoritmos y Programación I
+   Ingresa un padrón (<=0 para terminar): 0
+   La lista de inscriptos es: []
+
+   $ python3 inscripcion.py
+   Inscripcion en el curso de Algoritmos y Programación I
+   Ingresa un padrón (<=0 para terminar): 30
+   Ingresa un padrón (<=0 para terminar): 40
+   Ingresa un padrón (<=0 para terminar): 40
+   Ingresa un padrón (<=0 para terminar): 30
+   Ingresa un padrón (<=0 para terminar): 50
+   Ingresa un padrón (<=0 para terminar): 0
+   La lista de inscriptos es: [30, 40, 40, 30, 50]
+   ```
+
+   Evidentemente el programa funciona de acuerdo a lo especificado, pero
+   hay algo que no tuvimos en cuenta: permite inscribir a una misma persona
+   más de una vez.
+6. **Mantenimiento:** No permitir que haya padrones repetidos.
+7. **Diseño revisado:** Para no permitir que haya padrones repetidos
+   debemos revisar que no exista el padrón antes de agregarlo en la lista:
+
+   ```text
+   La lista de inscriptos es vacía
+   Repetir indefinidamente:
+       Pedir padrón
+       Si el padrón no es positivo:
+           Salir del ciclo
+       Si el padrón está en la lista:
+           Avisar que el padrón ya está en la lista
+           Saltear a la siguiente iteración del ciclo
+       Agregar el padrón a la lista
+   Devolver la lista de inscriptos
+   ```
+8. **Nueva implementación:**
+   De acuerdo a lo diseñado en el párrafo anterior, el programa ahora quedaría
+   como se muestra en el @lst-ins1.
+
+   ::: {#lst-ins1}
+   ```{.python .number-lines}
+   def inscribir_alumnos():
+       """Permite inscribir alumnos al curso"""
+
+       print("Inscripcion en el curso de Algoritmos y Programación I")
+       inscriptos = []
+       while True:
+           padron = int(input("Ingresa un padrón (<=0 para terminar): "))
+           if padron <= 0:
+               break
+           if padron in inscriptos:
+               print("El padrón ya está en la lista de inscriptos.")
+               continue
+           inscriptos.append(padron)
+       return inscriptos
+
+   inscriptos = inscribir_alumnos()
+   print("La lista de inscriptos es:", inscriptos)
+
+   ```
+
+   `inscripcion.py`: Permite ingresar padrones, sin repetir
+   :::
+9. **Nueva prueba:**
+   Para probarlo lo ejecutamos con los mismos lotes de prueba anteriores
+   (inscripción de tres alumnos, inscripción de cero alumnos, inscripción de
+   alumnos repetidos):
+
+   ```text
+   $ python3 inscripcion.py
+   Inscripcion en el curso de Algoritmos y Programación I
+   Ingresa un padrón (<=0 para terminar): 30
+   Ingresa un padrón (<=0 para terminar): 40
+   Ingresa un padrón (<=0 para terminar): 50
+   Ingresa un padrón (<=0 para terminar): 0
+   La lista de inscriptos es: [30, 40, 50]
+
+   $ python3 inscripcion.py
+   Inscripcion en el curso de Algoritmos y Programación I
+   Ingresa un padrón (<=0 para terminar): 0
+   La lista de inscriptos es: []
+
+   $ python3 inscripcion.py
+   Inscripcion en el curso de Algoritmos y Programación I
+   Ingresa un padrón (<=0 para terminar): 30
+   Ingresa un padrón (<=0 para terminar): 40
+   Ingresa un padrón (<=0 para terminar): 40
+   El padrón ya está en la lista de inscriptos.
+   Ingresa un padrón (<=0 para terminar): 30
+   El padrón ya está en la lista de inscriptos.
+   Ingresa un padrón (<=0 para terminar): 50
+   Ingresa un padrón (<=0 para terminar): 0
+   La lista de inscriptos es: [30, 40, 50]
+   ```
+
+   Ahora el resultado es satisfactorio: no tenemos inscriptos repetidos.
+
+::: {#exr-u07-07}
+Permitir que los alumnos se puedan inscribir o borrar.
+:::
+
+::: {#exr-u07-08}
+Inscribir y borrar alumnos como antes, pero registrar también
+el nombre y apellido de la persona inscripta, de modo de tener como lista
+de inscriptos:
+`[(20, "Ana", "García"), (10, "Juan", "Salas")]`.
+:::
+
+## Ordenar listas {#sec-ordenar}
+
+Nos puede interesar que los elementos de una lista estén ordenados: una vez
+que finalizó la inscripción en un curso, tener a los padrones de los
+alumnos por orden de inscripción puede ser muy incómodo, siempre será
+preferible tenerlos ordenados por número para realizar cualquier
+comprobación.
+
+Python provee dos operaciones para obtener una lista ordenada a partir de
+una lista desordenada.
+
+- Para dejar la lista original intacta pero obtener una nueva lista
+  ordenada a partir de ella, se usa la función `sorted`.
+
+  ```pyodide
+  bs = [5, 2, 4, 2]
+  cs = sorted(bs)
+  print(bs)  # -> [5, 2, 4, 2]
+  print(cs)  # -> [2, 2, 4, 5]
+  ```
+- Para modificar directamente la lista original usaremos la operación
+  `sort()`.
+
+  ```pyodide
+  ds = [5, 3, 4, 5]
+  ds.sort()
+  print(ds)  # -> [3, 4, 5, 5]
+  ```
+
+## Listas y cadenas
+
+A partir de una cadena de caracteres, podemos obtener una lista con sus
+componentes usando la función `split`.
+
+Si queremos obtener las palabras (separadas entre sí por espacios) que
+componen la cadena `padrones` escribiremos simplemente
+`padrones.split()`:
+
+```pyodide
+c = "   Una    cadena   con    espacios    "
+print(c.split())  # -> ['Una', 'cadena', 'con', 'espacios']
+```
+
+En este caso `split` elimina todos los blancos de más, y devuelve
+sólo las palabras que conforman la cadena.
+
+Si en cambio el separador es otro carácter (por ejemplo la arroba,
+`"@"`), se lo debemos pasar como parámetro a la función
+`split`. En ese caso se considera una componente todo lo que se
+encuentra entre dos arrobas consecutivas. En el caso particular de que el
+texto contenga dos arrobas una a continuación de la otra, se devolverá una
+componente vacía:
+
+```pyodide
+d = "@@Una@@@cadena@@@con@@arrobas@"
+print(d.split("@"))  # -> ['', '', 'Una', '', '', 'cadena', '', '', 'con', '', 'arrobas', '']
+```
+
+La «casi»–inversa de `split` es una función `join`
+que tiene la siguiente sintaxis:
+
+```python
+<separador>.join(<lista de componentes a unir>)
+```
+
+y que devuelve la cadena que resulta de unir todas las componentes
+separadas entre sí por medio del *separador*:
+
+```pyodide
+xs = ['aaa', 'bbb', 'cccc']
+print(" ".join(xs))  # -> 'aaa bbb cccc'
+print(", ".join(xs))  # -> 'aaa, bbb, cccc'
+print("@@".join(xs))  # -> 'aaa@@bbb@@cccc'
+```
+
+### Ejercicios con listas y cadenas
+
+::: {#exr-u07-09}
+Escribir una función que reciba como parámetro una cadena de
+palabras separadas por espacios y devuelva, como resultado, cuántas
+palabras de más de cinco letras tiene la cadena dada.
+:::
+
+::: {#exr-u07-10}
+**Procesamiento de telegramas.** Un oficial de correos decide
+optimizar el trabajo de su oficina cortando todas las palabras de más de
+cinco letras a sólo cinco letras (e indicando que una palabra fue cortada
+con el agregado de una arroba). Además elimina todos los espacios en blanco
+de más.
+
+Por ejemplo, al texto
+`" Llego mañana alrededor del mediodía "`
+se transcribe como `"Llego mañan@ alred@ del medio@"`.
+
+Por otro lado cobra un valor para las palabras cortas y otro valor para las
+palabras largas (que deben ser cortadas).
+
+::: {.partes}
+1. Escribir una función que reciba un texto, la longitud máxima de las
+   palabras, el costo de cada palabra corta, el costo de cada palabra larga, y
+   devuelva como resultado el texto del telegrama y el costo del mismo.
+2. Los puntos se reemplazan por la palabra especial "STOP", y el punto
+   final (que puede faltar en el texto original) se indica como "STOPSTOP".
+
+   Al texto:  
+   `" Llego mañana alrededor del mediodía. Voy a almorzar "`  
+   Se lo transcribe como:  
+   `"Llego mañan@ alred@ del medio@ STOP Voy a almor@ STOPSTOP"`.
+
+   Extender la función anterior para agregar el tratamiento de los puntos.
+:::
+:::
+
+## Listas y tuplas anidadas
+
+Las listas y tuplas pueden contener valores de cualquier tipo, ¡incluso otras
+listas y tuplas! Cuando una lista contiene otras listas decimos que tenemos
+listas *anidadas* (y lo mismo con tuplas).
+
+```pyodide
+lista_de_listas = [[1, 2, 3], ["a", "b", "c", "d"]]
+```
+
+Aquí `lista_de_listas` es una lista que contiene 2 elementos, que a su vez son
+también listas. Así, `lista_de_listas[0]` sería la lista `[1, 2, 3]` y
+`lista_de_listas[1]` sería `["a", "b", "c", "d"]`.
+
+Si quisiéramos, por ejemplo, reemplazar la `"c"` por una `"C"`, podríamos
+hacerlo en dos pasos: primero obteniendo una referencia a la segunda lista (que
+es la que está en la posición 1), y luego mutándola como ya vimos:
+
+```pyodide
+lista_de_letras = lista_de_listas[1]
+lista_de_letras[2] = "C"
+```
+
+O bien podríamos hacerlo en una única operación:
+
+```pyodide
+lista_de_listas[1][2] = "C"
+```
+
+### Matrices
+
+Una aplicación muy frecuente de listas y tuplas anidadas es para representar
+matrices (o, en general, arreglos de dos o más dimensiones).
+Por ejemplo, sea la siguiente matriz de números:
+
+$$
+
+1 & 2 & 3  
+4 & 5 & 6
+
+$$
+
+Para representarla en una variable en Python, debemos elegir una
+*estructura de datos* apropiada. Lo primero a tener en cuenta suele ser si
+necesitamos que nuestra matriz sea mutable o inmutable; es decir, una vez
+creada la matriz ¿será necesario modificarla? Si la respuesta es que sí,
+seguramente sea conveniente usar listas; en caso contrario tuplas.
+
+Supongamos que queremos que nuestra matriz sea mutable, así que decidimos usar
+listas. Hay muchas alternativas para representar la matriz, pero hay dos que son
+las más frecuentemente utilizadas:
+
+1. La forma más usual de representar matrices es mediante una *lista de filas*:
+
+   ```pyodide
+   m = [[1, 2, 3], [4, 5, 6]]
+   ```
+
+   De esta forma, las dimensiones de la matriz (cantidad de filas y columnas) están dadas por
+   las longitudes de las listas. Y si quisiéramos acceder a un elemento particular sabiendo
+   su fila y columna, usaremos la notación `m[fila][columna]`.
+
+   Por ejemplo, para imprimir la matriz fila por fila:
+
+   ```pyodide
+   def imprimir_matriz(m):
+       cantidad_de_filas = len(m)
+       cantidad_de_columnas = len(m[0])
+       for f in range(cantidad_de_filas):
+           for c in range(cantidad_de_columnas):
+               print(m[f][c], end=' ')
+           print() # para pasar a la siguiente línea
+   imprimir_matriz(m)
+   ```
+2. Una forma menos frecuente (pero igualmente válida) es representar la
+   matriz como una *lista de columnas*:
+
+   ```pyodide
+   m = [[1, 4], [2, 5], [3, 6]]
+   ```
+
+   Todas las operaciones resultan muy similares, teniendo cuidado en invertir el
+   orden de los índices:
+
+   ```pyodide
+   def imprimir_matriz(m):
+       cantidad_de_columnas = len(m)
+       cantidad_de_filas = len(m[0])
+       for f in range(cantidad_de_filas):
+           for c in range(cantidad_de_columnas):
+               print(m[c][f], end=' ')
+           print() # para pasar a la siguiente línea
+   imprimir_matriz(m)
+   ```
+
+También es importante prestar atención a la hora de crear una nueva matriz en
+forma *programática*. Por ejemplo, sea la siguiente matriz de 4x4:
+
+$$
+
+"a1" & "b1" & "c1" & "d1"  
+"a2" & "b2" & "c2" & "d2"  
+"a3" & "b3" & "c3" & "d3"  
+"a4" & "b4" & "c4" & "d4"
+
+$$
+
+Podríamos escribir esta matriz en Python en forma *literal*:
+`m = [["a1", "b1", "c1", "d1"], ...]`, pero ¿qué pasaría si necesitamos representar una
+matriz similar de 100x100? ¿O si las dimensiones son ingresadas por el usuario?
+Aquí es donde se vuelve necesario crear la matriz en forma programática:
+
+::: {#prp-u07-02}
+Escribir una función que reciba las dimensiones (cantidad de filas y columnas)
+y devuelva una matriz donde cada elemento sea una cadena de la forma `"xy"`, donde `x` es
+una letra representando la columna e `y` un número representando la fila.
+:::
+
+::: {.solucion}
+Nuevamente, la forma de resolver el problema dependerá de cómo decidimos representar la matriz:
+
+1. Si representamos la matriz como una lista de filas:
+
+   ```python
+   LETRAS = 'abcdefghijklmnopqrstuvwxyz'\footnote{Por supuesto, esto limita nuestra solución a un máximo de 26 columnas. Decidimos ignorar ese detalle para no complicar el ejemplo.}
+
+   def crear_matriz_xy(filas, columnas):
+       m = []
+       for f in range(filas): # <1>
+           fila = []
+           y = str(f + 1)
+           for c in range(columnas):
+               x = LETRAS[c]
+               fila.append(x + y)
+           m.append(fila)
+       return m
+   ```
+2. Si representamos la matriz como una lista de columnas:
+
+   ```python
+   def crear_matriz_xy(filas, columnas):
+       m = []
+       for c in range(columnas): # <2>
+           columna = []
+           x = LETRAS[c]
+           for f in range(filas):
+               y = str(f + 1)
+               columna.append(x + y)
+           m.append(columna)
+       return m
+   ```
+
+   ::: {.atencion}
+   [1]{.circled} [2]{.circled} Notar que el orden de los ciclos anidados es diferente; en cada caso
+   debemos analizar con cuidado si conviene iterar primero filas y luego columnas, o al revés.
+   :::
+:::
+
+Ya conocemos dos opciones para representar matrices: lista de filas y lista de columnas.
+¿Alguna de ellas es mejor que la otra? ¿Cómo decidimos cuál utilizar?
+
+Tal vez el factor más importante a considerar es en qué orden vamos a
+querer *recorrer* la matriz al manipularla. Hay dos maneras obvias de recorrer
+los elementos de una matriz: *orden principal de fila* y *orden principal de columna*,
+mostrados en la @fig-orden-matriz.
+
+![Dos maneras de recorrer los elementos de una matriz.](graficos/diagramas/orden_matriz.svg){#fig-orden-matriz width="80%" fig-align="center"}
+
+Si normalmente vamos a querer recorrer la matriz en orden principal de fila,
+entonces la representación de lista de filas es más adecuada. Esto es lo más
+usual.
+
+En cambio, si frecuentemente vamos a recorrer en orden principal de columna,
+entonces elegiremos lista de columnas.
+
+## Resumen
+
+- Python nos provee con varias estructuras que nos permiten agrupar los
+  datos que tenemos. En particular, las **tuplas** son estructuras
+  **inmutables** que permiten agrupar valores al momento de crearlas, y las **listas** son estructuras **mutables** que permiten agrupar valores, con la
+  posibilidad de agregar, quitar o reemplazar sus elementos.
+- Las tuplas se utilizan para modelar situaciones en las cuales al
+  momento de crearlas ya se sabe cuál va a ser la información a almacenar.
+  Por ejemplo, para representar una fecha, una carta de la baraja, una ficha
+  de dominó.
+- Las listas se utilizan en las situaciones en las que los elementos a
+  agrupar pueden ir variando a lo largo del tiempo. Por ejemplo, para
+  representar un las notas de un alumno en diversas materias, los inscriptos
+  para un evento o la clasificación de los equipos en una competencia.
+- Las cadenas, tuplas y listas son tres tipos diferentes de **secuencias**. Las secuencias ofrecen un conjunto de operaciones básicas, como
+  obtener la longitud y recorrer sus elementos, que se aplican de la misma manera
+  sin importar qué tipo de secuencia es.
+
+::: {.referencia-python}
+::: {.sintaxis title="`(valor1, valor2, valor3)`"}
+Las tuplas se definen como una sucesión de valores encerrados entre paréntesis
+y separados por comas. Una vez definidas, no se pueden modificar los valores
+asignados.
+
+Casos particulares:
+
+```pyodide
+tupla_vacia = ()
+tupla_unitaria = (3459,)
+```
+:::
+
+::: {.sintaxis title="`[valor1, valor2, valor3]`"}
+Las listas se definen como una sucesión de valores encerrados entre corchetes y
+separados por comas. Se les puede agregar, quitar o cambiar los valores que
+contienen.
+
+```pyodide
+lista = [1, 2, 3]
+lista[0] = 5
+```
+
+Caso particular:
+
+```pyodide
+lista_vacia = []
+```
+:::
+
+::: {.sintaxis title="`x, y, z = secuencia`"}
+Es posible *desempaquetar* una secuencia, asignando a la izquierda
+tantas variables como elementos tenga la secuencia. Cada variable
+tomará el valor del elemento que se encuentra en la misma posición.
+:::
+
+::: {.sintaxis title="`len(secuencia)`"}
+Devuelve la cantidad de elementos que contiene la secuencia, 0 si está vacía.
+:::
+
+::: {.sintaxis title="`for elemento in secuencia:`"}
+Itera uno a uno por los elementos de la secuencia.
+:::
+
+::: {.sintaxis title="`elemento in secuencia`"}
+Indica si el elemento se encuentra o no en la secuencia
+:::
+
+::: {.sintaxis title="`secuencia[i]`"}
+Corresponde al valor de la secuencia en la posición `i`, comenzando
+desde 0.
+
+Si se utilizan números negativos, se puede acceder a los
+elementos desde el último (`-1`) hasta el primero
+(`-len(secuencia)`).
+
+En el caso de las tuplas o cadenas (inmutables) sólo puede usarse para obtener el
+valor, mientra que en las listas (mutables) puede usarse también para
+modificar su valor.
+:::
+
+::: {.sintaxis title="`secuencia[i:j:k]`"}
+Permite obtener un segmento de la secuencia, desde la posición `i`
+inclusive, hasta la posición `j` exclusive, con paso
+`k`.
+
+En el caso de que se omita `i`, se asume `0`. En el
+caso de que se omita `j`, se asume `len(secuencia)`.
+En el caso de que se omita `k`, se asume 1. Si
+se omiten todos, se obtiene una copia completa de la secuencia.
+:::
+
+::: {.sintaxis title="`lista.append(valor)`"}
+Agrega un elemento al final de la lista.
+:::
+
+::: {.sintaxis title="`lista.insert(posicion, valor)`"}
+Agrega un elemento a la lista, en la posición `posicion`.
+:::
+
+::: {.sintaxis title="`lista.remove(valor)`"}
+Quita de la lista la primera aparción de elemento, si se encuentra. De no
+encontrarse en la lista, se produce un error.
+:::
+
+::: {.sintaxis title="`lista.pop()`"}
+Quita el elemento del final de la lista, y lo devuelve. Si la lista está
+vacía, se produce un error.
+:::
+
+::: {.sintaxis title="`lista.pop(posicion)`"}
+Quita el elemento que está en la posición indicada, y lo devuelve. Si la
+lista tiene menos de `posicion + 1` elementos, se produce un error.
+:::
+
+::: {.sintaxis title="`lista.index(valor)`"}
+Devuelve la posición de la primera aparición de valor. Si no se encuentra
+en la lista, se produce un error.
+:::
+
+::: {.sintaxis title="`sorted(secuencia)`"}
+Devuelve una lista nueva, con los elementos de la secuencia ordenados.
+:::
+
+::: {.sintaxis title="`lista.sort()`"}
+Ordena la misma lista.
+:::
+
+::: {.sintaxis title="`cadena.split(separador)`"}
+Devuelve una lista con los elementos de cadena, utilizando
+`separador` como separador de elementos.
+
+Si se omite el separador, toma todos los espacios en blanco como
+separadores.
+:::
+
+::: {.sintaxis title="`separador.join(lista)`"}
+Genera una cadena a partir de los elementos de `lista`,
+utilizando `separador` como unión entre cada elemento y el
+siguiente.
+:::
+:::
+
+## Ejercicios
+
+::: {#exr-u07-11 .guia}
+Escribir una función que reciba una tupla de elementos e indique si se
+encuentran ordenados de menor a mayor o no.
+:::
+
+::: {#exr-u07-12 .guia}
+**Dominó.**
+
+::: {.partes}
+1. Escribir una función que indique si dos fichas de dominó
+   *encajan* o no. Las fichas son recibidas en dos tuplas, por ejemplo:
+   `(3,4)` y `(5,4)`
+2. Escribir una función que indique si dos fichas de dominó
+   *encajan* o no. Las fichas son recibidas en una cadena, por ejemplo:
+   `3-4 2-5`. **Nota:** utilizar la función `split` de las cadenas.
+:::
+:::
+
+::: {#exr-u07-13 .guia}
+**Campaña electoral**
+
+::: {.partes}
+1. Escribir una función que reciba una tupla con nombres, y para cada
+   nombre imprima el mensaje *Estimado <nombre>, vote por mí.*
+2. Escribir una función que reciba una tupla con nombres, una posición
+   de origen `p` y una cantidad `n`, e imprima el mensaje anterior
+   para los `n` nombres que se encuentran a partir de la posición
+   `p`.
+3. Modificar las funciones anteriores para que tengan en cuenta el
+   género del destinatario, para ello, deberán recibir una tupla de tuplas,
+   conteniendo el nombre y el género.
+:::
+:::
+
+::: {#exr-u07-14 .guia}
+**Vectores**
+
+::: {.partes}
+1. Escribir una función que reciba dos vectores y devuelva su producto
+   escalar.
+2. Escribir una función que reciba dos vectores y devuelva si son o no
+   ortogonales.
+3. Escribir una función que reciba dos vectores y devuelva si son
+   paralelos o no.
+4. Escribir una función que reciba un vector y devuelva su norma.
+:::
+:::
+
+::: {#exr-u07-15 .guia}
+Dada una lista de números enteros, escribir una función que:
+
+::: {.partes}
+1. Devuelva una lista con todos los que sean primos.
+2. Devuelva la sumatoria y el promedio de los valores.
+3. Devuelva una lista con el factorial de cada uno de esos números.
+:::
+:::
+
+::: {#exr-u07-16 .guia}
+Dada una lista de números enteros y un entero k, escribir una función que:
+
+::: {.partes}
+1. Devuelva tres listas, una con los menores, otra con los mayores y
+   otra con los iguales a k.
+2. Devuelva una lista con aquellos que son múltiplos de k.
+:::
+:::
+
+::: {#exr-u07-17 .guia}
+Escribir una función que reciba una lista de tuplas (Apellido,
+Nombre, Inicial_segundo_nombre) y devuelva una lista de cadenas
+donde cada una contenga primero el nombre, luego la inicial con un punto, y luego el
+apellido.
+:::
+
+::: {#exr-u07-18 .guia}
+**Inversión de listas**
+
+::: {.partes}
+1. Realizar una función que, dada una lista, devuelva una nueva lista cuyo
+   contenido sea igual a la original pero invertida. Así, dada la lista
+   `['Di', 'buen', 'día', 'a', 'papa']`, deberá devolver
+   `['papa', 'a', 'día', 'buen', 'Di']`.
+2. Realizar otra función que invierta la lista, pero en lugar de devolver
+   una nueva, modifique la lista dada para invertirla, **sin** usar listas
+   auxiliares.
+:::
+:::
+
+::: {#exr-u07-19 .guia}
+Escribir una función `empaquetar` para una lista, donde
+epaquetar significa indicar la repetición de valores consecutivos
+mediante una tupla (valor, cantidad de repeticiones). Por ejemplo,
+`empaquetar([1, 1, 1, 3, 5, 1, 1, 3, 3])` debe devolver
+`[(1, 3), (3, 1), (5, 1), (1, 2), (3, 2)]`.
+:::
+
+::: {#exr-u07-20 .guia}
+**Matrices.**
+
+::: {.partes}
+1. Escribir una función que reciba dos matrices y devuelva la suma.
+2. Escribir una función que reciba dos matrices y devuelva el producto.
+3. [★]{.dificil} Escribir una función que opere sobre una matriz y mediante
+   *eliminación gaussiana* devuelva una matriz triangular superior.
+4. [★]{.dificil} Escribir una función que indique si un grupo de vectores, recibidos
+   mediante una lista, son linealmente independientes o no.
+:::
+:::
+
+::: {#exr-u07-21 .guia}
+[★]{.dificil} **Plegado de un texto.** Escribir una función que reciba un
+párrafo de texto (palabras separadas por espacios) y una longitud $n$, y
+devuelva una lista conteniendo líneas de texto de longitud máxima $n$. Las
+líneas deben ser cortadas correctamente en los espacios (sin cortar las
+palabras). Asumir que ninguna palabra tiene longitud mayor a $n$. Ejemplo:
+
+```pyodide
+print(plegar('El viejo Señor Gómez pedía queso, kiwi y habas, pero le ha tocado un saxofón', 20))  # -> ['El viejo Señor Gómez', 'pedía queso, kiwi y', 'habas, pero le ha', 'tocado un saxofón']
+```
+:::
+
+::: {#exr-u07-22 .guia}
+**Funciones que reciben funciones.**
+
+::: {.partes}
+1. Escribir una funcion llamada **map**, que reciba una función y una
+   lista y devuelva la lista que resulta de aplicar la función recibida a
+   cada uno de los elementos de la lista recibida.
+2. Escribir una función llamada **filter**, que reciba una función y
+   una lista y devuelva una lista con los elementos de la lista recibida para
+   los cuales la función recibida devuelve un valor verdadero.
+3. ¿En qué ejercicios de esta guía podría haber utilizado estas
+   funciones?
+:::
+:::
+
+::: {#exr-u07-23 .guia}
+[★]{.dificil} **Juegos sencillos (¡o no tanto!).**
+Estos ejercicios permiten aplicar todo lo aprendido hasta ahora.
+Recomendación: pensar bien el **diseño**; y en particular elegir una **estructura de datos** apropiada para representar el
+*estado del juego*. Algunas preguntas que pueden ayudar:
+
+- ¿Cómo actualizamos el estado del juego según cada acción realizada?
+- ¿Cómo detectamos si un movimiento es válido o no?
+- ¿Cómo detectamos si el juego ha terminado?
+- ¿Cómo se muestra la información en la consola a los jugadores?
+- ¿Cómo hacen los jugadores para ingresar las acciones a realizar?
+
+ Escribir un programa que permita jugar^[No es el objetivo
+implementar una *inteligencia artificial*: en los juegos de dos o más
+jugadores, solo aceptaremos jugadores humanos.]:
+
+::: {.partes}
+1. Torres de Hanói (<https://es.wikipedia.org/wiki/Torres_de_Hanoi>)
+2. Ta-Te-Ti (<https://es.wikipedia.org/wiki/Tres_en_linea>)
+3. Nim (<https://es.wikipedia.org/wiki/Nim_(juego)>)
+4. Generala (<https://es.wikipedia.org/wiki/Generala>)
+:::
+:::
+
+## Funciones de orden superior {#sec-map-filter}
+
+En Python, se dice que *las funciones son ciudadanos de primera clase*, ya
+que una función es un valor (cuyo tipo de dato es `function`) que puede ser
+manipulado como cualquier otro valor (`int`, `str`, etc.):
+
+```pyodide
+def exclamar(s):
+    return '¡' + s + '!'
+print(exclamar)  # -> <function exclamar at 0x10532ef28>
+print(type(exclamar))  # -> <class 'function'>
+print(exclamar('Hola'))  # -> '¡Hola!'
+f = exclamar
+print(f('Hola'))  # -> '¡Hola!'
+```
+
+En el ejemplo, `exclamar` (sin los paréntesis) es una referencia a un valor de
+tipo `function` (la función llamada «exclamar»). Al hacer `f = exclamar`,
+el resultado es que ambas variables (`exclamar` y `f`) hacen referencia a
+*la misma* función. Por lo tanto, podemos llamar a la función con
+`f(...)` o con `exclamar(...)`.
+
+Aprovechando esto, una función puede recibir otra función como parámetro:
+
+```pyodide
+def aplicar(f, x, n):
+    """Devuelve el resultado de f(f(...f(f(x)))), aplicando en total n
+       veces la función f"""
+    for i in range(n):
+        x = f(x)
+    return x
+print(aplicar(exclamar, 'Hola', 5))  # -> '¡¡¡¡¡Hola!!!!!'
+def alargar(s):
+    return s + s[-1]
+print(alargar('Hola'))  # -> 'Holaa'
+print(aplicar(alargar, 'Hola', 5))  # -> 'Holaaaaaa'
+```
+
+Una función también puede devolver otra función:
+
+```pyodide
+def puntuador(inicio, fin):
+   """Recibe dos cadenas de inicio y fin, y devuelve una función
+      que permite agregar signos de puntuación a una cadena."""
+   def puntuar(cadena):
+       return inicio + cadena + fin
+   return puntuar
+exclamar = puntuador('¡', '!')
+print(type(exclamar))  # -> <class 'function'>
+print(exclamar('Hola'))  # -> '¡Hola!'
+preguntar = puntuador('¿', '?')
+print(preguntar('Qué'))  # -> '¿Qué?'
+```
+
+::: {.observacion}
+Se dice que una función es *de orden superior* cuando recibe una función
+por parámetro, o bien cuando devuelve una función.
+:::
+
+En nuestros ejemplos, `aplicar` y
+`puntuador` son de orden superior. Las funciones de orden superior son
+características de un estilo de programación llamado *programación
+funcional*.
+
+### Funciones anónimas {.unnumbered}
+
+Cuando trabajamos con funciones de orden superior, suele ser conveniente
+definir *funciones anónimas*. En Python, cualquier función que evalúa
+una única expresión y la devuelve puede ser definida en forma anónima usando
+la sintaxis `lambda`:
+
+- `lambda x: x * 2` es «una función que dado un número $x$ devuelve $2x$».
+- `lambda x, y: x + y` es «una función que dados $x$ e $y$ devuelve la suma de ambos».
+
+La sintaxis general es `lambda <parámetros>: <expresión>`. El valor de retorno de una
+función definida con `lambda` es el resultado de la `<expresión>`; el `return` es
+implícito.
+
+::: {.sabias-que}
+La sintaxis `lambda` hace referencia al *cálculo lambda* (un sistema
+formal introducido por Alonzo Church y Stephen Kleene en la década de
+1930), en el que las funciones se escriben anteponiendo la letra griega
+$\lambda$. Por ejemplo: una función que devuelve el valor absoluto de un
+número (invocando a la función `abs`), en notación lambda se escribe
+$\lambda x. (abs x)$, mientras que en Python se escribe `lambda x: abs(x)`.
+:::
+
+Las funciones `exclamar` y `alargar` podrían haber sido definidas usando la
+sintaxis `lambda`:
+
+```pyodide
+exclamar = lambda s: '¡' + s + '!'
+print(type(exclamar))  # -> <class 'function'>
+print(exclamar('Hola'))  # -> '¡Hola!'
+alargar = lambda s: s + s[-1]
+print(alargar('Hola'))  # -> 'Holaa'
+```
+
+Pero las funciones anónimas son especialmente útiles cuando trabajamos con
+funciones de orden superior. Por ejemplo, podemos pasar un `lambda` a una
+función que recibe una función:
+
+```pyodide
+print(aplicar(lambda x: 2 * x, 1, 4))  # -> 16\footnote{Ya que $2 \cdot (2 \cdot (2 \cdot (2 \cdot 1))) = 16$.}
+```
+
+Una función que devuelve una función también puede devolver un `lambda`:
+
+```pyodide
+def puntuador(inicio, fin):
+   """Recibe dos cadenas de inicio y fin, y devuelve una función
+      que permite agregar signos de puntuación a una cadena."""
+   return lambda cadena: inicio + cadena + fin
+citar = puntuador('“', '”')
+print(citar('Del dicho al hecho hay mucho trecho'))  # -> '“Del dicho al hecho hay mucho trecho”'
+def componer(f, g):
+    """Devuelve una función que dado x devuelve g(f(x))"""
+    return lambda x: g(f(x))
+gritar = componer(alargar, exclamar)
+print(gritar('Hola'))  # -> '¡Holaa!'
+```
+
+### Funciones de orden superior y secuencias {.unnumbered}
+
+Las funciones `sorted`, `map` y `filter` son ejemplos de funciones de orden superior
+disponibles en Python, que además permiten operar sobre secuencias.
+
+- La función `sorted` ya fue mencionada en la @sec-ordenar. Si recibe una
+  lista de cadenas, devuelve una nueva lista ordenada:
+
+  ```pyodide
+  L = ['zorro', '', '935', 'alpaca', '1312', '-----', 'gato']
+  print(sorted(L))  # -> ['', '-----', '1312', '935', 'alpaca', 'gato', 'zorro']
+  ```
+
+  El comportamiento por omisión es ordenar las cadenas en orden *lexicográfico*
+  (comparando el primer caracter, luego el segundo, etc.). Este comportamiento es
+  útil en la gran mayoría de los casos, pero ¿qué pasa si necesitamos ordenar las
+  cadenas por otro criterio?
+
+  Podemos pasarle a `sorted` un parámetro adicional, que es una función que determina para
+  cada elemento el valor utilizado para ordenar. Por ejemplo, si queremos ordenar
+  las cadenas según su longitud (de menor a mayor), tenemos que pasarle a
+  `sorted` una función que recibe una cadena y devuelve su longitud. Esa función
+  no es otra que la función `len`:
+
+  ```python
+  >>> sorted(L, key=len)\footnote{\texttt{key=len} indica que el parámetro adicional es un \emph{parámetro con nombre} (en inglés \emph{keyword argument}): el nombre del parámetro es \texttt{key} y el valor es \texttt{len}.}
+  ['', '935', '1312', 'gato', 'zorro', '-----', 'alpaca']
+  ```
+- La función `map` recibe una función y una secuencia, y devuelve la secuencia
+  resultante de aplicar la función a cada uno de los elementos de la secuencia
+  original.
+
+  ```python
+  >>> map(lambda x: x * 2, [1, 2, 3, 4])
+  <map object at 0x10edcba20>
+  ```
+
+  El valor de retorno de `map` es una secuencia, pero no es una tupla ni una
+  lista. Por suerte, podemos convertir cualquier secuencia en una lista con la
+  función `list`:
+
+  ```pyodide
+  print(list(map(lambda x: x * 2, [1, 2, 3, 4, 5])))  # -> [2, 4, 6, 8, 10]
+  print(list(map(exclamar, ['Usando', 'la', 'función', 'map'])))  # -> ['¡Usando!', '¡la!', '¡función!', '¡map!']
+  print(list(map(int, [8.3, '42', True])))  # -> [8, 42, 1]
+  ```
+- La función `filter` recibe una función `f` y una secuencia, y devuelve una secuencia
+  que contiene los elementos de la secuencia original para los cuales el
+  resultado de `f(x)` es `True` .
+
+  ```pyodide
+  print(list(filter(lambda x: x % 2 == 0, [1, 2, 3, 4, 5])))  # -> [2, 4]
+  print(list(filter(lambda s: len(s) > 2, ['Usando', 'la', 'función', 'filter'])))  # -> ['Usando', 'función', 'filter']
+  ```

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 260" width="620" height="260">
+  <rect width="100%" height="100%" fill="#ffffff" rx="4"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+
+  <line x1="350" y1="37" x2="215" y2="66" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+  <line x1="350" y1="37" x2="485" y2="66" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+  <line x1="215" y1="89" x2="130" y2="118" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+  <line x1="215" y1="89" x2="300" y2="118" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+  <line x1="485" y1="89" x2="445" y2="118" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+  <line x1="485" y1="89" x2="545" y2="118" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+  <line x1="130" y1="141" x2="85" y2="170" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+  <line x1="130" y1="141" x2="185" y2="170" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+  <line x1="300" y1="141" x2="265" y2="170" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+  <line x1="300" y1="141" x2="335" y2="170" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+  <line x1="445" y1="141" x2="410" y2="170" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+  <line x1="445" y1="141" x2="480" y2="170" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+  <line x1="85" y1="193" x2="50" y2="222" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+  <line x1="85" y1="193" x2="120" y2="222" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow-muted)"/>
+  <rect x="323.0" y="15.0" width="54" height="22" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="350" y="30.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#0f172a">fib(5)</text>
+  <rect x="188.0" y="67.0" width="54" height="22" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="215" y="82.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#0f172a">fib(4)</text>
+  <rect x="458.0" y="67.0" width="54" height="22" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="485" y="82.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#0f172a">fib(3)</text>
+  <rect x="103.0" y="119.0" width="54" height="22" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="130" y="134.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#0f172a">fib(3)</text>
+  <rect x="273.0" y="119.0" width="54" height="22" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="300" y="134.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#0f172a">fib(2)</text>
+  <rect x="418.0" y="119.0" width="54" height="22" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="445" y="134.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#0f172a">fib(2)</text>
+  <rect x="518.0" y="119.0" width="54" height="22" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="545" y="134.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#0f172a">fib(1)</text>
+  <rect x="58.0" y="171.0" width="54" height="22" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="85" y="186.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#0f172a">fib(2)</text>
+  <rect x="158.0" y="171.0" width="54" height="22" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="185" y="186.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#0f172a">fib(1)</text>
+  <rect x="238.0" y="171.0" width="54" height="22" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="265" y="186.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#0f172a">fib(1)</text>
+  <rect x="308.0" y="171.0" width="54" height="22" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="335" y="186.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#0f172a">fib(0)</text>
+  <rect x="383.0" y="171.0" width="54" height="22" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="410" y="186.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#0f172a">fib(1)</text>
+  <rect x="453.0" y="171.0" width="54" height="22" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="480" y="186.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#0f172a">fib(0)</text>
+  <rect x="23.0" y="223.0" width="54" height="22" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="50" y="238.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#0f172a">fib(1)</text>
+  <rect x="93.0" y="223.0" width="54" height="22" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="120" y="238.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#0f172a">fib(0)</text>
+</svg>

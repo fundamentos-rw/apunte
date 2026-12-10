@@ -1,12 +1,12 @@
-*.d
-*.xtr
-*.aux
-*.log
-*.out
-*.toc
+# Quarto & build outputs
+/_book/
+/.quarto/
 /apunte.pdf
 /ejercicios.pdf
-# Archivo generado
-ejercicios.tex
-agenda.csv
-agenda.dat
+/ejercicios.html
+/guia_ejercicios.qmd
+/guia_ejercicios_files/
+/*.typ
+__pycache__/
+*.pyc
+.DS_Store
