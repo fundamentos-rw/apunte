@@ -1,0 +1,652 @@
+# Más sobre ciclos
+
+{{< include _pyodide_setup.qmd >}}
+
+
+El último problema analizado en la unidad anterior decía:
+
+> Leer un número. Si el número es positivo escribir un mensaje
+> «Numero positivo», si el número es igual a 0 un mensaje «Igual a
+> 0», y si el número es negativo escribir un mensaje «Numero
+> negativo».
+
+Se nos plantea a continuación un nuevo problema, similar al anterior:
+
+::: {#prp-u05-01}
+El usuario debe poder ingresar muchos números y
+cada vez que se ingresa uno debemos informar si es positivo, cero o
+negativo.
+:::
+
+  
+
+Utilizando los ciclos definidos vistos en las primeras unidades, es posible
+preguntarle al usuario cada vez, al inicio del programa, cuántos números va a
+ingresar para consultar. La solución propuesta resulta:
+
+```pyodide
+def muchos_pcn():
+    i = int(input("Cuantos numeros quiere procesar?: "))
+    for j in range(0, i):
+        x = int(input("Ingrese un numero: "))
+        if x > 0:
+            print("Numero positivo")
+        elif x == 0:
+            print("Igual a 0")
+        else:
+            print("Numero negativo")
+```
+
+Su ejecución es exitosa:
+
+```python
+>>> muchos_pcn()
+Cuantos numeros quiere procesar: 3
+Ingrese un numero: 25
+Numero positivo
+Ingrese un numero: 0
+Igual a 0
+Ingrese un numero: -5
+Numero negativo
+>>>
+```
+
+Sin embargo, el uso de este programa no resulta muy intuitivo, porque
+obliga al usuario a contar de antemano cuántos números va a querer procesar, sin
+equivocarse, en lugar de ingresar uno a uno los números hasta procesarlos a
+todos.
+
+## Ciclos indefinidos
+
+Para poder resolver este problema sin averiguar primero la cantidad de números
+a procesar, debemos introducir una instrucción que nos permita construir ciclos
+que no requieran que se informe de antemano la cantidad de veces que se
+repetirá el cálculo del cuerpo. Se trata de los *ciclos indefinidos*,
+en los cuales se repite el cálculo del cuerpo mientras una cierta condición es
+verdadera.
+
+Un ciclo indefinido es de la forma
+
+```python
+while <expresión>:
+    <cuerpo>
+```
+
+donde `while` es una palabra reservada, y la `<expresión>` debe ser
+booleana, igual que en las instrucciones `if`. El `<cuerpo>` es, como
+siempre, una o más instrucciones de Python.
+
+El funcionamiento de esta instrucción es el siguiente:
+
+1. Evaluar la condición.
+2. Si la condición es falsa, salir del ciclo.
+3. Si la condición es verdadera, ejecutar el cuerpo.
+4. Volver a 1.
+
+En la @fig-flujo-while se muestra el diagrama de flujo correspondiente
+al ciclo indefinido `while`.
+
+![Diagrama de flujo para el ciclo indefinido `while`.](graficos/diagramas/flujo_while.svg){#fig-flujo-while width="80%" fig-align="center"}
+
+## Ciclo interactivo
+
+¿Cuál es la condición y cuál es el cuerpo del ciclo en nuestro problema?
+Claramente, el cuerpo del ciclo es el ingreso de datos y la verificación de si
+es positivo, negativo o cero. En cuanto a la condición, es que haya más datos
+para seguir calculando.
+
+Definimos una variable `hay_mas_datos`, que valdrá «Si» mientras
+haya datos.
+
+Se le debe preguntar al usuario, después de cada cálculo, si hay o no más datos.
+Cuando el usuario deje de responder «Si», dejaremos de ejecutar el cuerpo del
+ciclo.
+
+Una primera aproximación al código necesario para resolver este problema podría
+ser:
+
+```pyodide
+def muchos_pcn():
+    while hay_mas_datos == "Si":
+        x = int(input("Ingrese un numero: "))
+        if x > 0:
+            print("Numero positivo")
+        elif x == 0:
+            print("Igual a 0")
+        else:
+            print("Numero negativo")
+
+        hay_mas_datos = input("¿Quiere seguir? <Si-No>: ")
+```
+
+Veamos qué pasa si ejecutamos la función tal como fue presentada:
+
+```python
+>>> muchos_pcn()
+Traceback (most recent call last):
+  File "<pyshell#25>", line 1, in <module>
+    muchos_pcn()
+  File "<pyshell#24>", line 2, in muchos_pcn
+    while hay_mas_datos == "Si":
+UnboundLocalError: local variable 'hay_mas_datos' referenced before assignment
+```
+
+El problema que se presentó en este caso, es que `hay_mas_datos` no
+tiene un valor asignado en el momento de evaluar la condición del ciclo por
+primera vez.
+
+::: {.observacion}
+Es importante prestar atención a cuáles son las variables que hay que
+inicializar antes de ejecutar un ciclo, para asegurar que la expresión
+booleana que lo controla sea evaluable.
+:::
+
+Una posibilidad es preguntarle al usario, antes de evaluar la condición, si
+tiene datos; otra posibilidad es suponer que si llamó a este programa es porque
+tenía algún dato para calcular, y darle el valor inicial «Si» a
+`hay_mas_datos`.
+
+Encararemos la segunda opción:
+
+```pyodide
+def muchos_pcn():
+    hay_mas_datos = "Si"
+    while hay_mas_datos == "Si":
+        x = int(input("Ingrese un numero: "))
+        if x > 0:
+            print("Numero positivo")
+        elif x == 0:
+            print("Igual a 0")
+        else:
+            print("Numero negativo")
+
+        hay_mas_datos = input("Quiere seguir? <Si-No>: ")
+```
+
+::: {.content-visible when-format="html"}
+Podés probar el ciclo interactivo en el navegador definiendo la secuencia de entradas con `simular_entradas`:
+
+```pyodide
+simular_entradas(["25", "Si", "0", "Si", "-5", "No"])
+muchos_pcn()
+```
+:::
+
+El esquema del ciclo interactivo es el siguiente:
+
+```text
+hay_mas_datos hace referencia a "Si"
+Mientras hay_mas_datos haga referencia a "Si":
+    Pedir datos
+    Realizar cálculos
+    Preguntar al usuario si hay más datos ("Si" cuando los hay)
+    hay_mas_datos hace referencia al valor ingresado
+```
+
+Ésta es una ejecución:
+
+```python
+>>> muchos_pcn()
+Ingrese un numero: 25
+Numero positivo
+Quiere seguir? <Si-No>: Si
+Ingrese un numero: 0
+Igual a 0
+Quiere seguir? <Si-No>: Si
+Ingrese un numero: -5
+Numero negativo
+Quiere seguir? <Si-No>: No
+```
+
+## Ciclo con centinela {#sec-centinela}
+
+Un problema que tiene nuestra primera solución es que resulta poco amigable
+preguntarle al usuario después de cada cálculo si desea continuar. Para evitar
+esto, se puede usar el método del *centinela*: un valor arbitrario que, si
+se lee, le indica al programa que el usuario desea salir del ciclo. En este
+caso, podemos suponer que si el usuario ingresa el caracter `*`, es
+una indicación de que desea terminar.
+
+El esquema del ciclo con centinela es el siguiente:
+
+```text
+Pedir datos
+Mientras el dato pedido no coincida con el centinela:
+    Realizar cálculos
+    Pedir datos
+```
+
+El programa resultante es el siguiente:
+
+```python
+def muchos_pcn():
+    centinela = input("Ingrese un numero (* para terminar): ") # <1>
+
+    while centinela != "*":
+        x = int(centinela)
+        if x > 0:
+            print("Numero positivo")
+        elif x == 0:
+            print("Igual a 0")
+        else:
+            print("Numero negativo")
+
+        centinela = input("Ingrese un numero (* para terminar): ") # <2>
+```
+
+Notar que no podemos hacer `centinela = int(input(...))` porque cuando el
+usuario ingrese `'*'` la llamada a `int` fallaría (al no poder convertir `'*'`
+a un valor entero). Por eso es que por un lado hacemos la llamada a `input`, y
+una vez que sabemos que el valor `centinela` no es un `'*'`, lo convertimos a
+entero llamando a `int`.
+
+Y ahora lo ejecutamos:
+
+```python
+>>> muchos_pcn()
+Ingrese un numero (* para terminar): 25
+Numero positivo
+Ingrese un numero (* para terminar): 0
+Igual a 0
+Ingrese un numero (* para terminar): -5
+Numero negativo
+Ingrese un numero (* para terminar): *
+```
+
+El ciclo con centinela es muy claro pero tiene un problema: hay una línea de
+código repetida, marcada con [1]{.circled} y [2]{.circled}.
+
+Si en la etapa de mantenimiento tuviéramos que realizar un
+cambio en el ingreso del dato (por ejemplo, cambiar el mensaje) deberíamos
+estar atentos y corregir ambas líneas. En principio no parece ser un problema
+muy grave, pero a medida que el programa y el código se hacen más complejos,
+se hace mucho más difícil llevar la cuenta de todas las líneas de código
+duplicadas, y por lo tanto se hace mucho más fácil cometer el error de cambiar
+una de las líneas y olvidar hacer el cambio en la línea duplidada.
+
+::: {.observacion}
+El código duplicado suele incrementar el esfuerzo necesario para hacer
+modificaciones en la etapa de mantenimiento. Es conveniente prestar atención en
+a etapa de implementación, y modificar el código para eliminar la duplicación.
+:::
+
+Veamos cómo eliminar el código duplicado en nuestro ejemplo.
+Lo ideal sería leer el dato `centinela` en un único punto del
+programa. Una opción es *extraer* el código duplicado en una función:
+
+```pyodide
+def leer_centinela():
+    return input("Ingrese un numero (* para terminar): ")
+
+def muchos_pcn():
+    centinela = leer_centinela()
+    while centinela != "*":
+        x = int(centinela)
+        if x > 0:
+            print("Numero positivo")
+        elif x == 0:
+            print("Igual a 0")
+        else:
+            print("Numero negativo")
+
+        centinela = leer_centinela()
+```
+
+Esta implementación es mejor que la anterior: si tuviéramos que cambiar el
+mensaje sólo tendríamos que modificar una línea de código. Pero aun tenemos que
+recordar inicializar la variable `centinela` antes de comenzar el ciclo. ¿Habrá
+alguna manera de evitarlo?
+
+## Cómo cortar un ciclo
+
+Un ciclo que no puede depender de valores leídos o calculados dentro
+de él será de la forma:
+
+```text
+Repetir indefinidamente:
+    Hacer algo
+```
+
+Y esto se traduce a Python como:
+
+```python
+while True:
+    <hacer algo>
+```
+
+Un ciclo cuya condición es `True` parece ser un ciclo infinito (o
+sea que nunca va a terminar). ¡Pero eso es gravísimo! ¡Nuestros programas
+tienen que terminar!
+
+Afortunadamente hay una instrucción de Python, `break`, que nos
+permite salir de adentro de un ciclo (`for` o
+`while`) en medio de su ejecución.
+
+En esta construcción
+
+```python
+while <condicion_while>:
+    <hacer algo_1>
+    if <condicion_if>:
+        break
+    <hacer algo_2>
+```
+
+el funcionamiento de la instrucción `break` es el siguiente:
+
+1. Se evalúa la `<condicion_while>` y si es falsa se sale del ciclo.
+2. Se ejecuta `<hacer_algo_1>`.
+3. Se evalúa la `<condicion_if>` y si es verdadera se sale del ciclo (al
+    llegar a la sintrucción `break`).
+4. Se ejecuta `<hacer_algo_2>`.
+5. Se vuelve al paso 1.
+
+Diseñamos entonces:
+
+```text
+Repetir indefinidamente:
+    Pedir dato
+    Si el dato ingresado es el centinela, salir del ciclo
+    Operar con el dato
+```
+
+Codificamos en Python la solución al problema de los números usando ese
+esquema:
+
+```pyodide
+def muchos_pcn():
+    while True:
+        centinela = input("Ingrese un numero ('*' para terminar): ")
+        if centinela == '*':
+            break
+
+        x = int(centinela)
+        if x > 0:
+            print("Numero positivo")
+        elif x == 0:
+            print("Igual a 0")
+        else:
+            print("Numero negativo")
+```
+
+### Otras formas de controlar el flujo de un ciclo
+
+Ya vimos que la instrucción `break` permite cortar la ejecución de un ciclo:
+
+::: {.observacion}
+Cuando la ejecución del cuerpo de un ciclo `for` o `while` llega a una
+instrucción `break`, la ejecución «sale» del ciclo inmediatamente.
+
+![](graficos/diagramas/flujo_break.svg){fig-align="center" width="52%" class="diagrama-svg"}
+:::
+
+Hay otras dos instrucciones que permiten modificar el flujo del ciclo. Una de
+ellas es la instrucción `continue`:
+
+::: {.observacion}
+Cuando la ejecución del cuerpo de un ciclo `while` llega a una
+instrucción `continue`, la ejecución «saltea» la iteración actual del ciclo y
+pasa a la siguiente.
+
+![](graficos/diagramas/flujo_continue.svg){fig-align="center" width="52%" class="diagrama-svg"}
+:::
+
+Si la instrucción `continue` aparece dentro de un ciclo `while`, la condición
+del ciclo vuelve a evaluarse, y se sale del ciclo si es falsa.
+
+Si la instrucción `continue` aparece dentro de un ciclo `for`, la variable de
+control del ciclo tomará el siguiente valor del rango de iteración.
+
+```python
+for x in range(10): # ← luego del continue, la ejecución continúa aquí,
+                    # y x tomará el siguiente valor del rango
+    print("x vale", x)
+    if x % 2 == 0:
+        continue
+    print("x es impar")
+```
+
+Otra instrucción que puede cortar la ejecución del ciclo es `return`:
+
+::: {.observacion}
+La instrucción `return` puede aparecer únicamente dentro de una función. Si
+además está dentro del cuerpo de un bucle `while` o `for`, cortará la ejecución
+del ciclo y de la función.
+
+![](graficos/diagramas/flujo_return.svg){fig-align="center" width="52%" class="diagrama-svg"}
+:::
+
+::: {.sabias-que}
+Desde hace mucho tiempo los ciclos infinitos vienen provocando dolores de
+cabeza a los programadores. Cuando un programa deja de responder y se
+utiliza todos los recursos de la computadora, suele deberse a que entró
+en un ciclo del que no puede salir.
+
+Estos bucles pueden aparecer por una gran variedad de causas. A
+continuación algunos ejemplos de ciclos de los que no se puede salir,
+siempre o para ciertos parámetros. Queda como ejercicio encontrar el error
+en cada uno.
+
+```pyodide
+def menor_factor_primo(x):
+    """Devuelve el menor factor primo del número x."""
+    n = 2
+    while n <= x:
+        if x % n == 0:
+            return n
+```
+
+```pyodide
+def buscar_impar(x):
+    """Divide el número recibido por 2 hasta que sea impar."""
+    while x % 2 == 0:
+        x = x / 2
+    return x
+```
+:::
+
+## Ejercicios
+
+::: {#exr-u05-01}
+Nuevamente, se desea facturar el uso de un teléfono. Para ello
+se informa la tarifa por segundo y la duración de cada comunicación
+expresada en horas, minutos y segundos. Como resultado se informa la
+duración en segundos de cada llamado y su costo. Resolver este problema 
+usando
+
+1. Un ciclo definido.
+2. Un ciclo interactivo.
+3. Un ciclo con centinela.
+4. Un ciclo «infinito» que se corta.
+:::
+
+::: {#exr-u05-02}
+Mantenimiento del tarifador: al final del día se debe informar
+cuántas llamadas hubo y el total facturado. Hacerlo con todos los esquemas
+anteriores.
+:::
+
+::: {#exr-u05-03}
+Nos piden que escribamos una función que le pida al usuario que
+ingrese un número positivo. Si el usuario ingresa cualquier cosa que no sea
+lo pedido se le debe informar de su error mediante un mensaje y volverle a
+pedir el número.
+
+Resolver este problema usando
+
+1. Un ciclo interactivo.
+2. Un ciclo con centinela.
+3. Un ciclo «infinito» que se corta.
+
+¿Tendría sentido hacerlo con ciclo definido? Justificar.
+:::
+
+## Resumen {#sec-ciclos-resumen}
+
+- Además de los ciclos definidos, en los que se sabe cuáles son los
+  posibles valores que tomará una determinada variable, existen los ciclos
+  indefinidos, que se terminan cuando no se cumple una determinada condición.
+- La condición que termina el ciclo puede estar relacionada con una entrada
+  de usuario o depender del procesamiento de los datos.
+- Se puede utilizar el método del *centinela* cuando se quiere que un ciclo se
+  repita hasta que el usuario indique que no quiere continuar.
+- Además de la condición que hace que el ciclo se termine, es posible
+  interrumpir su ejecución con código específico dentro del ciclo.
+
+::: {.referencia-python}
+::: {.sintaxis title="`while <condicion>:`"}
+Introduce un ciclo indefinido, que se termina cuando la condición sea falsa.
+
+```python
+while <condición>:
+    # acciones a ejecutar mientras condición sea verdadera
+```
+:::
+
+::: {.sintaxis title="`break`"}
+Interrumpe la ejecución del ciclo actual. Puede utilizarse tanto para ciclos
+definidos como indefinidos.
+:::
+
+::: {.sintaxis title="`continue`"}
+«Saltea» la ejecución del ciclo a la siguiente iteración. Puede utilizarse
+tanto para ciclos definidos como indefinidos.
+:::
+
+::: {.sintaxis title="`return [valor]`"}
+Finaliza la ejecución de una función, y además corta la ejecución del ciclo
+actual, en caso de estar dentro del cuerpo del ciclo.
+:::
+:::
+
+## Ejercicios
+
+::: {#exr-u05-04 .guia}
+Escribir un programa que permita al usuario ingresar un conjunto de notas,
+preguntando a cada paso si desea ingresar más notas, e imprimiendo el
+promedio correspondiente.
+:::
+
+::: {#exr-u05-05 .guia}
+Escribir una función que reciba un número entero $k$ e imprima su
+descomposición en factores primos.
+:::
+
+::: {#exr-u05-06 .guia}
+**Manejo de contraseñas**
+
+::: {.partes}
+1. Escribir un programa que contenga una contraseña inventada, que le
+   pregunte al usuario la contraseña, y no le permita continuar hasta que la
+   haya ingresado correctamente.
+2. Modificar el programa anterior para que solamente permita una
+   cantidad fija de intentos.
+3. Modificar el programa anterior para que después de cada intento
+   agregue una pausa cada vez mayor, utilizando la función `sleep` del
+   módulo `time`.
+4. Modificar el programa anterior para que sea una función que devuelva
+   si el usuario ingresó o no la contraseña correctamente, mediante un valor
+   booleano (`True` o `False`).
+:::
+:::
+
+::: {#exr-u05-07 .guia}
+Utilizando la función `randrange` del módulo `random`,
+escribir un programa que obtenga un número aleatorio secreto, y luego
+permita al usuario ingresar números y le indique si son menores o mayores
+que el número a adivinar, hasta que el usuario ingrese el número correcto.
+:::
+
+::: {#exr-u05-08 .guia}
+**Algoritmo de Euclides**
+
+::: {.partes}
+1. Implementar el algoritmo de Euclides para calcular el máximo
+   común divisor de dos números $n$ y $m$, dado por los siguientes pasos.
+
+   1. Teniendo $n$ y $m$, se obtiene $r$, el resto de la
+      división entera de $m/n$.
+   2. Si $r$ es cero, $n$ es el mcd de los valores iniciales.
+   3. Se reemplaza $m \leftarrow n$, $n \leftarrow r$, y se vuelve al
+      primer paso.
+2. Hacer un seguimiento del algoritmo implementado para los siguientes
+   pares de números: $(15,9); (9,15); (10,8); (12,6)$.
+:::
+:::
+
+::: {#exr-u05-09 .guia}
+**Potencias de dos.**
+
+::: {.partes}
+1. Escribir una función `es_potencia_de_dos` que reciba como parámetro
+   un número natural, y devuelva `True` si el número es una potencia de 2,
+   y `False` en caso contrario.
+2. Escribir una función que, dados dos números naturales pasados como
+   parámetros, devuelva la suma de todas las potencias de 2 que hay en el
+   rango formado por esos números (0 si no hay ninguna potencia de 2 entre los
+   dos). Utilizar la función `es_potencia_de_dos`, descripta en el
+   punto anterior.
+:::
+:::
+
+::: {#exr-u05-10 .guia}
+**Números perfectos y números amigos**
+
+::: {.partes}
+1. Escribir una función que devuelva la suma de todos los divisores de
+   un número $n$, sin incluirlo.
+2. Usando la función anterior, escribir una función que imprima los
+   primeros $m$ números tales que la suma de sus divisores sea igual a sí
+   mismo (es decir los primeros $m$ números *perfectos*).
+3. Usando la primera función, escribir una función que imprima las
+   primeras $m$ parejas de números ($a$, $b$), tales que la suma de los
+   divisores de $a$ es igual a $b$ y la suma de los divisores de $b$ es igual
+   a $a$ (es decir las primeras $m$ parejas de números *amigos*).
+4. Proponer optimizaciones a las funciones anteriores para disminuir el
+   tiempo de ejecución.
+:::
+:::
+
+::: {#exr-u05-11 .guia}
+Escribir un programa que le pida al usuario que ingrese una sucesión
+de números naturales (primero uno, luego otro, y así hasta que el
+usuario ingrese '-1' como condición de salida). Al final, el programa
+debe imprimir cuántos números fueron ingresados, la suma total de los
+valores y el promedio.
+:::
+
+::: {#exr-u05-12 .guia}
+Escribir una función que reciba dos números como parámetros, y
+devuelva cuántos múltiplos del primero hay, que sean menores que el
+segundo.
+
+::: {.partes}
+1. Implementarla utilizando un ciclo `for`, desde el primer número
+   hasta el segundo.
+2. Implementarla utilizando un ciclo `while`, que multiplique el primer
+   número hasta que sea mayor que el segundo.
+3. Comparar ambas implementaciones: ¿Cuál es más clara? ¿Cuál realiza menos
+   operaciones?
+:::
+:::
+
+::: {#exr-u05-13 .guia}
+Escribir una función que reciba un número natural e imprima todos
+los números primos que hay hasta ese número.
+:::
+
+::: {#exr-u05-14 .guia}
+Escribir una función que reciba un dígito y un número natural, y
+decida numéricamente si el dígito se encuentra en la notación decimal
+del segundo.
+:::
+
+::: {#exr-u05-15 .guia}
+Escribir una función que dada la cantidad de ejercicios de un examen,
+y el porcentaje necesario de ejercicios bien resueltos necesario para aprobar
+dicho examen, revise un grupo de examenes. Para ello, en cada paso debe
+preguntar la cantidad de ejercicios resueltos por el alumno, indicando con un
+valor centinela que no hay más examenes a revisar. Debe mostrar por pantalla
+el porcentaje correspondiente a la cantidad de ejercicios resueltos respecto a
+la cantidad de ejercicios del examen y una leyenda que indique si aprobó o no.
+:::

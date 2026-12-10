@@ -1,0 +1,875 @@
+# Pilas y colas
+
+{{< include _pyodide_setup.qmd >}}
+
+
+En esta unidad veremos dos ejemplos de tipos abstractos de datos, de los más
+clásicos: *pilas* y *colas*.
+
+## Pilas
+
+Una *pila* es un TAD que tiene las siguientes operaciones:
+
+- `__init__`: Inicializa una pila nueva, vacía.
+- `apilar`: Agrega un nuevo elemento a la pila.
+- `desapilar`: Elimina el tope de la pila y lo devuelve.
+  El elemento que se devuelve es siempre el último que se agregó.
+- `esta_vacia`: Devuelve `True` o `False`
+  según si la pila está vacía o no.
+
+El comportamiento de una pila se puede describir mediante la frase
+«Lo último que se apiló es lo primero que se usa», que es exactamente lo que
+uno hace con una pila (de platos por ejemplo): en una pila de platos uno sólo
+puede ver la apariencia completa del plato de arriba, y sólo puede tomar el
+plato de arriba (si se intenta tomar un plato del medio de la pila lo más
+probable es que alguno de sus vecinos, o él mismo, se arruine).
+
+Como ya se dijo, al crear un tipo abstracto de datos, es importante decidir
+cuál será la representación a utilizar. En el caso de la pila, si bien puede
+haber más de una representación, por ahora veremos la más sencilla:
+representaremos una pila mediante una lista de Python.
+
+Sin embargo, para los que construyen programas que usan un TAD vale el
+siguiente llamado de atención:
+
+::: {.atencion}
+Al usar esa pila dentro de un programa, deberemos ignorar que se está
+trabajando sobre una lista: solamente podremos usar los métodos de la
+*interfaz pila*.
+:::
+
+### Pilas representadas por listas
+
+Definiremos una clase `Pila` con un atributo `items`,
+de tipo lista, que contendrá los elementos de la pila. El tope de la pila
+se encontrará en la última posición de la lista, y cada vez que se apile un
+nuevo elemento, se lo agregará al final.
+
+El método `__init__` no recibirá parámetros adicionales, ya que
+deberá crear una pila vacía (que representaremos por una lista vacía):
+
+```pyodide
+class Pila:
+    """Representa una pila con operaciones de apilar, desapilar y
+       verificar si está vacía."""
+
+    def __init__(self):
+        """Crea una pila vacía."""
+        self.items = []
+```
+
+El método `esta_vacia` simplemente se fija si la lista de Python está vacía:
+
+```python
+    def esta_vacia(self):
+        """Devuelve True si la lista está vacía, False si no."""
+        return len(self.items) == 0
+```
+
+El método `apilar` agrega el nuevo elemento al
+final de la lista:
+
+```python
+    def apilar(self, x):
+        """Apila el elemento x."""
+        self.items.append(x)
+```
+
+Para implementar `desapilar` se usamos el método `pop`
+de lista que hace exactamente lo requerido: elimina el último elemento de
+la lista y devuelve el valor del elemento eliminado. Si la lista está vacía
+`desapilar` lanza una excepción.
+
+```python
+    def desapilar(self):
+        """Devuelve el elemento tope y lo elimina de la pila.
+           Si la pila está vacía levanta una excepción."""
+        if self.esta_vacia():
+            raise IndexError("La pila está vacía")
+        return self.items.pop()
+```
+
+::: {.observacion}
+Utilizamos los métodos `append` y `pop` de las listas de
+Python, porque sabemos que estos métodos se ejecutan en tiempo constante.
+Queremos que el tiempo de apilar o desapilar de la pila no dependa de la
+cantidad de elementos contenidos.
+:::
+
+Construimos algunas pilas y operamos con ellas:
+
+```python
+>>> p = Pila()
+>>> p.esta_vacia()
+True
+>>> p.apilar(1)
+>>> p.esta_vacia()
+False
+>>> p.apilar(5)
+>>> p.apilar("+")
+>>> p.apilar(22)
+>>> p.desapilar()
+22
+>>> q = Pila()
+>>> q.desapilar()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "Pila.py", line 24, in desapilar
+    raise IndexError:("La pila está vacía")
+IndexError: La pila está vacía
+```
+
+### Uso de pila: calculadora científica
+
+La famosa calculadora portátil HP-35 (de 1972) popularizó la notación
+polaca inversa (o notación prefijo) para hacer cálculos sin necesidad de
+usar paréntesis. Esa notación, inventada por el lógico polaco Jan
+Lukasiewicz en 1920, se basa en el principio de que un operador siempre se
+escribe a continuación de sus operandos. La operación $(5-3)+8$ se
+escribirá como `5 3 - 8 +`, que se interpretará como: «restar 3
+de 5, y al resultado sumarle 8».
+
+Es posible implementar esta notación de manera sencilla usando una pila de
+la siguiente manera, a partir de una cadena de entrada de valores separados
+por blancos:
+
+- Mientras se lean números, se apilan.
+- En el momento en el que se detecta una operación binaria `+`,
+  `-`, `*` o `/` se desapilan los dos últimos
+  números apilados, se ejecuta la operación indicada, y el resultado de esa
+  operación se apila.
+- Si la expresión está bien formada, tiene que quedar al final un único
+  número en la pila (el resultado).
+- Los posibles errores son:
+
+  - Queda más de un número al final (por ejemplo si la cadena de entrada
+    fue `"5 3"`),
+  - Ingresa algún caracter que no se puede interpretar ni como número ni como
+    una de las cinco operaciones válidas (por ejemplo si la cadena de entrada
+    fue `"5 3 &"`)
+  - No hay suficientes operandos para realizar la operación (por ejemplo
+    si la cadena de entrada fue `"5 3 - +"`).
+
+La siguiente es la estrategia de resolución:
+
+Dada una cadena con la expresión a evaluar, podemos separar sus componentes
+utilizando el método `split`. Recorreremos luego la lista de
+componentes realizando las acciones indicadas en el párrafo anterior,
+utilizando una pila auxiliar para operar. Si la expresión está bien formada
+devolveremos el resultado, de lo contrario levantaremos una excepción.
+
+En el @lst-calculadora-polaca está la implementación de la
+calculadora descripta.
+
+::: {#lst-calculadora-polaca}
+```{.python .number-lines}
+from Pila import Pila
+
+def calculadora_polaca(elementos):
+    """Dada una lista de elementos que representan las componentes de
+       una expresión en notacion polaca inversa, evalúa dicha expresión.
+       Si la expresion está mal formada, levanta ValueError."""
+
+    p = Pila()
+    for elemento in elementos:
+        print("DEBUG:", elemento)
+        # Intenta convertirlo a número
+        try:
+            numero = float(elemento)
+            p.apilar(numero)
+            print("DEBUG: apila ", numero)
+        # Si no se puede convertir a número, debería ser un operando
+        except ValueError:
+            # Si no es un operando válido, levanta ValueError
+            if elemento not in ('+', '-', '*', '/'):
+                raise ValueError("Operando inválido")
+            # Si es un operando válido, intenta desapilar y operar
+            try:
+                a1 = p.desapilar()
+                print("DEBUG: desapila ", a1)
+                a2 = p.desapilar()
+                print("DEBUG: desapila ", a2)
+            # Si hubo problemas al desapilar
+            except IndexError:
+                raise ValueError("Faltan operandos")
+
+            if elemento == "+":
+                resultado = a2 + a1
+            elif elemento == "-":
+                resultado = a2 - a1
+            elif elemento == "*":
+                resultado = a2 * a1
+            elif elemento == "/":
+                resultado = a2 / a1
+            print("DEBUG: apila ", resultado)
+            p.apilar(resultado)
+    # Al final, el resultado debe ser lo único en la Pila
+    resultado = p.desapilar()
+    if not p.esta_vacia():
+        raise ValueError("Sobran operandos")
+    return resultado
+
+def main():
+    expresion = input("Ingrese la expresion a evaluar: ")
+    elementos = expresion.split()
+    print(calculadora_polaca(elementos))
+
+main()
+```
+
+`calculadora_polaca.py`: Una calculadora polaca inversa
+:::
+
+Veamos algunos casos de prueba:
+
+- El caso de una expresión que es sólo un número (es correcta):
+
+  ```python
+  >>> calculadora_polaca.main()
+  Ingrese la expresion a evaluar: 5
+  DEBUG: 5
+  DEBUG: apila  5.0
+  5.0
+  ```
+- El caso en el que sobran operandos:
+
+  ```python
+  >>> calculadora_polaca.main()
+  Ingrese la expresion a evaluar: 4 5
+  DEBUG: 4
+  DEBUG: apila  4.0
+  DEBUG: 5
+  DEBUG: apila  5.0
+  Traceback (most recent call last):
+    File "<stdin>", line 1, in <module>
+    File "calculadora_polaca.py", line 50, in main
+      print(calculadora_polaca(elementos))
+    File "calculadora_polaca.py", line 44, in calculadora_polaca
+      raise ValueError("Sobran operandos")
+  ValueError: Sobran operandos
+  ```
+- El caso en el que faltan operandos:
+
+  ```python
+  >>> calculadora_polaca.main()
+  Ingrese la expresion a evaluar: 4 /
+  DEBUG: 4
+  DEBUG: apila  4.0
+  DEBUG: /
+  DEBUG: desapila  4.0
+  Traceback (most recent call last):
+    File "<stdin>", line 1, in <module>
+    File "calculadora_polaca.py", line 50, in main
+      print(calculadora_polaca(elementos))
+    File "calculadora_polaca.py", line 29, in calculadora_polaca
+      raise ValueError("Faltan operandos")
+  ValueError: Faltan operandos
+  ```
+- El caso de un operador inválido:
+
+  ```python
+  >>> calculadora_polaca.main()
+  Ingrese la expresion a evaluar: 4 5 &
+  DEBUG: 4
+  DEBUG: apila  4.0
+  DEBUG: 5
+  DEBUG: apila  5.0
+  DEBUG: &
+  Traceback (most recent call last):
+    File "<stdin>", line 1, in <module>
+    File "calculadora_polaca.py", line 50, in main
+      print(calculadora_polaca(elementos))
+    File "calculadora_polaca.py", line 20, in calculadora_polaca
+      raise ValueError("Operando inválido")
+  ValueError: Operando inválido
+  ```
+- `4 + 5`
+
+  ```python
+  >>> calculadora_polaca.main()
+  Ingrese la expresion a evaluar: 4 5 +
+  DEBUG: 4
+  DEBUG: apila  4.0
+  DEBUG: 5
+  DEBUG: apila  5.0
+  DEBUG: +
+  DEBUG: desapila  5.0
+  DEBUG: desapila  4.0
+  DEBUG: apila  9.0
+  9.0
+  ```
+- `(4 + 5) * 6`:
+
+  ```python
+  >>> calculadora_polaca.main()
+  Ingrese la expresion a evaluar: 4 5 + 6 *
+  DEBUG: 4
+  DEBUG: apila  4.0
+  DEBUG: 5
+  DEBUG: apila  5.0
+  DEBUG: +
+  DEBUG: desapila  5.0
+  DEBUG: desapila  4.0
+  DEBUG: apila  9.0
+  DEBUG: 6
+  DEBUG: apila  6.0
+  DEBUG: *
+  DEBUG: desapila  6.0
+  DEBUG: desapila  9.0
+  DEBUG: apila  54.0
+  54.0
+  ```
+
+::: {#exr-u16-01}
+Si se oprime la tecla [⌫ Backspace]{.kbd} del
+teclado, se borra el último caracter ingresado. Construir una función
+`visualizar` para modelar el tipeo de una cadena de caracteres
+desde un teclado:
+
+La función recibe una cadena de caracteres con todo lo que el usuario
+ingresó por teclado (incluyendo [⌫ Backspace]{.kbd}, que se reconoce como
+`\b`), y devuelve el texto tal como debe presentarse (por
+ejemplo, `visualizar("Holas\b chau")` debe devolver 'Hola chau').
+
+Atención, que muchas veces la gente aprieta de más la tecla [⌫ Backspace]{.kbd},
+y no por eso la función tiene que lanzar una excepción.
+:::
+
+### ¿Cuánto cuestan los métodos?
+
+Al elegir de una representación debemos tener en cuenta cuánto nos costarán
+los métodos implementados. En nuestro caso, el tope de la pila se encuentra
+en la última posición de la lista, y cada vez que se apila un nuevo
+elemento, se lo agregará al final.
+
+Por lo tanto se puede implementar el método `apilar` mediante un
+`append` de la lista, *que se ejecuta en tiempo constante*.
+También el método `desapilar`, que se implementa mediante
+`pop` de lista, *se ejecuta en tiempo constante*.
+
+Vemos que la alternativa que elegimos fue barata.
+
+Otra alternativa posible habría sido agregar el nuevo elemento en la
+posición $0$ de la lista, es decir implementar el método `apilar`
+mediante `self.items.insert(0, x)` y el método
+`desapilar` mediante `self.items.pop(0)`. Sin embargo,
+ésta no es una solución inteligente, ya que tanto insertar al comienzo de
+la lista como borrar al comienzo de la lista de Python *consumen tiempo
+proporcional a la longitud de la lista*.
+
+::: {#exr-u16-02}
+Diseñar un pequeño experimento para verificar que la
+implementación elegida es mucho mejor que la implementación con listas en
+la cual el elemento nuevo se inserta al principio de la lista
+:::
+
+.
+
+::: {#exr-u16-03}
+Implementar pilas mediante listas enlazadas. Analizar el costo
+de los métodos a utilizar.
+:::
+
+## Colas
+
+El TAD *cola* modela el comportamiento: «el primero que llega
+es el primero en ser atendido»; los demás elementos se van *encolando* hasta que
+les toque su turno.
+
+Sus operaciones son:
+
+- `__init__`: Inicializa una cola nueva, vacía.
+- `encolar`: Agrega un nuevo elemento al final de la cola.
+- `desencolar`: Elimina el primero de la cola y lo devuelve.
+- `esta_vacia`: Devuelve `True` o
+  `False` según si la cola está vacía o no.
+
+### Colas implementadas sobre listas
+
+Al momento de realizar una implementación de una Cola, deberemos
+preguntarnos ¿Cómo representamos a las colas? Veamos, en primer lugar, si
+podemos implementar colas usando listas de Python, como hicimos con la Pila.
+
+Definiremos una clase `Cola` con un atributo, `items`, de tipo
+lista, que contendrá los elementos de la cola. El primero de la cola se
+encontrará en la primera posición de la lista, y cada vez que encole un
+nuevo elemento, se lo agregará al final.
+
+El método `__init__` no recibirá parámetros adicionales, ya que
+deberá crear una cola vacía (que representaremos por una lista vacía):
+
+```pyodide
+class Cola:
+    """Representa a una cola, con operaciones de encolar y
+       desencolar. El primero en ser encolado es también el primero
+       en ser desencolado."""
+
+    def __init__(self):
+        """Crea una cola vacía."""
+        self.items = []
+```
+
+El método `encolar` se implementará agregando el nuevo elemento
+al final de la lista:
+
+```python
+    def encolar(self, x):
+        """Encola el elemento x."""
+        self.items.append(x)
+```
+
+Para implementar `desencolar`, se eliminará el primer elemento de
+la lista y se devolverá el valor del elemento eliminado, utilizaremos
+nuevamente el método `pop`, pero en este caso le pasaremos la
+posición $0$, para que elimine el primer elemento, no el último. Si la cola
+está vacía se levantará una excepción.
+
+```python
+    def desencolar(self):
+        """Elimina el primer elemento de la cola y devuelve su
+           valor. Si la cola está vacía, levanta ValueError."""
+        if self.esta_vacia():
+            raise ValueError("La cola está vacía")
+        return self.items.pop(0)
+```
+
+Por último, el método `esta_vacia`, que indicará si la cola está
+o no vacía.
+
+```python
+    def esta_vacia(self):
+        """Devuelve True si la cola esta vacía, False si no."""
+        return len(self.items) == 0
+```
+
+Veamos una ejecución de este código:
+
+```python
+>>> from cola import Cola
+>>> q = Cola()
+>>> q.esta_vacia()
+True
+>>> q.encolar(1)
+>>> q.encolar(2)
+>>> q.encolar(5)
+>>> q.esta_vacia()
+False
+>>> q.desencolar()
+1
+>>> q.desencolar()
+2
+>>> q.encolar(8)
+>>> q.desencolar()
+5
+>>> q.desencolar()
+8
+>>> q.esta_vacia()
+True
+>>> q.desencolar()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "Cola.py", line 24, in desencolar
+    raise ValueError("La cola está vacía")
+ValueError: La cola está vacía
+```
+
+¿Cuánto cuesta esta implementación? Dijimos en la sección anterior que
+usar listas comunes para borrar elementos al principio da muy malos
+resultados. Como en este caso necesitamos agregar elementos por un extremo
+y quitar por el otro extremo, esta implementación será una buena
+alternativa sólo si nuestras listas son pequeñas, ya que e medida que la
+cola crece, el método `desencolar` tardará cada vez más.
+
+Pero si queremos hacer que tanto el `encolar` como el
+`desencolar` se ejecuten en tiempo constante, debemos apelar a
+otra implementación.
+
+### Colas y listas enlazadas
+
+En la unidad anterior vimos la clase `ListaEnlazada`.
+La clase presentada ejecutaba la inserción en la primera posición en
+tiempo constante, pero el `append` se había convertido en lineal.
+
+Sin embargo, como ejercicio, se propuso mejorar el `append`,
+agregando un nuevo atributo que apunte al último nodo, de modo de poder
+agregar elementos en tiempo constante.
+
+Si esas mejoras estuvieran hechas, cambiar nuestra clase `Cola`
+para que utilice la `ListaEnlazada` sería tan simple como cambiar
+el constructor, para que en lugar de construir una lista de Python
+construyera una lista enlazada.
+
+```pyodide
+class Cola:
+    def __init__(self):
+        self.items = ListaEnlazadaMejorada()
+```
+
+Sin embargo, una `Cola` es bastante más sencilla que una
+lista enlazada con referencia al último, por lo que también podemos
+implementar una clase `Cola` utilizando las técnicas de referencias,
+que se vieron en las *listas enlazadas*.
+
+Planteamos otra solución posible para obtener una cola que sea eficiente tanto al
+encolar como al desencolar, utilizando los nodos de las listas enlazadas,
+y solamente implementaremos insertar al final y remover al principio.
+
+Para ello, la cola deberá tener dos atributos, `self.primero` y
+`self.ultimo`, que en todo momento deberán apuntar al primer y
+último nodo de la cola, es decir que serán los invariantes de esta cola.
+
+En primer lugar los crearemos vacíos, ambos referenciando a
+`None`.
+
+```pyodide
+class Cola:
+    def __init__(self):
+        """Crea una cola vacía."""
+        self.primero = None
+        self.ultimo = None
+```
+
+Al momento de encolar, hay dos situaciones a tener en cuenta:
+
+- Si la cola está vacía (es decir, `self.ultimo` es
+  `None`), tanto `self.primero` como
+  `self.ultimo` deben pasar a referenciar al nuevo nodo, ya que
+  este nodo será a la vez el primero y el último.
+- Si ya había nodos en la cola, simplemente hay que agregar el nuevo a
+  continuación del último y actualizar la referencia de
+  `self.ultimo`.
+
+El código resultante es el siguiente.
+
+```python
+    def encolar(self, x):
+        """Encola el elemento x."""
+        nuevo = Nodo(x)
+        if self.ultimo is not None:
+            self.ultimo.prox = nuevo
+            self.ultimo = nuevo
+        else:
+            self.primero = nuevo
+            self.ultimo = nuevo
+```
+
+Al momento de desencolar, será necesario verificar que la cola no esté
+vacía, y de ser así levantar una excepción. Si la cola no está vacía,
+se almacena el valor del primer nodo de la cola y luego se avanza la
+referencia `self.primero` al siguiente elemento.
+
+Nuevamente hay un caso particular a tener en cuenta y es el que sucede
+cuando luego de eliminar el primer nodo de la cola, la cola queda vacía.
+En este caso, además de actualizar la referencia de
+`self.primero`, también hay que actualizar la referencia de
+`self.ultimo`.
+
+```python
+    def desencolar(self):
+        """Desencola el primer elemento y devuelve su valor.
+           Si la cola está vacía, levanta ValueError."""
+        if self.primero is None:
+            raise ValueError("La cola está vacía")
+        valor = self.primero.dato
+        self.primero = self.primero.prox
+        if not self.primero:
+            self.ultimo = None
+        return valor
+```
+
+Finalmente, para saber si la cola está vacía, es posible verificar tanto si
+`self.primero` o `self.ultimo` referencian a
+`None`.
+
+```python
+    def esta_vacia(self):
+        """Devuelve True si la cola esta vacía, False si no."""
+        return self.primero is None
+```
+
+Una vez implementada toda la interfaz de la cola, podemos probar el TAD
+resultante
+
+```python
+>>> q = Cola()
+>>> q.esta_vacia()
+True
+>>> q.encolar("Manzanas")
+>>> q.encolar("Peras")
+>>> q.encolar("Bananas")
+>>> q.esta_vacia()
+False
+>>> q.desencolar()
+'Manzanas'
+>>> q.desencolar()
+'Peras'
+>>> q.encolar("Guaraná")
+>>> q.desencolar()
+'Bananas'
+>>> q.desencolar()
+'Guaraná'
+>>> q.desencolar()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "ColaEnlazada.py", line 42, in desencolar
+    raise ValueError("La cola está vacía")
+ValueError: La cola está vacía
+```
+
+::: {#exr-u16-04}
+Hace un montón de años había una viejísma sucursal del correo en la vereda impar
+de Av. de Mayo al 800 que tenía un cartel que decía «No se recibirán más de 5 cartas por persona».
+O sea que la gente entregaba sus cartas (hasta la cantidad permitida) y luego tenía que volver
+a hacer la cola si tenía más cartas para despachar.
+
+Modelar una cola de correo generalizada, donde en la inicialización se indica la cantidad
+(no necesariamente 5) de cartas que se reciben por persona.
+:::
+
+## Resumen
+
+- Una **pila** es un tipo abstracto de datos que permite agregar
+  elementos y sacarlos en el orden inverso al que se los colocó, de la misma
+  forma que una pila (de platos, libros, cartas, etc) en la vida real.
+- Las pilas son útiles en las situaciones en las que se desea operar
+  primero con los últimos elementos agregados, como es el caso de la notación
+  polaca inversa.
+- Una **cola** es un tipo abstracto de datos que permite agregar
+  elementos y sacarlos en el mismo orden en que se los colocó, como una cola
+  de atención en la vida real.
+- Las colas son útiles en las situaciones en las que se desea operar
+  con los elementos en el orden en el que se los fue agregando, como es el
+  caso de un cola de atención de clientes.
+
+## Ejercicios
+
+::: {#exr-u16-05 .guia}
+Escribir una clase *TorreDeControl* que modele el trabajo de una torre de
+control de un aeropuerto con una pista de aterrizaje. Los aviones que están
+esperando para aterrizar tienen prioridad sobre los que están esperando para
+despegar. La clase debe funcionar conforme al siguiente ejemplo:
+
+```pyodide
+torre = TorreDeControl()
+torre.nuevo_arribo('AR156')
+torre.nueva_partida('KLM1267')
+torre.nuevo_arribo('AR32')
+torre.ver_estado()
+print(torre.asignar_pista())  # -> El vuelo AR156 aterrizó con éxito.
+print(torre.asignar_pista())  # -> El vuelo AR32 aterrizó con éxito.
+print(torre.asignar_pista())  # -> El vuelo KLM1267 despegó con éxito.
+print(torre.asignar_pista())  # -> No hay vuelos en espera.
+```
+:::
+
+::: {#exr-u16-06 .guia}
+Escribir las clases `Impresora` y `Oficina` que permita
+modelar el funcionamiento de un conjunto de impresoras conectadas en red.
+
+Una impresora:
+
+- Tiene un nombre, y una capacidad máxima de tinta.
+- Permite encolar un documento para imprimir (recibiendo el nombre del documento).
+- Permite imprimir el documento que está al frente de la cola.
+
+  - Si no hay documentos encolados, se muestra un mensaje informándolo.
+  - Si no hay tinta suficiente, se muestra un mensaje informándolo.
+  - En caso contrario, se muestra el nombre del documento, y se gasta 1 unidad de tinta.
+- Permite cargar el cartucho de tinta
+
+Una oficina:
+
+- Permite agregar una impresora
+- Permite obtener una impresora por nombre
+- Permite quitar una impresora por nombre
+- Permite obtener la impresora que tenga menos documentos encolados.
+
+Ejemplo:
+
+```pyodide
+o = Oficina()
+o.agregar_impresora(Impresora('HP1234', 1))
+o.agregar_impresora(Impresora('Epson666', 5))
+o.impresora('HP1234').encolar('tp1.pdf')
+o.impresora('Epson666').encolar('tp2.pdf')
+o.impresora('HP1234').encolar('tp3.pdf')
+o.obtener_impresora_libre().encolar('tp4.pdf') # se encola en Epson666
+print(o.impresora('HP1234').imprimir())  # -> tp1.pdf impreso
+print(o.impresora('HP1234').imprimir())  # -> No tengo tinta :(
+o.impresora('HP1234').cargar_tinta()
+print(o.impresora('HP1234').imprimir())  # -> tp3.pdf impreso
+```
+:::
+
+::: {#exr-u16-07 .guia}
+En la parada del colectivo 130 pueden ocurrir dos eventos diferentes:
+
+- Llega una persona
+- Llega un colectivo con $n$ asientos libres, y se suben al mismo todas las personas que están
+  esperando, en orden de llegada, hasta que no quedan asientos libres.
+
+Cada evento se representa con una tupla que incluye:
+
+- El instante de tiempo (cantidad de segundos desde el inicio del día)
+- El tipo de evento, que puede ser `'p'` (persona) o `'c'` (colectivo).
+- En el caso de un evento de tipo `'c'` hay un tercer elemento que es
+   la cantidad de asientos libres.
+
+Escribir una función que recibe una lista de eventos, ordenados
+cronológicamente, y devuelva el promedio de tiempo de espera de los pasajeros
+en la parada.
+
+Ejemplo:
+
+```python
+promedio_espera([(35,'p'), (43,'p'), (80,'c',1), (98,'p'), (142,'c',2)])
+    -> 62.6667 (calculado como (45+99+44) / 3)
+```
+:::
+
+::: {#exr-u16-08 .guia}
+Juego de Cartas
+
+::: {.partes}
+1. Crear una clase `Carta` que contenga un palo y un valor.
+2. Crear una clase `Solitario` que permita apilar las cartas una
+   arriba de otra, pero sólo permita apilar una carta si es de un número
+   inmediatamente inferior y de distinto palo a la carta que está en el tope. Si
+   se intenta apilar una carta incorrecta, debe lanzar una excepción.
+:::
+:::
+
+::: {#exr-u16-09 .guia}
+Crear una clase `PilaConMaximo` que soporte las operaciones de `Pila`
+(`apilar(elemento)` y `desapilar()`), y además incluya el método
+`obtener_maximo()` **en tiempo constante**. Ayuda: usar dos pilas, una
+para guardar los elementos y otra para guardar los máximos.
+:::
+
+::: {#exr-u16-10 .guia}
+Escribir una función que recibe una expresión matemática (en forma de cadena) y
+devuelve `True` si los paréntesis (`'()'`), corchetes
+(`'[]'`) y llaves (`'{}'`) están correctamente balanceados,
+`False` en caso contrario. Ejemplos:
+
+```python
+validar('(x+y)/2') -> True
+validar('[8*4(x+y)]+{2/5}') -> True
+validar('(x+y]/2') -> False
+validar('1+)2(+3') -> False
+```
+:::
+
+::: {#exr-u16-11 .guia}
+Escribir una función llamada `tail` que recibe un archivo y un número
+`N` e imprime las últimas `N` líneas del archivo. Durante
+el transcurso de la función no puede haber más de `N` líneas en
+memoria.
+:::
+
+## Implementación de la pila y cola
+
+A continuación el código completo de la pila y las colas implementadas en
+esta unidad.
+
+::: {#lst-u16-01}
+```{.python .number-lines}
+class Pila:
+    """Representa una pila con operaciones de apilar, desapilar y
+       verificar si está vacía."""
+
+    def __init__(self):
+        """Crea una pila vacía."""
+        self.items = []
+
+    def apilar(self, x):
+        """Apila el elemento x."""
+        self.items.append(x)
+
+    def desapilar(self):
+        """Desapila el elemento x y lo devuelve.
+           Si la pila está vacía levanta una excepción."""
+        if self.esta_vacia():
+            raise ValueError("La pila está vacía")
+        return self.items.pop()
+
+    def esta_vacia(self):
+        """Devuelve True si la lista está vacía, False si no."""
+        return len(self.items) == 0
+```
+
+`Pila.py`: Implementación básica de una pila
+:::
+
+::: {#lst-u16-02}
+```{.python .number-lines}
+class Cola:
+    """Representa a una cola, con operaciones de encolar y
+       desencolar. El primero en ser encolado es también el primero
+       en ser desencolado."""
+
+    def __init__(self):
+        """Crea una cola vacía."""
+        self.items = []
+
+    def encolar(self, x):
+        """Agrega el elemento x como último de la cola."""
+        self.items.append(x)
+
+    def desencolar(self):
+        """Desencola el primer elemento y devuelve su
+           valor. Si la cola está vacía, levanta ValueError."""
+		if self.esta_vacia():
+			raise ValueError("La cola está vacía")
+        return self.items.pop(0)
+
+    def esta_vacia(self):
+        """Devuelve True si la cola esta vacía, False si no."""
+        return len(self.items) == 0
+```
+
+`Cola.py`: Implementación básica de una cola
+:::
+
+::: {#lst-u16-03}
+```{.python .number-lines}
+from Nodo import Nodo
+
+class Cola:
+    """Representa a una cola, con operaciones de encolar y
+       desencolar.  El primero en ser encolado es también el primero
+       en ser desencolado. """
+
+    def __init__(self):
+        """Crea una cola vacía."""
+        self.primero = None
+        self.ultimo = None
+
+    def encolar(self, x):
+        """Encola el elemento x."""
+        nuevo = Nodo(x)
+        if self.ultimo:
+            self.ultimo.prox = nuevo
+            self.ultimo = nuevo
+        else:
+            self.primero = nuevo
+            self.ultimo = nuevo
+
+    def desencolar(self):
+        """Desencola el primer elemento y devuelve su
+           valor. Si la cola está vacía, levanta ValueError."""
+        if self.primero is None:
+            raise ValueError("La cola está vacía")
+		valor = self.primero.dato
+		self.primero = self.primero.prox
+		if not self.primero:
+			self.ultimo = None
+		return valor
+
+    def esta_vacia(self):
+        """Devuelve True si la cola esta vacía, False si no."""
+        return self.primero is None
+```
+
+`ColaEnlazada.py`: Implementación de una cola enlazada
+:::

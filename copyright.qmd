@@ -1,0 +1,26 @@
+# Licencia y Copyright {.unnumbered}
+
+Copyright © Rosita Wachenchauzer \<rositaw@gmail.com\>  
+Copyright © Margarita Manterola \<margamanterola@gmail.com\>  
+Copyright © Maximiliano Curia \<maxy@gnuservers.com.ar\>  
+Copyright © Marcos Medrano \<mmedrano@fi.uba.ar\>  
+Copyright © Nicolás Paez \<nicopaez@computer.org\>  
+Copyright © Diego Essaya \<dessaya@gmail.com\>  
+Copyright © Dato Simó \<dato@net.com.org.es\>  
+Copyright © Sebastián Santisi \<s@ntisi.com.ar\>
+
+::: {layout-ncol=3 layout-valign="center" style="max-width: 240px; margin: 1.5rem auto;"}
+![](graficos/cc/cc.svg){width="1.4cm" fig-alt="Creative Commons"}
+
+![](graficos/cc/by.svg){width="1.4cm" fig-alt="Atribución"}
+
+![](graficos/cc/sa.svg){width="1.4cm" fig-alt="CompartirIgual"}
+:::
+
+Esta obra se distribuye bajo la [Licencia Creative Commons Atribución-CompartirIgual 4.0 Internacional](http://creativecommons.org/licenses/by-sa/4.0/deed.es).
+
+Los íconos utilizados fueron diseñados por [Freepik](http://www.freepik.com/).
+
+El logo de Python es una marca registrada de la [Python Software Foundation](https://www.python.org/psf/).
+
+La publicidad de Cacao Droste es de dominio público, y fue descargada de [Wikipedia](http://en.wikipedia.org/wiki/Image:Droste.jpg).

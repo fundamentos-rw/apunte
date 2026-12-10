@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 290" width="560" height="290">
+  <rect width="100%" height="100%" fill="#ffffff" rx="4"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+
+  <line x1="59" y1="228.0" x2="64" y2="228.0" stroke="#64748b" stroke-width="1"/>
+  <text x="55" y="232.0" text-anchor="end" font-family="Palatino, 'URW Palladio L', 'TeX Gyre Pagella', Georgia, serif" font-size="11" fill="#334155">0</text>
+  <line x1="64" y1="199.5" x2="536" y2="199.5" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="64" y1="170.9" x2="536" y2="170.9" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="59" y1="170.9" x2="64" y2="170.9" stroke="#64748b" stroke-width="1"/>
+  <text x="55" y="174.9" text-anchor="end" font-family="Palatino, 'URW Palladio L', 'TeX Gyre Pagella', Georgia, serif" font-size="11" fill="#334155">100</text>
+  <line x1="64" y1="142.4" x2="536" y2="142.4" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="64" y1="113.9" x2="536" y2="113.9" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="59" y1="113.9" x2="64" y2="113.9" stroke="#64748b" stroke-width="1"/>
+  <text x="55" y="117.9" text-anchor="end" font-family="Palatino, 'URW Palladio L', 'TeX Gyre Pagella', Georgia, serif" font-size="11" fill="#334155">200</text>
+  <line x1="64" y1="85.4" x2="536" y2="85.4" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="64" y1="56.8" x2="536" y2="56.8" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="59" y1="56.8" x2="64" y2="56.8" stroke="#64748b" stroke-width="1"/>
+  <text x="55" y="60.8" text-anchor="end" font-family="Palatino, 'URW Palladio L', 'TeX Gyre Pagella', Georgia, serif" font-size="11" fill="#334155">300</text>
+  <line x1="64" y1="34" x2="64" y2="228" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="64" y1="228" x2="536" y2="228" stroke="#64748b" stroke-width="1.2"/>
+  <text x="18" y="131.0" text-anchor="middle" transform="rotate(-90 18 131.0)" font-family="Palatino, 'URW Palladio L', 'TeX Gyre Pagella', Georgia, serif" font-size="12" fill="#1e293b">Cantidad de respuestas</text>
+  <rect x="85.2" y="59.7" width="24" height="168.3" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
+  <rect x="113.2" y="60.8" width="24" height="167.2" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/>
+  <line x1="111.2" y1="228" x2="111.2" y2="233" stroke="#64748b" stroke-width="1"/>
+  <text x="111.2" y="244" text-anchor="end" transform="rotate(-25 111.2 244)" font-family="Palatino, 'URW Palladio L', 'TeX Gyre Pagella', Georgia, serif" font-size="11.5" fill="#1e293b">Muy bueno</text>
+  <rect x="179.6" y="165.2" width="24" height="62.8" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
+  <rect x="207.6" y="181.8" width="24" height="46.2" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/>
+  <line x1="205.6" y1="228" x2="205.6" y2="233" stroke="#64748b" stroke-width="1"/>
+  <text x="205.6" y="244" text-anchor="end" transform="rotate(-25 205.6 244)" font-family="Palatino, 'URW Palladio L', 'TeX Gyre Pagella', Georgia, serif" font-size="11.5" fill="#1e293b">Bueno</text>
+  <rect x="274.0" y="223.4" width="24" height="4.6" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
+  <rect x="302.0" y="221.2" width="24" height="6.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/>
+  <line x1="300.0" y1="228" x2="300.0" y2="233" stroke="#64748b" stroke-width="1"/>
+  <text x="300.0" y="244" text-anchor="end" transform="rotate(-25 300.0 244)" font-family="Palatino, 'URW Palladio L', 'TeX Gyre Pagella', Georgia, serif" font-size="11.5" fill="#1e293b">Regular</text>
+  <rect x="368.4" y="228.0" width="24" height="0.0" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
+  <rect x="396.4" y="228.0" width="24" height="0.0" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/>
+  <line x1="394.4" y1="228" x2="394.4" y2="233" stroke="#64748b" stroke-width="1"/>
+  <text x="394.4" y="244" text-anchor="end" transform="rotate(-25 394.4 244)" font-family="Palatino, 'URW Palladio L', 'TeX Gyre Pagella', Georgia, serif" font-size="11.5" fill="#1e293b">Malo</text>
+  <rect x="462.8" y="228.0" width="24" height="0.0" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
+  <rect x="490.8" y="227.4" width="24" height="0.6" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/>
+  <line x1="488.8" y1="228" x2="488.8" y2="233" stroke="#64748b" stroke-width="1"/>
+  <text x="488.8" y="244" text-anchor="end" transform="rotate(-25 488.8 244)" font-family="Palatino, 'URW Palladio L', 'TeX Gyre Pagella', Georgia, serif" font-size="11.5" fill="#1e293b">Muy malo</text>
+  <rect x="195" y="22" width="14" height="10" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
+  <text x="215" y="31" font-family="Palatino, 'URW Palladio L', 'TeX Gyre Pagella', Georgia, serif" font-size="11.5" fill="#1e293b">¿Qué te pareció el curso en general?</text>
+  <rect x="195" y="41" width="14" height="10" fill="#cbd5e1" stroke="#334155" stroke-width="0.8"/>
+  <text x="215" y="50" font-family="Palatino, 'URW Palladio L', 'TeX Gyre Pagella', Georgia, serif" font-size="11.5" fill="#1e293b">¿Qué opinás del apunte provisto por la cátedra?</text>
+</svg>

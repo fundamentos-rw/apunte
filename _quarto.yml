@@ -1,0 +1,157 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - src/11_archivos/**
+    - src/12_procesamiento/**
+    - src/13_excepciones/**
+    - src/14_objetos/**
+    - src/15_herencia_polimorf/**
+    - src/16_listas/**
+    - src/17_pilas_colas/**
+    - src/18_modelo_de_ejecucion/**
+    - src/19_ordenamiento/**
+    - src/20_ordenamiento_recursivo/**
+    - src/3_funciones/**
+    - src/7_tuplas_y_listas/**
+    - src/8_busqueda/**
+    - src/*.py
+    - graficos/**
+
+engine: markdown
+
+lang: es
+language:
+  title-block-published: "Edición"
+  toc-title-document: "En esta unidad"
+  section-title-abstract: "Resumen"
+  crossref-fig-title: "Figura"
+  crossref-tbl-title: "Tabla"
+  crossref-lst-title: "Código"
+  crossref-exr-title: "Ejercicio"
+  crossref-exm-title: "Ejemplo"
+  crossref-def-title: "Definición"
+  crossref-prp-title: "Problema"
+  crossref-sol-title: "Solución"
+  crossref-rem-title: "Nota"
+  crossref-ch-prefix: "Unidad"
+  crossref-sec-prefix: "Sección"
+  crossref-fig-prefix: "Figura"
+  crossref-tbl-prefix: "Tabla"
+  crossref-lst-prefix: "Código"
+  crossref-exr-prefix: "Ejercicio"
+  crossref-exm-prefix: "Ejemplo"
+  crossref-def-prefix: "Definición"
+  crossref-prp-prefix: "Problema"
+
+crossref:
+  chapters: true
+  fig-title: "Figura"
+  tbl-title: "Tabla"
+  lst-title: "Código"
+  exr-title: "Ejercicio"
+  exm-title: "Ejemplo"
+  def-title: "Definición"
+  prp-title: "Problema"
+
+book:
+  title: "Algoritmos y Programación I"
+  subtitle: "Aprendiendo a programar usando Python como herramienta"
+  author:
+    - "Rosita Wachenchauzer"
+    - "Margarita Manterola"
+    - "Maximiliano Curia"
+    - "Marcos Medrano"
+    - "Nicolás Paez"
+    - "Diego Essaya"
+    - "Dato Simó"
+    - "Sebastián Santisi"
+  date: "3ra edición"
+  output-file: "apunte"
+  search: true
+  page-navigation: true
+  sidebar:
+    style: docked
+    search: true
+    collapse-level: 1
+  chapters:
+    - index.qmd
+    - 01_conceptos.qmd
+    - 02_programacion.qmd
+    - 03_funciones.qmd
+    - 04_decisiones.qmd
+    - 05_ciclos.qmd
+    - 06_cadenas.qmd
+    - 07_tuplas_y_listas.qmd
+    - 08_busqueda.qmd
+    - 09_diccionarios.qmd
+    - 10_contratos.qmd
+    - 11_archivos.qmd
+    - 12_excepciones.qmd
+    - 13_procesamiento.qmd
+    - 14_objetos.qmd
+    - 15_listas.qmd
+    - 16_pilas_colas.qmd
+    - 17_modelo_de_ejecucion.qmd
+    - 18_ordenamiento.qmd
+    - 19_ordenamiento_recursivo.qmd
+    - copyright.qmd
+
+pyodide:
+  cell-options:
+    autorun: false
+    runbutton: true
+    startover: true
+  resources:
+    - src/11_archivos
+    - src/12_procesamiento
+    - src/13_excepciones
+    - src/14_objetos
+    - src/15_herencia_polimorf
+    - src/16_listas
+    - src/17_pilas_colas
+    - src/18_modelo_de_ejecucion
+    - src/19_ordenamiento
+    - src/20_ordenamiento_recursivo
+    - src/3_funciones
+    - src/7_tuplas_y_listas
+    - src/8_busqueda
+
+format:
+  html:
+    ojs-engine: true
+    filters:
+      - filters/apunte.lua
+      - r-wasm/live
+    theme:
+      light: [cosmo, assets/styles.scss]
+      dark: [darkly, assets/styles.scss, assets/styles-dark.scss]
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-copy: true
+    code-annotations: below
+    code-overflow: wrap
+    html-math-method: mathjax
+    smooth-scroll: true
+    include-after-body:
+      - assets/apunte-ui.html
+  typst:
+    filters:
+      - filters/apunte.lua
+    syntax-highlighting: idiomatic
+    papersize: a4
+    margin:
+      x: 2.4cm
+      y: 2.4cm
+    mainfont: "Palatino"
+    monofont: "DejaVu Sans Mono"
+    fontsize: 10.5pt
+    toc: true
+    toc-title: "Contenidos"
+    toc-depth: 2
+    number-sections: true
+    section-numbering: 1.1.1
+    code-annotations: below
+    include-in-header:
+      - templates/apunte-typst.typ

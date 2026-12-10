@@ -1,0 +1,670 @@
+# Decisiones
+
+{{< include _pyodide_setup.qmd >}}
+
+
+::: {#prp-u04-01}
+Debemos leer un número y, si el número es positivo, debemos escribir
+en pantalla el cartel «Número positivo».
+:::
+
+::: {.solucion}
+Especificamos nuestra solución: se deberá leer un número $x$.
+Si $x > 0$ se escribe el mensaje `"Número positivo"`.
+
+Diseñamos nuestra solución:
+
+1. Solicitar al usuario un número, guardarlo en $x$.
+2. Si $x > 0$, imprimir `"Número positivo"`
+
+Es claro que la primera línea se puede traducir como
+
+```python
+    x = int(input("Ingrese un número: "))
+```
+
+Sin embargo, con las instrucciones que vimos hasta ahora no podemos tomar
+el tipo de decisiones que nos planteamos en la segunda línea de este
+diseño.
+:::
+
+Para resolver este problema introducimos una nueva instrucción que
+llamaremos *condicional* y tiene la siguiente forma:
+
+```python
+if <expresión>:
+    <cuerpo>
+```
+
+donde `if` es una palabra reservada, la `<expresión>` es una
+*condición* y el `<cuerpo>` se ejecuta solo si la condición se cumple.
+
+Antes de seguir adelante explicando la instrucción `if`, debemos introducir
+un nuevo tipo de dato que nos indicará si se da una cierta situación o no.
+Hasta ahora las expresiones con las que trabajamos fueron de tipo numérica y de
+tipo texto; pero ahora la respuesta que buscamos es de tipo *sí* o *no*.
+
+## Expresiones booleanas
+
+Además de los tipos numéricos (`int`, `float`), y las cadenas de texto (`str`),
+Python introduce un tipo de dato llamado *booleano* (`bool`). Una
+*expresión booleana* o *expresión lógica* puede tomar dos valores posibles:
+`True` (sí) o `False` (no).
+
+```pyodide
+n = 3    # n es de tipo 'int' y toma el valor 3
+b = True # b es de tipo 'bool' y toma el valor True
+```
+
+### Expresiones de comparación
+
+En el ejemplo que queremos resolver, la condición que queremos ver si se
+cumple o no es que `x` sea mayor que cero. Python provee las
+llamadas *expresiones de comparación* que sirven para comparar valores
+entre sí, y que por lo tanto permiten codificar ese tipo de pregunta. En
+particular la pregunta de si `x` es mayor que cero, se codifica
+en Python como `x > 0`.
+
+De esta forma, `5 > 3` es una expresión booleana cuyo valor es
+`True`, y `5 < 3` también es una expresión booleana, pero su
+valor es `False`.
+
+```pyodide
+print(5 > 3)  # -> True
+print(3 > 5)  # -> False
+```
+
+Las expresiones
+booleanas de comparación que provee Python son las siguientes:
+
+| **Expresión** | **Significado** |
+| :--- | :--- |
+| `a == b` | `a` es igual a `b` |
+| `a != b` | `a` es distinto de `b` |
+| `a < b` | `a` es menor que `b` |
+| `a <= b` | `a` es menor o igual que `b` |
+| `a > b` | `a` es mayor que `b` |
+| `a >= b` | `a` es mayor o igual que `b` |
+
+A continuación, algunos ejemplos de uso de estos operadores:
+
+```pyodide
+print(6 == 6)  # -> True
+print(6 != 6)  # -> False
+print(6 > 6)  # -> False
+print(6 >= 6)  # -> True
+print(6 > 4)  # -> True
+print(6 < 4)  # -> False
+print(6 <= 4)  # -> False
+print(4 < 6)  # -> True
+```
+
+### Operadores lógicos
+
+De la misma manera que se puede operar entre números mediante las
+operaciones de suma, resta, etc., también existen tres operadores lógicos
+para combinar expresiones booleanas: `and` (y), `or`
+(o) y `not` (no).
+
+El significado de estos operadores es igual al del castellano, pero vale la pena recordarlo:
+
+| **Expresión** | **Significado** |
+| :--- | :--- |
+| `a and b` | El resultado es `True` solamente si `a` es `True` y `b` es `True` |
+|  | de lo contrario el resultado es `False` |
+| `a or b` | El resultado es `True` si `a` es `True` o `b` es `True` (o ambos) |
+|  | de lo contrario el resultado es `False` |
+| `not a` | El resultado es `True` si `a` es `False` |
+|  | de lo contrario el resultado es `False` |
+
+Algunos ejemplos:
+
+- `a > b and a > c` es verdadero si `a` es
+  simultáneamente mayor que `b` y que `c`.
+
+  ```pyodide
+  print(5 > 2 and 5 > 3)  # -> True
+  print(5 > 2 and 5 > 6)  # -> False
+  ```
+- `a > b or a > c` es verdadero si `a` es mayor que
+  `b` o `a` es mayor que `c`.
+
+  ```pyodide
+  print(5 > 2 or 5 > 3)  # -> True
+  print(5 > 2 or 5 > 6)  # -> True
+  print(5 > 8 or 5 > 6)  # -> False
+  ```
+- `not a > b` es verdadero si `a > b` es falso (o
+  sea si `a <= b` es verdadero).
+
+  ```pyodide
+  print(5 > 8)  # -> False
+  print(not 5 > 8)  # -> True
+  print(5 > 2)  # -> True
+  print(not 5 > 2)  # -> False
+  ```
+
+## Comparaciones simples
+
+Volvemos al problema que nos plantearon: Debemos leer un número y, si el
+número es positivo, debemos escribir en pantalla el mensaje
+ `"Número positivo"`.
+
+Recordemos la instrucción `if` que acabamos de introducir y que sirve
+para tomar decisiones simples. Dijimos que su formato general es:
+
+```python
+if <expresión>:
+    <cuerpo>
+```
+
+cuyo efecto es el siguiente:
+
+1. Se evalúa la `<expresión>` (que debe ser una expresión lógica).
+2. Si el resultado de la expresión es `True` (verdadero), se ejecuta el `<cuerpo>`.
+
+Esto se puede representar en un *diagrama de flujo*, como el de la @fig-flujo-if.
+
+![Diagrama de flujo para la instrucción `if`.](graficos/diagramas/flujo_if.svg){#fig-flujo-if width="80%" fig-align="center"}
+
+Como ahora ya sabemos también cómo construir condiciones de comparación,
+estamos en condiciones de implementar nuestra solución. Escribimos la
+función `positivo()` que hace lo pedido:
+
+```pyodide
+def positivo():
+    x = int(input("Ingrese un número: "))
+    if x > 0:
+        print("Número positivo")
+```
+
+y la probamos:
+
+```python
+>>> positivo()
+Ingrese un número: 4
+Número positivo
+>>> positivo()
+Ingrese un número: -25
+>>> positivo()
+Ingrese un número: 0
+```
+
+::: {.content-visible when-format="html"}
+Probá ejecutar `positivo()` directamente en el navegador simulando distintas entradas:
+
+```pyodide
+def positivo():
+    x = int(input("Ingrese un número: "))
+    if x > 0:
+        print("Número positivo")
+
+simular_entradas(["4", "-25", "0"])
+positivo()
+positivo()
+positivo()
+```
+:::
+
+::: {#prp-u04-02}
+Necesitamos además un mensaje `"Número no positivo"` cuando no se cumple
+la condición.
+:::
+
+Modificamos la especificación consistentemente y modificamos el diseño:
+
+1. Solicitar al usuario un número, guardarlo en $x$.
+2. Si $x > 0$, imprimir `"Número positivo"`
+3. En caso contrario, imprimir `"Número no positivo"`
+
+La negación de $x> 0$ es $\neg(x > 0)$ que se traduce en Python como
+`not x > 0`, por lo que implementamos nuestra solución en
+Python como:
+
+```python
+def positivo_o_no():
+    x = int(input("Ingrese un número: "))
+    if x > 0: # <1>
+       print("Número positivo")
+    if not x > 0: # <2>
+       print("Número no positivo")
+```
+
+Probamos la nueva solución y obtenemos el resultado buscado:
+
+```python
+>>> positivo_o_no()
+Ingrese un número: 4
+Número positivo
+>>> positivo_o_no()
+Ingrese un número: -25
+Número no positivo
+>>> positivo_o_no()
+Ingrese un número: 0
+Número no positivo
+```
+
+Sin embargo hay algo que nos preocupa: si ya averiguamos una vez, en
+[1]{.circled}, si `x > 0`, ¿Es realmente necesario volver a
+preguntarlo en [2]{.circled}?.
+
+Existe una construcción alternativa para la estructura de decisión, que tiene
+la forma:
+
+```python
+if <expresión>:
+    <cuerpo1>
+else:
+    <cuerpo2>
+```
+
+donde `if` y `else` son palabras reservadas.
+Su efecto es el siguiente:
+
+1. Se evalúa la `<expresión>`.
+2. Si el resultado es `True`, se ejecuta el `<cuerpo1>`. En caso contrario,
+    se ejecuta el `<cuerpo2>`.
+
+Volvemos a nuestro diseño:
+
+1. Solicitar al usuario un número, guardarlo en $x$.
+2. Si $x > 0$, imprimir `"Número positivo"`
+3. En caso contrario, imprimir `"Número no positivo"`
+
+En la @fig-flujo-if-else se muestra el diagrama de flujo para la
+estructura `if-else`.
+
+![Diagrama de flujo para la estructura `if-else`.](graficos/diagramas/flujo_if_else.svg){#fig-flujo-if-else width="80%" fig-align="center"}
+
+Este diseño se implementa como:
+
+```pyodide
+def positivo_o_no():
+    x = int(input("Ingrese un número: "))
+    if x > 0:
+       print("Número positivo")
+    else:
+       print("Número no positivo")
+```
+
+y lo probamos:
+
+```python
+>>> positivo_o_no()
+Ingrese un número: 4
+Número positivo
+>>> positivo_o_no()
+Ingrese un número: -25
+Número no positivo
+>>> positivo_o_no()
+Ingrese un número: 0
+Número no positivo
+```
+
+Es importante destacar que, en general, negar la condición del
+`if` y poner `else` no son intercambiables, porque no
+necesariamente producen el mismo efecto en el programa. Notar qué sucede en
+los dos programas que se transcriben a continuación. ¿Por qué se dan estos
+resultados?:
+
+```python
+>>> def pn1():
+...   x = int(input("Ingrese un nro: "))
+...   if x > 0:
+...      print("Número positivo")
+...      x = -x
+...   if x < 0:
+...      print("Número no positivo")
+...
+>>> pn1()
+Ingrese un nro: 25
+Número positivo
+Número no positivo
+```
+
+ 
+
+```python
+>>> def pn2():
+...   x = int(input("Ingrese un nro: "))
+...   if x > 0:
+...      print("Número positivo")
+...      x = -x
+...   else:
+...      print("Número no positivo")
+...
+>>> pn2()
+Ingrese un nro: 25
+Número positivo
+```
+
+## Múltiples decisiones consecutivas
+
+La decisión de incluir una decisión en un programa, parte de una
+lectura cuidadosa de la especificación. En nuestro caso la especificación
+nos decía:
+
+> Si el número es positivo escribir un mensaje
+> `"Número positivo"`, de lo contrario escribir un mensaje
+> `"Número no positivo"`.
+
+Veamos qué se puede hacer cuando se presentan tres o más alternativas:
+
+::: {#prp-u04-03}
+Si el número es positivo escribir un mensaje
+`"Número positivo"`, si el número es igual a 0 un mensaje
+`"Igual a 0"`, y si el número es negativo escribir un mensaje
+`"Número negativo"`
+:::
+
+.
+
+Una posibilidad es considerar que se trata de una estructura con dos
+casos como antes, sólo que el segundo caso es complejo (es nuevamente una alternativa):
+
+1. Solicitar al usuario un número, guardarlo en `x`.
+2. Si $x > 0$, imprimir `"Número positivo"`
+3. De lo contrario:
+
+   1. Si $x = 0$, imprimir `"Igual a 0"`
+   2. De lo contrario, imprimir `"Número no positivo"`
+
+Este diseño se implementa como:
+
+```pyodide
+def pos_cero_o_neg():
+    x = int(input("Ingrese un número: "))
+    if x > 0:
+        print("Número positivo")
+    else:
+        if x == 0:
+            print("Igual a 0")
+        else:
+            print("Número negativo")
+```
+
+Esta estructura se conoce como de *alternativas anidadas* ya que dentro
+de una de las ramas de la alternativa (en este caso la rama del
+`else`) se anida otra alternativa.
+
+Pero ésta no es la única forma de implementarlo. Existe otra construcción,
+equivalente a la anterior pero que no exige sangrías cada vez mayores en el texto.
+Se trata de la estructura de *alternativas encadenadas*, que tiene la forma
+
+```python
+if <expresión_1>:
+    <cuerpo_1>
+elif <expresión_2>:
+    <cuerpo_2>
+...
+...
+elif <expresión_n>:
+    <cuerpo_n>
+else:
+    <cuerpo_else>
+```
+
+donde `if`, `elif` y `else` son palabras reservadas.
+
+En nuestro ejemplo:
+
+```pyodide
+def pos_cero_o_neg():
+    x = int(input("Ingrese un número: "))
+    if x > 0:
+       print("Número positivo")
+    elif x == 0:
+       print("Igual a 0")
+    else:
+       print("Número negativo")
+```
+
+El efecto de la estructura `if-elif-else` en este ejemplo se muestra en la
+@fig-flujo-if-elif-else.
+
+![Diagrama de flujo para una estructura `if-elif-else`.](graficos/diagramas/flujo_if_elif_else.svg){#fig-flujo-if-elif-else width="80%" fig-align="center"}
+
+::: {.sabias-que}
+No sólo mediante los operadores vistos (como `>` o `==`)
+es posible obtener expresiones booleanas. En Python, se consideran
+*verdaderos* los valores numéricos distintos de 0, las cadenas de
+caracteres que no son vacías, y en general cualquier valor que no sea 0 o
+vacío. Los valores nulos o vacíos se consideran *falsos*.
+
+Así, en el ejemplo anterior la línea
+
+```python
+elif x == 0:
+```
+
+también podría escribirse de la siguiente manera:
+
+```python
+elif not x:
+```
+
+Además, en Python existe un valor especial llamado `None` que se utiliza
+comúnmente para representar la ausencia de un valor. Podemos preguntar si una
+variable `v` es `None` simplemente con:
+
+```python
+if v is None:
+```
+
+O, como `None` también es considerado un valor nulo,
+
+```python
+if not v:
+```
+:::
+
+## Ejercicios
+
+::: {#exr-u04-01}
+El usuario del tarifador nos pide ahora una modificación, ya
+que no es lo mismo la tarifa por segundo de las llamadas cortas que la
+tarifa por segundo de las llamadas largas. Al inicio del programa se
+informará la duración máxima de una llamada corta, la tarifa de las
+llamadas cortas y la de las largas. Se deberá facturar con alguno de los
+dos valores de acuerdo a la duración de la comunicación.
+:::
+
+::: {#exr-u04-02}
+**Mantenimiento del tarifador:**
+
+::: {.partes}
+1. Al nuevo programa que cuenta con llamadas cortas y largas, agregarle
+   los adicionales, de modo que:
+
+   - Los montos se escriban como pesos y centavos.
+   - Se informe además cuál fue el total facturado en la corrida.
+2. Modificar el programa para que sólo informe cantidad de llamadas
+   cortas, valor total de llamadas cortas facturadas, cantidad de llamadas
+   largas, valor total de llamadas largas facturadas, y total facturado.
+   Al llegar a este punto debería ser evidente que es conveniente separar los
+   cálculos en funciones aparte.
+:::
+:::
+
+::: {#exr-u04-03}
+Dados tres puntos en el plano expresados como coordenadas $(x, y)$
+informar cuál es el que se encuentra más lejos del centro de
+coordenadas.
+:::
+
+## Resumen
+
+- Para poder tomar decisiones en los programas y ejecutar una acción u
+  otra, es necesario contar con una **estructura condicional**.
+- Las **condiciones** son expresiones *booleanas*, es
+  decir, cuyos valores pueden ser *verdadero* o *falso*, y se
+  las confecciona mediante operadores entre distintos valores.
+- Mediante **expresiones lógicas** es posible modificar o combinar
+  expresiones booleanas.
+- La estructura condicional puede contar, opcionalmente, con un bloque
+  de código que se ejecuta si no se cumplió la condición.
+- Es posible *anidar* estructuras condicionales, colocando una
+  dentro de otra.
+- También es posible *encadenar* las condiciones, es decir,
+  colocar una lista de posibles condiciones, de las cuales se ejecuta la
+  primera que sea verdadera.
+
+::: {.referencia-python}
+::: {.sintaxis title="`if <condición>:`"}
+Bloque condicional. Las acciones a ejecutar si la condición
+es verdadera deben tener un mayor nivel de sangría.
+
+```python
+if <condición>:
+    # acciones a ejecutar si condición es verdadera
+```
+:::
+
+::: {.sintaxis title="`else:`"}
+Un bloque que se ejecuta cuando no se cumple la condición
+correspondiente al `if`. Sólo se puede utilizar
+`else` si hay un `if` correspondiente. Debe
+escribirse al mismo nivel que `if`, y las acciones a ejecutar
+deben tener un nivel de sangría mayor.
+
+```python
+if <condición>:
+    # acciones a ejecutar si condición es verdadera
+else:
+    # acciones a ejecutar si condición es falsa
+```
+:::
+
+::: {.sintaxis title="`elif <condición>:`"}
+Bloque que se ejecuta si no se cumplieron las condiciones
+anteriores pero sí se cumple la condición especificada. Sólo se puede utilizar
+`elif` si hay un `if` correspondiente, se lo debe
+escribir al mismo nivel que `if`, y las acciones a ejecutar deben
+escribirse en un bloque de sangría mayor. Puede haber tantos
+`elif` como se quiera, todos al mismo nivel.
+
+```python
+if <condición1>:
+    # acciones a ejecutar si condición1 es verdadera
+elif <condición2>:
+    # acciones a ejecutar si condición2 es verdadera
+else:
+    # acciones a ejecutar si ninguna condición fue verdadera
+```
+:::
+
+::: {.sintaxis title="Operadores de comparación"}
+Son los que forman las expresiones booleanas.
+
+| **Expresión** | **Significado** |
+| :--- | :--- |
+| `a == b` | `a` es igual a `b` |
+| `a != b` | `a` es distinto de `b` |
+| `a < b` | `a` es menor que `b` |
+| `a <= b` | `a` es menor o igual que `b` |
+| `a > b` | `a` es mayor que `b` |
+| `a >= b` | `a` es mayor o igual que `b` |
+:::
+
+::: {.sintaxis title="Operadores lógicos"}
+Son los utilizados para concatenar o negar distintas expresiones booleanas.
+
+| **Expresión** | **Significado** |
+| :--- | :--- |
+| `a and b` | El resultado es `True` solamente si `a` es `True` y `b` es `True` |
+|  | de lo contrario el resultado es `False` |
+| `a or b` | El resultado es `True` si `a` es `True` o `b` es `True` (o ambos) |
+|  | de lo contrario el resultado es `False` |
+| `not a` | El resultado es `True` si `a` es `False` |
+|  | de lo contrario el resultado es `False` |
+:::
+:::
+
+## Ejercicios
+
+::: {#exr-u04-04 .guia}
+Escribir dos funciones que resuelvan los siguientes problemas:
+
+::: {.partes}
+1. Dado un número entero $n$, indicar si es par o no.
+2. Dado un número entero $n$, indicar si es primo o no.
+:::
+:::
+
+::: {#exr-u04-05 .guia}
+Escribir una implementación propia de la función `abs`, que devuelva
+el valor absoluto de cualquier valor que reciba.
+:::
+
+::: {#exr-u04-06 .guia}
+Escribir una función que reciba por parámetro una dimensión $n$, e imprima
+la matriz identidad correspondiente a esa dimensión.
+:::
+
+::: {#exr-u04-07 .guia}
+Escribir funciones que permitan encontrar:
+
+::: {.partes}
+1. El máximo o mínimo de un polinomio de segundo grado (dados los
+   coeficientes `a`, `b` y `c`), indicando si es un máximo o un
+   mínimo.
+2. Las raíces (reales o complejas) de un polinomio de segundo grado.  
+   **Nota**: validar que las operaciones puedan efectuarse antes de
+   realizarlas (no dividir por cero, ni calcular la raíz de un número negativo).
+3. La intersección de dos rectas (dadas las pendientes y ordenada
+    al origen de cada recta).  
+   **Nota**: validar que no sean dos rectas con la misma pendiente, antes de
+   efectuar la operación.
+:::
+:::
+
+::: {#exr-u04-08 .guia}
+Escribir funciones que resuelvan los siguientes problemas:
+
+::: {.partes}
+1. Dado un año indicar si es bisiesto.  
+   **Nota**: un año es bisiesto si es un número divisible por 4, pero no si es
+   divisible por 100, excepto que también sea divisible por 400.
+2. Dado un mes y un año, devolver la cantidad de días correspondientes.
+3. Dada una fecha (día, mes, año), indicar si es válida o no.
+4. Dada una fecha, indicar los días que faltan hasta fin de mes.
+5. Dada una fecha, indicar los días que faltan hasta fin de año.
+6. Dada una fecha, indicar la cantidad de días transcurridos en ese año
+   hasta esa fecha.
+7. Dadas dos fechas (día1, mes1, año1, día2, mes2, año2), indicar el
+   tiempo transcurrido entre ambas, en años, meses y días.
+:::
+
+**Nota**: en todos los casos, invocar las funciones escritas previamente
+cuando sea posible.
+:::
+
+::: {#exr-u04-09 .guia}
+Suponiendo que el primer día del año fue lunes, escribir una función
+que reciba un número con el día del año (de 1 a 366) y devuelva el día
+de la semana que le toca. Por ejemplo: si recibe `'3'` debe devolver
+`'miércoles'`, si recibe `'9'` debe devolver `'martes'`.
+:::
+
+::: {#exr-u04-10 .guia}
+[★]{.dificil} Escribir un programa que reciba como entrada un entero representando un año
+(por ejemplo 751, 1999, o 2158), y muestre por pantalla el mismo año escrito en
+números romanos.
+:::
+
+::: {#exr-u04-11 .guia}
+Programa de astrología: el usuario debe ingresar el día y mes de su cumpleaños
+y el programa le debe decir a qué signo corresponde.
+
+{
+
+| Aries: 21 de marzo al 20 de abril. | Tauro: 21 de abril al 20 de mayo. |
+| :--- | :--- |
+| Geminis: 21 de mayo al 21 de junio. | Cancer: 22 de junio al 23 de julio. |
+| Leo: 24 de julio al 23 de agosto. | Virgo: 24 de agosto al 23 de septiembre. |
+| Libra: 24 de septiembre al 22 de octubre. | Escorpio: 23 de octubre al 22 de noviembre. |
+| Sagitario: 23 de noviembre al 21 de diciembre. | Capricornio: 22 de diciembre al 20 de enero. |
+| Acuario: 21 de enero al 19 de febrero. | Piscis: 20 de febrero al 20 de marzo. |
+
+}
+:::

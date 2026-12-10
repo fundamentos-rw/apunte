@@ -1,0 +1,49 @@
+```pyodide
+#| include: false
+#| autorun: true
+import builtins
+import os
+import sys
+
+for _p in [
+    "src",
+    "src/3_funciones",
+    "src/7_tuplas_y_listas",
+    "src/8_busqueda",
+    "src/11_archivos",
+    "src/12_procesamiento",
+    "src/13_excepciones",
+    "src/14_objetos",
+    "src/15_herencia_polimorf",
+    "src/16_listas",
+    "src/17_pilas_colas",
+    "src/18_modelo_de_ejecucion",
+    "src/19_ordenamiento",
+    "src/20_ordenamiento_recursivo",
+]:
+    if _p not in sys.path:
+        sys.path.append(_p)
+
+_entradas_simuladas = []
+
+
+def simular_entradas(valores):
+    """Define una lista de respuestas para usar con input() en el navegador."""
+    global _entradas_simuladas
+    _entradas_simuladas = [str(v) for v in valores]
+
+
+def _input_navegador(prompt=""):
+    if _entradas_simuladas:
+        valor = _entradas_simuladas.pop(0)
+        print(f"{prompt}{valor}")
+        return valor
+    raise RuntimeError(
+        "input() en el navegador requiere entradas predefinidas. "
+        "Usá simular_entradas(['dato1', 'dato2']) antes de llamar a la función."
+    )
+
+
+builtins.input = _input_navegador
+builtins.simular_entradas = simular_entradas
+```
